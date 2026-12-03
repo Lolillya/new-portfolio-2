@@ -41,8 +41,8 @@ The hero section is a 260svh track; the scene inside it is `position: sticky; to
 | --- | --- | --- | --- |
 | Sky: night gradient (base, always 1) plus deep, dawn and day gradient layers | deep layer opacity 0 to 1 | dawn layer 0 to 1 | day layer 0 to 1 |
 | Stars | opacity 1 to 0.3 | 0.3 to 0 by p 0.6 | 0 |
-| Moon (behind the far trees) | translateY 0 to 140px | 140 to 420px (sets behind the tree line) | gone |
-| Sun (behind the far trees) | hidden | from p 0.45: translateY +590 to +410px | +410 to 0 |
+| Moon (behind the far trees) | translateY 0 to 140px | 140 to 620px by p 0.6: fully set behind the far tree line | stays hidden at +620 |
+| Sun (behind the far trees) | hidden at +610px | hidden until p 0.6, when the moon has fully set; then translateY +610 to +458px at p 0.7 (just clearing the tree line) | +458 to 0 |
 | Clouds: night, dawn and day copies | translateX drift 0 to 60px across the whole scrub (left cloud leftwards, others rightwards) | night copy fades out, dawn copy in | dawn copy out, day copy in (0.8 opacity) |
 | Far pine line: night, dawn and day copies | translateY 0 to 16px across the whole scrub | night copy out, dawn copy in | dawn out, day in |
 | Near trees, branch, owl (one group) | translateY 0 to 48px across the whole scrub | | |
@@ -50,6 +50,7 @@ The hero section is a 260svh track; the scene inside it is `position: sticky; to
 | Hero text: a night-ink copy and an ink copy stacked (the ink copy `aria-hidden`) | night copy | crossfade over p 0.48 to 0.56 | ink copy |
 | Nav and rail | night tone | switch to day tone at p 0.5 (class toggle, 160ms opacity crossfade, not scrubbed) | day tone |
 
+- The moon and the sun never share the sky: the moon is fully behind the trees at p 0.6, and the sun starts rising only then, on a different x (the sun is 20px left of the moon's column). Their discs never touch.
 - The text never moves; only its colour copy crossfades. The primary button does not change.
 - At p 1 the pin releases and About scrolls up over the near trees onto paper.
 - Mobile uses the same tracks on the portrait composition (`Hero · 390 · night 0%`). Its dawn, day and sun positions are not designed yet.
@@ -64,7 +65,7 @@ Six acts, six device families, no family twice in a row, one peak.
 | About | a plain voice | **kinetic** | on enter, once, at 30% visible | none (runs on time) | the statement's lines rise from a line mask, 24px, 640ms, 80ms stagger; then the path line scales Y 0 to 1 from the top |
 | Skills | order, competence | **reveal** | on enter, once | none | each list row slides up out of an `overflow: clip` row mask (translateY 100% to 0), columns staggered 120ms, rows 40ms; the group titles fade in first |
 | Experience | trust | **pin** (sticky diptych) | the index pane is sticky (`top: 120px`) while the entries scroll | about 4 x 560px | the accent tick translates to the active row (the entry whose middle crosses the viewport middle), 320ms ease-out; the active company goes to full ink, the others to `ink-2`; each entry fades from 0.3 to 1 with a 16px rise on enter |
-| Projects | curiosity | **pointer** | hover with a fine pointer | none | the logo plate fades and scales in (0.96 to 1, 320ms), then follows the pointer horizontally with a lerp of 0.15 per frame, centred on the row vertically, clamped so it never covers the description column; the name nudges 8px right; the row fill turns `paper-2` (160ms) |
+| Projects | curiosity | **pointer** | hover with a fine pointer | none | the logo plate fades and scales in (0.96 to 1, 320ms), then follows the pointer horizontally with a lerp of 0.15 per frame, centred on the row vertically, clamped to the band between the right edge of the name's longest rendered line plus 24px and the description column minus 24px, so it never covers any text; where that band is narrower than the plate (long two-line names), the plate does not show and the row's fill and nudge carry the hover; the name nudges 8px right; the row fill turns `paper-2` (160ms) |
 | Contact (close) | resolution | **parallax** | scroll-linked as the close enters | the last 30svh | the footer owl drops 40px onto its perch with opacity 0 to 1, so the page ends with the owl landing in daylight; "Back to the night sky" scrolls to the top, and the hero scrub plays back to night |
 
 - The peak is the opening act; its own first third (night at rest) is the quiet before the turn.
@@ -82,7 +83,7 @@ Six acts, six device families, no family twice in a row, one peak.
 | `easing.in-out` | cubic-bezier(0.65, 0, 0.35, 1) | the plate following the pointer |
 | `easing.scrub` | linear | anything mapped to scroll |
 | `distance.rise` / `nudge` | 24px / 8px | entrances / project name |
-| `distance.moon-set` / `sun-rise` | 420px / 590px | hero |
+| `distance.moon-set` / `sun-rise` | 620px / 610px | hero (the moon is set by p 0.6; the sun rises over p 0.6 to 1) |
 | `distance.parallax-far` / `parallax-near` | 16px / 48px | hero planes |
 | `distance.cloud-drift` / `owl-land` | 60px / 40px | hero clouds / footer owl |
 | `scroll.hero-track` | 260svh | hero section height |
