@@ -1709,7 +1709,7 @@
                       "fill": "$muted",
                       "textGrowth": "fixed-width",
                       "width": 180,
-                      "content": "text-statement  44",
+                      "content": "text-statement  36",
                       "fontFamily": "$font-body",
                       "fontSize": "$text-small",
                       "fontWeight": "normal"
@@ -2177,13 +2177,15 @@
                               "disabled"
                             ]
                           },
-                          "gap": "$space-lg",
-                          "padding": "$space-md",
-                          "alignItems": "center",
+                          "width": 818,
+                          "height": 152,
+                          "layout": "none",
                           "children": [
                             {
                               "type": "frame",
                               "id": "UURjw",
+                              "x": 16,
+                              "y": 16,
                               "name": "Button primary default",
                               "reusable": {
                                 "kind": "primary",
@@ -2214,6 +2216,8 @@
                             {
                               "type": "frame",
                               "id": "uMCZA",
+                              "x": 178,
+                              "y": 16,
                               "name": "Button primary hover",
                               "reusable": {
                                 "kind": "primary",
@@ -2244,6 +2248,8 @@
                             {
                               "type": "frame",
                               "id": "ccxTU",
+                              "x": 340,
+                              "y": 16,
                               "name": "Button primary focus",
                               "reusable": {
                                 "kind": "primary",
@@ -2277,6 +2283,8 @@
                             {
                               "type": "frame",
                               "id": "kSHW9",
+                              "x": 502,
+                              "y": 16,
                               "name": "Button primary active",
                               "reusable": {
                                 "kind": "primary",
@@ -2317,6 +2325,8 @@
                             {
                               "type": "frame",
                               "id": "DbJN2",
+                              "x": 664,
+                              "y": 16,
                               "name": "Button primary disabled",
                               "reusable": {
                                 "kind": "primary",
@@ -2347,6 +2357,8 @@
                             {
                               "type": "frame",
                               "id": "hQs6P",
+                              "x": 16,
+                              "y": 88,
                               "name": "Button link default",
                               "reusable": {
                                 "kind": "link",
@@ -2376,6 +2388,8 @@
                             {
                               "type": "frame",
                               "id": "xWYM0",
+                              "x": 137,
+                              "y": 88,
                               "name": "Button link hover",
                               "reusable": {
                                 "kind": "link",
@@ -2405,6 +2419,8 @@
                             {
                               "type": "frame",
                               "id": "gliBM",
+                              "x": 258,
+                              "y": 88,
                               "name": "Button link focus",
                               "reusable": {
                                 "kind": "link",
@@ -2437,6 +2453,8 @@
                             {
                               "type": "frame",
                               "id": "L0J7N",
+                              "x": 379,
+                              "y": 88,
                               "name": "Button link active",
                               "reusable": {
                                 "kind": "link",
@@ -2466,6 +2484,8 @@
                             {
                               "type": "frame",
                               "id": "j209F",
+                              "x": 500,
+                              "y": 88,
                               "name": "Button link disabled",
                               "reusable": {
                                 "kind": "link",
@@ -3709,17 +3729,6 @@
                     },
                     {
                       "type": "ellipse",
-                      "id": "I4NaX",
-                      "x": 1282.4272456042722,
-                      "y": 531.1325433953969,
-                      "name": "Star",
-                      "opacity": 0.8447330887613195,
-                      "fill": "$star",
-                      "width": 3.497077079766502,
-                      "height": 3.497077079766502
-                    },
-                    {
-                      "type": "ellipse",
                       "id": "Q7KpO",
                       "x": 396.60707398933084,
                       "y": 6.291959999401086,
@@ -3753,17 +3762,6 @@
                     },
                     {
                       "type": "ellipse",
-                      "id": "L77d1",
-                      "x": 1394.9814960686317,
-                      "y": 339.1686573058075,
-                      "name": "Star",
-                      "opacity": 0.5230763849085908,
-                      "fill": "$star",
-                      "width": 2.9946263932572927,
-                      "height": 2.9946263932572927
-                    },
-                    {
-                      "type": "ellipse",
                       "id": "Oq2lL",
                       "x": 320.79852782264214,
                       "y": 125.36078079171551,
@@ -3783,17 +3781,6 @@
                       "fill": "$star",
                       "width": 1.7426739959443678,
                       "height": 1.7426739959443678
-                    },
-                    {
-                      "type": "ellipse",
-                      "id": "z0uKmz",
-                      "x": 1271.7153785300584,
-                      "y": 516.8201131902822,
-                      "name": "Star",
-                      "opacity": 0.9702889971391195,
-                      "fill": "$star",
-                      "width": 3.6840244802497555,
-                      "height": 3.6840244802497555
                     },
                     {
                       "type": "ellipse",
@@ -3899,7 +3886,7 @@
                   "type": "frame",
                   "id": "MnQop",
                   "x": 120,
-                  "y": 120,
+                  "y": 88,
                   "name": "Cloud Left",
                   "opacity": 0.7,
                   "width": 340,
@@ -4007,7 +3994,7 @@
                   "type": "frame",
                   "id": "B1UuWG",
                   "x": 1250,
-                  "y": 230,
+                  "y": 140,
                   "name": "Cloud Right",
                   "opacity": 0.6,
                   "width": 220,
@@ -4248,7 +4235,7 @@
                   "type": "frame",
                   "id": "Xz0ok",
                   "x": 80,
-                  "y": 256,
+                  "y": 240,
                   "name": "Hero Text",
                   "width": 620,
                   "layout": "vertical",
@@ -7192,17 +7179,6 @@
                             },
                             {
                               "type": "ellipse",
-                              "id": "Lnm4l",
-                              "x": 1282.4272456042722,
-                              "y": 531.1325433953969,
-                              "name": "Star",
-                              "opacity": 0.8447330887613195,
-                              "fill": "$star",
-                              "width": 3.497077079766502,
-                              "height": 3.497077079766502
-                            },
-                            {
-                              "type": "ellipse",
                               "id": "Y0DeaR",
                               "x": 396.60707398933084,
                               "y": 6.291959999401086,
@@ -7236,17 +7212,6 @@
                             },
                             {
                               "type": "ellipse",
-                              "id": "vUZbz",
-                              "x": 1394.9814960686317,
-                              "y": 339.1686573058075,
-                              "name": "Star",
-                              "opacity": 0.5230763849085908,
-                              "fill": "$star",
-                              "width": 2.9946263932572927,
-                              "height": 2.9946263932572927
-                            },
-                            {
-                              "type": "ellipse",
                               "id": "muJSE",
                               "x": 320.79852782264214,
                               "y": 125.36078079171551,
@@ -7266,17 +7231,6 @@
                               "fill": "$star",
                               "width": 1.7426739959443678,
                               "height": 1.7426739959443678
-                            },
-                            {
-                              "type": "ellipse",
-                              "id": "q4CQuK",
-                              "x": 1271.7153785300584,
-                              "y": 516.8201131902822,
-                              "name": "Star",
-                              "opacity": 0.9702889971391195,
-                              "fill": "$star",
-                              "width": 3.6840244802497555,
-                              "height": 3.6840244802497555
                             },
                             {
                               "type": "ellipse",
@@ -7382,7 +7336,7 @@
                           "type": "frame",
                           "id": "ytFVN",
                           "x": 120,
-                          "y": 120,
+                          "y": 88,
                           "name": "Cloud Left",
                           "opacity": 0.7,
                           "width": 340,
@@ -7490,7 +7444,7 @@
                           "type": "frame",
                           "id": "r8rgr",
                           "x": 1250,
-                          "y": 230,
+                          "y": 140,
                           "name": "Cloud Right",
                           "opacity": 0.6,
                           "width": 220,
@@ -7731,7 +7685,7 @@
                           "type": "frame",
                           "id": "w4izf",
                           "x": 80,
-                          "y": 256,
+                          "y": 240,
                           "name": "Hero Text",
                           "width": 620,
                           "layout": "vertical",
@@ -7978,17 +7932,6 @@
                             },
                             {
                               "type": "ellipse",
-                              "id": "Wopk1",
-                              "x": 1282.4272456042722,
-                              "y": 531.1325433953969,
-                              "name": "Star",
-                              "opacity": 0.8447330887613195,
-                              "fill": "$star",
-                              "width": 3.497077079766502,
-                              "height": 3.497077079766502
-                            },
-                            {
-                              "type": "ellipse",
                               "id": "HJHfG",
                               "x": 396.60707398933084,
                               "y": 6.291959999401086,
@@ -8022,17 +7965,6 @@
                             },
                             {
                               "type": "ellipse",
-                              "id": "AHZj4",
-                              "x": 1394.9814960686317,
-                              "y": 339.1686573058075,
-                              "name": "Star",
-                              "opacity": 0.5230763849085908,
-                              "fill": "$star",
-                              "width": 2.9946263932572927,
-                              "height": 2.9946263932572927
-                            },
-                            {
-                              "type": "ellipse",
                               "id": "NpLSs",
                               "x": 320.79852782264214,
                               "y": 125.36078079171551,
@@ -8052,17 +7984,6 @@
                               "fill": "$star",
                               "width": 1.7426739959443678,
                               "height": 1.7426739959443678
-                            },
-                            {
-                              "type": "ellipse",
-                              "id": "E9Po8N",
-                              "x": 1271.7153785300584,
-                              "y": 516.8201131902822,
-                              "name": "Star",
-                              "opacity": 0.9702889971391195,
-                              "fill": "$star",
-                              "width": 3.6840244802497555,
-                              "height": 3.6840244802497555
                             },
                             {
                               "type": "ellipse",
@@ -8168,7 +8089,7 @@
                           "type": "frame",
                           "id": "r558p",
                           "x": 120,
-                          "y": 120,
+                          "y": 88,
                           "name": "Cloud Left",
                           "opacity": 0.7,
                           "width": 340,
@@ -8276,7 +8197,7 @@
                           "type": "frame",
                           "id": "JI6NC",
                           "x": 1250,
-                          "y": 230,
+                          "y": 140,
                           "name": "Cloud Right",
                           "opacity": 0.6,
                           "width": 220,
@@ -8517,7 +8438,7 @@
                           "type": "frame",
                           "id": "M3EkOv",
                           "x": 80,
-                          "y": 256,
+                          "y": 240,
                           "name": "Hero Text",
                           "width": 620,
                           "layout": "vertical",
@@ -8777,17 +8698,6 @@
                             },
                             {
                               "type": "ellipse",
-                              "id": "XTAt6",
-                              "x": 1282.4272456042722,
-                              "y": 531.1325433953969,
-                              "name": "Star",
-                              "opacity": 0.8447330887613195,
-                              "fill": "$star",
-                              "width": 3.497077079766502,
-                              "height": 3.497077079766502
-                            },
-                            {
-                              "type": "ellipse",
                               "id": "xvqb4",
                               "x": 396.60707398933084,
                               "y": 6.291959999401086,
@@ -8821,17 +8731,6 @@
                             },
                             {
                               "type": "ellipse",
-                              "id": "h1CBDr",
-                              "x": 1394.9814960686317,
-                              "y": 339.1686573058075,
-                              "name": "Star",
-                              "opacity": 0.5230763849085908,
-                              "fill": "$star",
-                              "width": 2.9946263932572927,
-                              "height": 2.9946263932572927
-                            },
-                            {
-                              "type": "ellipse",
                               "id": "L0TTnT",
                               "x": 320.79852782264214,
                               "y": 125.36078079171551,
@@ -8851,17 +8750,6 @@
                               "fill": "$star",
                               "width": 1.7426739959443678,
                               "height": 1.7426739959443678
-                            },
-                            {
-                              "type": "ellipse",
-                              "id": "rg930",
-                              "x": 1271.7153785300584,
-                              "y": 516.8201131902822,
-                              "name": "Star",
-                              "opacity": 0.9702889971391195,
-                              "fill": "$star",
-                              "width": 3.6840244802497555,
-                              "height": 3.6840244802497555
                             },
                             {
                               "type": "ellipse",
@@ -8957,7 +8845,7 @@
                           "type": "ellipse",
                           "id": "Lqz3C",
                           "x": 730,
-                          "y": 520,
+                          "y": 568,
                           "name": "Sun",
                           "fill": "$accent",
                           "width": 180,
@@ -8967,7 +8855,7 @@
                           "type": "ellipse",
                           "id": "jMYd5",
                           "x": 930,
-                          "y": 560,
+                          "y": 740,
                           "name": "Moon",
                           "fill": "$moon",
                           "width": 300,
@@ -8977,7 +8865,7 @@
                           "type": "frame",
                           "id": "yBOtB",
                           "x": 120,
-                          "y": 120,
+                          "y": 88,
                           "name": "Cloud Left",
                           "opacity": 0.85,
                           "width": 340,
@@ -9085,7 +8973,7 @@
                           "type": "frame",
                           "id": "bnIgT",
                           "x": 1250,
-                          "y": 230,
+                          "y": 140,
                           "name": "Cloud Right",
                           "opacity": 0.85,
                           "width": 220,
@@ -9326,7 +9214,7 @@
                           "type": "frame",
                           "id": "vCq2a",
                           "x": 80,
-                          "y": 256,
+                          "y": 240,
                           "name": "Hero Text",
                           "width": 620,
                           "layout": "vertical",
@@ -9574,17 +9462,6 @@
                             },
                             {
                               "type": "ellipse",
-                              "id": "SSNA6",
-                              "x": 1282.4272456042722,
-                              "y": 531.1325433953969,
-                              "name": "Star",
-                              "opacity": 0.8447330887613195,
-                              "fill": "$star",
-                              "width": 3.497077079766502,
-                              "height": 3.497077079766502
-                            },
-                            {
-                              "type": "ellipse",
                               "id": "i7mIyk",
                               "x": 396.60707398933084,
                               "y": 6.291959999401086,
@@ -9618,17 +9495,6 @@
                             },
                             {
                               "type": "ellipse",
-                              "id": "hopsf",
-                              "x": 1394.9814960686317,
-                              "y": 339.1686573058075,
-                              "name": "Star",
-                              "opacity": 0.5230763849085908,
-                              "fill": "$star",
-                              "width": 2.9946263932572927,
-                              "height": 2.9946263932572927
-                            },
-                            {
-                              "type": "ellipse",
                               "id": "BB22v",
                               "x": 320.79852782264214,
                               "y": 125.36078079171551,
@@ -9648,17 +9514,6 @@
                               "fill": "$star",
                               "width": 1.7426739959443678,
                               "height": 1.7426739959443678
-                            },
-                            {
-                              "type": "ellipse",
-                              "id": "K6bnCl",
-                              "x": 1271.7153785300584,
-                              "y": 516.8201131902822,
-                              "name": "Star",
-                              "opacity": 0.9702889971391195,
-                              "fill": "$star",
-                              "width": 3.6840244802497555,
-                              "height": 3.6840244802497555
                             },
                             {
                               "type": "ellipse",
@@ -9764,7 +9619,7 @@
                           "type": "ellipse",
                           "id": "crOac",
                           "x": 930,
-                          "y": 960,
+                          "y": 740,
                           "name": "Moon",
                           "fill": "$moon",
                           "width": 300,
@@ -9774,7 +9629,7 @@
                           "type": "frame",
                           "id": "Ecb31",
                           "x": 120,
-                          "y": 120,
+                          "y": 88,
                           "name": "Cloud Left",
                           "opacity": 0.8,
                           "width": 340,
@@ -9882,7 +9737,7 @@
                           "type": "frame",
                           "id": "IMfXJ",
                           "x": 1250,
-                          "y": 230,
+                          "y": 140,
                           "name": "Cloud Right",
                           "opacity": 0.8,
                           "width": 220,
@@ -10123,7 +9978,7 @@
                           "type": "frame",
                           "id": "T7iops",
                           "x": 80,
-                          "y": 256,
+                          "y": 240,
                           "name": "Hero Text",
                           "width": 620,
                           "layout": "vertical",
