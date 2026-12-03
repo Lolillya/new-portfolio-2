@@ -1,0 +1,12 @@
+# Normalize line endings in the repo; check out with the platform default.
+* text=auto
+
+# pen.dev design files must stay byte-exact.
+*.pen -text
+
+# Generated files that CI may regenerate and check for drift.
+src/styles/tokens.css text eol=lf
+design-system/scripts/pen-variables.json text eol=lf
+
+# web-design-guidelines pins a SHA-256 of this file with LF endings.
+.claude/skills/web-design-guidelines/references/command.md text eol=lf
