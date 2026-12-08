@@ -53,6 +53,7 @@
 
   /* Font weight */
   --font-weight-strong: 600; /* One step above a text token's own weight: the current rail label (text-small is 500). The wordmark tokens carry 600 themselves. */
+  --font-weight-regular: 400; /* Regular weight on a text token that carries 500: the Experience dates and the desktop index roles (text-small at 400 in the design). */
 
   /* Type: size, then Tailwind v4 --text-* sub-properties */
   --text-display: 112px; /* Hero headline, desktop. */
@@ -67,6 +68,10 @@
   --text-section--line-height: 1.02;
   --text-section--font-weight: 500;
   --text-section--letter-spacing: -1.2px;
+  --text-section-mobile: 36px; /* Section headings (h2) below 1024: the title size with the section line height, as all four mobile headings set it. */
+  --text-section-mobile--line-height: 1.02;
+  --text-section-mobile--font-weight: 500;
+  --text-section-mobile--letter-spacing: -0.5px;
   --text-statement: 36px; /* The About statement: a paragraph (a <p>, not a heading), about 25 words, three lines at 1440. 36px is the ceiling for a statement. */
   --text-statement--line-height: 1.22;
   --text-statement--font-weight: 400;
@@ -75,15 +80,22 @@
   --text-title--line-height: 1.1;
   --text-title--font-weight: 500;
   --text-title--letter-spacing: -0.5px;
+  --text-title-mobile: 22px; /* Company and project names (h3) below 1024, Besley: the Experience entry heads and the mobile project rows. */
+  --text-title-mobile--line-height: 1.2;
+  --text-title-mobile--font-weight: 500;
+  --text-title-mobile--letter-spacing: -0.3px;
   --text-lede: 22px; /* Hero sentence. */
   --text-lede--line-height: 1.45;
   --text-lede--font-weight: 400;
   --text-body: 18px; /* Descriptions. */
   --text-body--line-height: 1.55;
   --text-body--font-weight: 400;
-  --text-small: 15px; /* Tags, rail labels, captions, footer meta. */
-  --text-small--line-height: 1.4;
+  --text-small: 15px; /* Tags, rail labels, captions, footer meta. Line height 1.3 is Hanken Grotesk's default, which every single-line small label in the design renders at (2026-12-09). */
+  --text-small--line-height: 1.3;
   --text-small--font-weight: 500;
+  --text-small-prose: 15px; /* Small text that wraps: the project stack line and the Contact note. text-small's size at 400 with an open line height, as the design sets them. */
+  --text-small-prose--line-height: 1.5;
+  --text-small-prose--font-weight: 400;
   --text-group: 22px; /* Skills group titles (Frontend, Backend, Tools, Also), Besley, at both widths. Line height 1.675 is Besley's own default (line-height: normal), which the design uses: a 37px line. No tracking. */
   --text-group--line-height: 1.675;
   --text-group--font-weight: 500;
@@ -136,8 +148,16 @@
   --layout-plate-width: 200px; /* Project logo plate width. */
   --layout-plate-height: 128px; /* Project logo plate height. */
   --layout-index-sticky-top: 120px; /* Desktop Experience index pane: position sticky top. */
+  --layout-index-pane: 400px; /* Desktop Experience: fixed width of the sticky index pane (heading and index). The entries start space-3xl (64) after it, at x 544 in a 1440 frame. A fixed width, not a grid ratio. */
+  --layout-entry-desc: 640px; /* Desktop Experience: maximum width of each entry description (text-body). Mobile runs the full column. */
   --layout-project-name-column: 560px; /* Desktop project row: width of the name column. */
   --layout-also-label: 120px; /* Skills Also list: width of each row label column. */
+  --layout-tag-padding-y: 3px; /* Tag inset, top and bottom, from the outer edge of its 1px outline, which is drawn inside the box (an inner stroke). With text-small at line height 1.3 a tag is 25.5 tall. */
+  --layout-tag-padding-x: 10px; /* Tag inset, left and right, from the outer edge of its outline. */
+  --layout-hero-text: 620px; /* Desktop hero: maximum width of the text block (headline, lede, actions). Mobile runs the full column. */
+  --layout-hero-lede: 500px; /* Desktop hero: maximum width of the lede sentence. */
+  --layout-contact-head: 520px; /* Desktop Contact: maximum width of the heading block (heading and note). */
+  --layout-contact-note: 380px; /* Desktop Contact: maximum width of the placeholder note (text-small). */
   --layout-about-aside: 232px; /* Desktop About: fixed width of the path column (Web developer, the line, Software engineer). The statement starts space-3xl (64) after it, at x 376 in a 1440 frame. A fixed width, not a grid ratio. */
   --layout-about-path-line: 40px; /* About path line length: its height on desktop, where it is vertical. On mobile it is horizontal and 32 long (space-xl). */
   --layout-about-path-stroke: 2px; /* About path line thickness, rule-strong, at both widths. */
@@ -146,6 +166,7 @@
   --layout-tick-width: 3px; /* Experience index and mobile menu and entry-head ticks: width. */
   --layout-tick-height: 16px; /* Tick height, default. */
   --layout-tick-height-active: 28px; /* Tick height, active or current (accent, beside an ink label). */
+  --layout-index-tick-height: 40px; /* Desktop Experience index: the active tick's height (3 wide, accent, fully rounded), centred on its 93-tall row. The menu and mobile entry-head ticks use tick-height-active (28). */
 
   /* Shadow */
   --shadow-plate: 0 16px 32px -12px rgba(15, 26, 43, 0.28); /* Logo plate only. Offset and blur, never a glow. */

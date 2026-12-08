@@ -4,6 +4,9 @@
 @import "./tokens.css";
 
 /* Clear Tailwind's defaults so an off-token utility (bg-red-500, p-4, font-bold, leading-tight) does not exist. */
+/* Applies under html.js: sticky offsets that only make sense when the nav bar is fixed. */
+@custom-variant js (html.js &);
+
 @theme {
   --color-*: initial;
   --font-*: initial;
@@ -100,10 +103,21 @@
   --text-list: var(--text-list);
   --text-list--line-height: var(--text-list--line-height);
   --text-list--font-weight: var(--text-list--font-weight);
+  --text-small-prose: var(--text-small-prose);
+  --text-small-prose--line-height: var(--text-small-prose--line-height);
+  --text-small-prose--font-weight: var(--text-small-prose--font-weight);
   --text-wordmark: var(--text-wordmark);
   --text-wordmark--line-height: var(--text-wordmark--line-height);
   --text-wordmark--font-weight: var(--text-wordmark--font-weight);
   --text-wordmark--letter-spacing: var(--text-wordmark--letter-spacing);
+  --text-section-mobile: var(--text-section-mobile);
+  --text-section-mobile--line-height: var(--text-section-mobile--line-height);
+  --text-section-mobile--font-weight: var(--text-section-mobile--font-weight);
+  --text-section-mobile--letter-spacing: var(--text-section-mobile--letter-spacing);
+  --text-title-mobile: var(--text-title-mobile);
+  --text-title-mobile--line-height: var(--text-title-mobile--line-height);
+  --text-title-mobile--font-weight: var(--text-title-mobile--font-weight);
+  --text-title-mobile--letter-spacing: var(--text-title-mobile--letter-spacing);
   --text-wordmark-mobile: var(--text-wordmark-mobile);
   --text-wordmark-mobile--line-height: var(--text-wordmark-mobile--line-height);
   --text-wordmark-mobile--font-weight: var(--text-wordmark-mobile--font-weight);
@@ -111,6 +125,7 @@
 
   /* Font weight */
   --font-weight-strong: var(--font-weight-strong);
+  --font-weight-regular: var(--font-weight-regular);
 
   /* Radius */
   --radius-tag: var(--radius-tag);
@@ -166,6 +181,15 @@
   --spacing-about-aside: var(--layout-about-aside);
   --spacing-about-path-line: var(--layout-about-path-line);
   --spacing-about-path-stroke: var(--layout-about-path-stroke);
+  --spacing-index-pane: var(--layout-index-pane);
+  --spacing-entry-desc: var(--layout-entry-desc);
+  --spacing-index-tick-height: var(--layout-index-tick-height);
+  --spacing-tag-padding-y: var(--layout-tag-padding-y);
+  --spacing-tag-padding-x: var(--layout-tag-padding-x);
+  --spacing-hero-text: var(--layout-hero-text);
+  --spacing-hero-lede: var(--layout-hero-lede);
+  --spacing-contact-head: var(--layout-contact-head);
+  --spacing-contact-note: var(--layout-contact-note);
   --spacing-nav-owl: var(--layout-nav-owl);
   --spacing-nav-owl-mobile: var(--layout-nav-owl-mobile);
   --spacing-icon-button-icon: var(--layout-icon-button-icon);
