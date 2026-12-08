@@ -2282,7 +2282,7 @@
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
                       "content": "Tailwind CSS",
-                      "lineHeight": 1.4,
+                      "lineHeight": 1.3,
                       "fontFamily": "$font-body",
                       "fontSize": "$text-small",
                       "fontWeight": "500"
@@ -2469,9 +2469,10 @@
                           "cornerRadius": "$radius-tag",
                           "stroke": "$rule-strong",
                           "strokeWidth": 1,
+                          "strokeAlignment": "inner",
                           "padding": [
-                            3,
-                            10
+                            "$tag-padding-y",
+                            "$tag-padding-x"
                           ],
                           "alignItems": "center",
                           "children": [
@@ -3965,7 +3966,7 @@
                                           "content": "Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM",
                                           "lineHeight": 1.5,
                                           "fontFamily": "$font-body",
-                                          "fontSize": "$text-small",
+                                          "fontSize": "$text-small-prose",
                                           "fontWeight": "normal"
                                         }
                                       ]
@@ -4062,7 +4063,7 @@
                                           "content": "Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM",
                                           "lineHeight": 1.5,
                                           "fontFamily": "$font-body",
-                                          "fontSize": "$text-small",
+                                          "fontSize": "$text-small-prose",
                                           "fontWeight": "normal"
                                         }
                                       ]
@@ -4101,7 +4102,7 @@
                                   "content": "Prince Educational Supplies Inventory System",
                                   "lineHeight": 1.2,
                                   "fontFamily": "$font-display",
-                                  "fontSize": "$text-lede",
+                                  "fontSize": "$text-title-mobile",
                                   "fontWeight": "500",
                                   "letterSpacing": -0.3
                                 },
@@ -4136,7 +4137,7 @@
                                       "content": "Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM",
                                       "lineHeight": 1.5,
                                       "fontFamily": "$font-body",
-                                      "fontSize": "$text-small",
+                                      "fontSize": "$text-small-prose",
                                       "fontWeight": "normal"
                                     }
                                   ]
@@ -14083,7 +14084,7 @@
                           "ref": "DPWU5",
                           "name": "Skills Heading",
                           "content": "What I build with",
-                          "fontSize": "$text-title",
+                          "fontSize": "$text-section-mobile",
                           "letterSpacing": -0.5,
                           "textGrowth": "fixed-width",
                           "width": "fill_container"
@@ -14940,7 +14941,7 @@
                           "ref": "DPWU5",
                           "name": "Experience Heading",
                           "content": "Experience",
-                          "fontSize": "$text-title",
+                          "fontSize": "$text-section-mobile",
                           "letterSpacing": -0.5,
                           "textGrowth": "fixed-width",
                           "width": "fill_container"
@@ -14994,7 +14995,7 @@
                                           "content": "CHED",
                                           "lineHeight": 1.2,
                                           "fontFamily": "$font-display",
-                                          "fontSize": "$text-lede",
+                                          "fontSize": "$text-title-mobile",
                                           "fontWeight": "500",
                                           "letterSpacing": -0.3
                                         },
@@ -15253,7 +15254,7 @@
                                           "content": "Contractual developer",
                                           "lineHeight": 1.2,
                                           "fontFamily": "$font-display",
-                                          "fontSize": "$text-lede",
+                                          "fontSize": "$text-title-mobile",
                                           "fontWeight": "500",
                                           "letterSpacing": -0.3
                                         },
@@ -15463,7 +15464,7 @@
                                           "content": "Hafstaff",
                                           "lineHeight": 1.2,
                                           "fontFamily": "$font-display",
-                                          "fontSize": "$text-lede",
+                                          "fontSize": "$text-title-mobile",
                                           "fontWeight": "500",
                                           "letterSpacing": -0.3
                                         },
@@ -15681,7 +15682,7 @@
                                           "content": "Cloudnode",
                                           "lineHeight": 1.2,
                                           "fontFamily": "$font-display",
-                                          "fontSize": "$text-lede",
+                                          "fontSize": "$text-title-mobile",
                                           "fontWeight": "500",
                                           "letterSpacing": -0.3
                                         },
@@ -15902,7 +15903,7 @@
                           "ref": "DPWU5",
                           "name": "Projects Heading",
                           "content": "Projects",
-                          "fontSize": "$text-title",
+                          "fontSize": "$text-section-mobile",
                           "letterSpacing": -0.5,
                           "textGrowth": "fixed-width",
                           "width": "fill_container"
@@ -16238,7 +16239,7 @@
                               "ref": "DPWU5",
                               "name": "Contact Heading",
                               "content": "Get in touch",
-                              "fontSize": "$text-title",
+                              "fontSize": "$text-section-mobile",
                               "letterSpacing": -0.5,
                               "textGrowth": "fixed-width",
                               "width": "fill_container"
@@ -16253,7 +16254,7 @@
                               "content": "[Placeholder] How visitors should reach you is still to confirm. Until then, these are the profiles linked from the current site.",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-body",
-                              "fontSize": "$text-small",
+                              "fontSize": "$text-small-prose",
                               "fontWeight": "normal"
                             }
                           ]
@@ -21322,6 +21323,54 @@
     "about-path-stroke": {
       "type": "number",
       "value": 2
+    },
+    "text-section-mobile": {
+      "type": "number",
+      "value": 36
+    },
+    "text-title-mobile": {
+      "type": "number",
+      "value": 22
+    },
+    "index-pane": {
+      "type": "number",
+      "value": 400
+    },
+    "entry-desc": {
+      "type": "number",
+      "value": 640
+    },
+    "tag-padding-y": {
+      "type": "number",
+      "value": 3
+    },
+    "tag-padding-x": {
+      "type": "number",
+      "value": 10
+    },
+    "hero-text": {
+      "type": "number",
+      "value": 620
+    },
+    "hero-lede": {
+      "type": "number",
+      "value": 500
+    },
+    "contact-head": {
+      "type": "number",
+      "value": 520
+    },
+    "contact-note": {
+      "type": "number",
+      "value": 380
+    },
+    "index-tick-height": {
+      "type": "number",
+      "value": 40
+    },
+    "text-small-prose": {
+      "type": "number",
+      "value": 15
     }
   },
   "fileToken": "c4ce95d3-21c4-45e6-a698-9823b2245eee"
