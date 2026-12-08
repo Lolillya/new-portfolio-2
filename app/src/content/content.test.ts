@@ -59,7 +59,7 @@ test("copy matches COPY.md (spot checks)", () => {
   );
   expect(content.skills.also.rows[6]).toEqual({ label: "Blockchain", names: ["Solidity", "Hardhat", "MetaMask", "Ethereum"] });
   expect(content.footer.copyright).toBe("© 2026 ir1ya");
-  expect(content.a11y).toEqual({ menu: "Menu", closeMenu: "Close menu", sections: "Sections", aboutHeading: "About" });
+  expect(content.a11y).toEqual({ menu: "Menu", closeMenu: "Close menu", sections: "Sections", aboutHeading: "About", skipLink: "Skip to content" });
 });
 
 // Launch gate (Phase 5): run with LAUNCH=1 to list every placeholder still in the content.
