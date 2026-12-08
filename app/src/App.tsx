@@ -5,12 +5,12 @@ import { content } from "./content";
 import type { SectionId } from "./content/types";
 import { HeroProgressProvider, useHeroProgress } from "./hooks/HeroProgress";
 import { SectionProgressProvider } from "./hooks/SectionProgress";
+import { About } from "./sections/About";
+import { Skills } from "./sections/Skills";
 
 // Section stubs: the real sections replace them in tasks 6a to 6c and 7. Each has its id,
 // its heading and the scroll-margin that puts it on the nav's trigger line.
-const headings: Record<Exclude<SectionId, "hello">, string> = {
-  about: content.a11y.aboutHeading,
-  skills: content.skills.heading,
+const headings: Partial<Record<SectionId, string>> = {
   experience: content.experience.heading,
   projects: content.projects.heading,
   contact: content.contact.heading,
@@ -40,12 +40,14 @@ export function App() {
         <Rail />
         <main id="main">
           <Hero />
+          <About />
+          <Skills />
           {content.sections
-            .filter((s) => s.id !== "hello")
+            .filter((s) => !["hello", "about", "skills"].includes(s.id))
             .map(({ id }) => (
               <section key={id} id={id} aria-labelledby={`${id}-heading`} className="min-h-svh scroll-mt-nav-height">
-                <h2 id={`${id}-heading`} className={id === "about" ? "sr-only" : "text-section"}>
-                  {headings[id as keyof typeof headings]}
+                <h2 id={`${id}-heading`} className="text-section">
+                  {headings[id]}
                 </h2>
               </section>
             ))}
