@@ -6524,7 +6524,7 @@
                                   "id": "fnhye",
                                   "name": "Index Role",
                                   "fill": "$muted",
-                                  "content": "Full-stack developer",
+                                  "content": "Software engineer",
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
                                   "fontWeight": "normal"
@@ -6880,7 +6880,7 @@
                                   "id": "Lot5j",
                                   "name": "Entry Role",
                                   "fill": "$ink-2",
-                                  "content": "Full-stack developer",
+                                  "content": "Software engineer",
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-body",
                                   "fontWeight": "600"
@@ -14802,7 +14802,7 @@
                                               "id": "LQ4jJ",
                                               "name": "Entry Role",
                                               "fill": "$ink-2",
-                                              "content": "Full-stack developer",
+                                              "content": "Software engineer",
                                               "fontFamily": "$font-body",
                                               "fontSize": "$text-small",
                                               "fontWeight": "600"
