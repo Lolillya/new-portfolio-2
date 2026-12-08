@@ -6,6 +6,7 @@
 
 # Generated files that CI may regenerate and check for drift.
 src/styles/tokens.css text eol=lf
+src/styles/motion.ts text eol=lf
 design-system/scripts/pen-variables.json text eol=lf
 
 # web-design-guidelines pins a SHA-256 of this file with LF endings.
