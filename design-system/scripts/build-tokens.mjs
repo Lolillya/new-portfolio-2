@@ -1,6 +1,6 @@
 // Builds the design tokens from design-system/tokens.json into:
-//   src/styles/tokens.css                      CSS custom properties on :root
-//   src/styles/motion.ts                       motion tokens for motion/react
+//   app/src/styles/tokens.css                   CSS custom properties on :root
+//   app/src/styles/motion.ts                    motion tokens for motion/react
 //   design-system/scripts/pen-variables.json   payload for pen.dev SetVariables(payload, true)
 // and checks every tokens.json "contrast-pairs" entry against its WCAG minimum.
 //
@@ -15,8 +15,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
 const TOKENS = path.join(root, "design-system/tokens.json");
 export const OUTPUTS = {
-  css: path.join(root, "src/styles/tokens.css"),
-  motion: path.join(root, "src/styles/motion.ts"),
+  css: path.join(root, "app/src/styles/tokens.css"),
+  motion: path.join(root, "app/src/styles/motion.ts"),
   pen: path.join(root, "design-system/scripts/pen-variables.json"),
 };
 
