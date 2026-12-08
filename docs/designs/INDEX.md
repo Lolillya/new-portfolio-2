@@ -1,6 +1,6 @@
 # Design exports
 
-PNG exports of the frames in `design-system/design-system.pen`, for agents that can't open `.pen` files. Exported at scale 1. Every image was re-exported on 2026-12-08 after the hero was restyled to an atmospheric forest (filenames kept; the 035, 070 and 100 desktop names predate the new frame names). On 2026-12-09 (mobile pass B) the mobile files were added, and the desktop page, the 70% and 100% desktop keyframes and the design system sheet were re-exported. The design notes, motion spec and component list are in `design-system/claude.md`.
+PNG exports of the frames in `design-system/design-system.pen`, for agents that can't open `.pen` files. Exported at scale 1. Every image was re-exported on 2026-12-08 after the hero was restyled to an atmospheric forest (filenames kept; the 035, 070 and 100 desktop names predate the new frame names). On 2026-12-09 (mobile pass B) the mobile files were added, and the desktop page, the 70% and 100% desktop keyframes and the design system sheet were re-exported. The desktop page and the design system sheet were exported again after pass C (tighter Experience and Projects). The design notes, motion spec and component list are in `design-system/claude.md`.
 
 Status: desktop and mobile designed, light theme only; mobile awaiting the user's review. Dark mode is after the MVP; tablet is adapted in the build, not drawn.
 
@@ -8,7 +8,7 @@ Status: desktop and mobile designed, light theme only; mobile awaiting the user'
 
 | File | Frame (id) | Page | Width | What it shows |
 | --- | --- | --- | --- | --- |
-| `light/home-desktop-1440.png` | `Page · Desktop` (`kVi2H`) | Home, full page | 1440 | Hero at night (scroll 0%, atmospheric forest), About, Skills, Experience, Projects (first row in its hover state with the logo plate), Contact and footer |
+| `light/home-desktop-1440.png` | `Page · Desktop` (`kVi2H`) | Home, full page | 1440 | Hero at night (scroll 0%, atmospheric forest), About, Skills, Experience, Projects (first row in its hover state with the logo plate; each stack as one plain line), Contact and footer. Experience entries fit their content (pass C, 2026-12-09) |
 | `light/hero-desktop-1440-scroll-000-night.png` | `Hero · 0% night` (`ZD5Sr`) | Home, hero | 1440 | Keyframe at 0: deep night, misty pines, moon glowing behind the owl, owl awake |
 | `light/hero-desktop-1440-scroll-035-deep-blue.png` | `Hero · 35% fog` (`KghJC`) | Home, hero | 1440 | Keyframe at 0.35: the fog thickens, far pines fade, the moon starts to set |
 | `light/hero-desktop-1440-scroll-070-dawn.png` | `Hero · 70% pre-dawn` (`PGGpc`) | Home, hero | 1440 | Keyframe at 0.7: moon set, cool grey-blue sky warming at the horizon, fog lifting, the branch's right end dissolving into the edge fog, text and nav in day tone |
