@@ -3025,7 +3025,7 @@
                       "fill": "$muted",
                       "textGrowth": "fixed-width",
                       "width": 760,
-                      "content": "The section rail, fixed on the right at 1440. Label then tick, right-aligned. Night tone over the hero; day tone after the turn. Hidden under 1024px.",
+                      "content": "The section rail, a clickable progress bar, fixed on the right at 1440. Label then a pill: the outline is the section, and the ink inside fills from the top as you read through it (empty, partial, full). Night tone over the hero; day tone after the turn. Hidden under 1024px.",
                       "fontFamily": "$font-body",
                       "fontSize": "$text-small",
                       "fontWeight": "normal"
@@ -3035,7 +3035,8 @@
                       "id": "k2Yhk3",
                       "name": "Rail item Stage",
                       "width": "fill_container",
-                      "gap": "$space-xl",
+                      "layout": "vertical",
+                      "gap": "$space-md",
                       "alignItems": "center",
                       "children": [
                         {
@@ -3067,7 +3068,7 @@
                                 "tone": "day",
                                 "state": "default"
                               },
-                              "height": 36,
+                              "height": 44,
                               "cornerRadius": "$radius-tag",
                               "gap": "$space-sm",
                               "padding": [
@@ -3088,13 +3089,29 @@
                                   "fontWeight": "500"
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": 2,
-                                  "id": "mUqDs",
-                                  "name": "Rail Tick",
-                                  "fill": "$rule-strong",
-                                  "width": 3,
-                                  "height": 16
+                                  "type": "frame",
+                                  "id": "cw0Qx",
+                                  "name": "Rail Track",
+                                  "width": 10,
+                                  "height": 32,
+                                  "cornerRadius": 5,
+                                  "stroke": "$ink-2",
+                                  "strokeWidth": 1.5,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 2,
+                                      "id": "gBEsx",
+                                      "x": 3,
+                                      "y": 3,
+                                      "name": "Rail Fill",
+                                      "enabled": false,
+                                      "fill": "$ink",
+                                      "width": 4,
+                                      "height": 26
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -3106,7 +3123,7 @@
                                 "tone": "day",
                                 "state": "active"
                               },
-                              "height": 36,
+                              "height": 44,
                               "cornerRadius": "$radius-tag",
                               "gap": "$space-sm",
                               "padding": [
@@ -3127,13 +3144,29 @@
                                   "fontWeight": "600"
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": 2,
-                                  "id": "YiZ75",
-                                  "name": "Rail Tick",
-                                  "fill": "$accent",
-                                  "width": 3,
-                                  "height": 28
+                                  "type": "frame",
+                                  "id": "B23axG",
+                                  "name": "Rail Track",
+                                  "width": 10,
+                                  "height": 32,
+                                  "cornerRadius": 5,
+                                  "stroke": "$ink-2",
+                                  "strokeWidth": 1.5,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 2,
+                                      "id": "ftQCd",
+                                      "x": 3,
+                                      "y": 3,
+                                      "name": "Rail Fill",
+                                      "enabled": false,
+                                      "fill": "$ink",
+                                      "width": 4,
+                                      "height": 26
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -3145,7 +3178,7 @@
                                 "tone": "day",
                                 "state": "hover"
                               },
-                              "height": 36,
+                              "height": 44,
                               "cornerRadius": "$radius-tag",
                               "gap": "$space-sm",
                               "padding": [
@@ -3166,13 +3199,29 @@
                                   "fontWeight": "500"
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": 2,
-                                  "id": "qGni9",
-                                  "name": "Rail Tick",
-                                  "fill": "$ink-2",
-                                  "width": 3,
-                                  "height": 16
+                                  "type": "frame",
+                                  "id": "AyXO5",
+                                  "name": "Rail Track",
+                                  "width": 10,
+                                  "height": 32,
+                                  "cornerRadius": 5,
+                                  "stroke": "$ink-2",
+                                  "strokeWidth": 1.5,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 2,
+                                      "id": "lmxsz",
+                                      "x": 3,
+                                      "y": 3,
+                                      "name": "Rail Fill",
+                                      "enabled": false,
+                                      "fill": "$ink",
+                                      "width": 4,
+                                      "height": 26
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -3184,7 +3233,7 @@
                                 "tone": "day",
                                 "state": "focus"
                               },
-                              "height": 36,
+                              "height": 44,
                               "cornerRadius": "$radius-tag",
                               "stroke": "$focus",
                               "strokeWidth": 2,
@@ -3207,13 +3256,29 @@
                                   "fontWeight": "500"
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": 2,
-                                  "id": "Av8Zf",
-                                  "name": "Rail Tick",
-                                  "fill": "$rule-strong",
-                                  "width": 3,
-                                  "height": 16
+                                  "type": "frame",
+                                  "id": "cp6tO",
+                                  "name": "Rail Track",
+                                  "width": 10,
+                                  "height": 32,
+                                  "cornerRadius": 5,
+                                  "stroke": "$ink-2",
+                                  "strokeWidth": 1.5,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 2,
+                                      "id": "qZgBn",
+                                      "x": 3,
+                                      "y": 3,
+                                      "name": "Rail Fill",
+                                      "enabled": false,
+                                      "fill": "$ink",
+                                      "width": 4,
+                                      "height": 26
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -3225,7 +3290,7 @@
                                 "tone": "night",
                                 "state": "default"
                               },
-                              "height": 36,
+                              "height": 44,
                               "fill": "$night-sky-mid",
                               "cornerRadius": "$radius-tag",
                               "gap": "$space-sm",
@@ -3247,13 +3312,29 @@
                                   "fontWeight": "500"
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": 2,
-                                  "id": "a562Q",
-                                  "name": "Rail Tick",
-                                  "fill": "$night-ink-2",
-                                  "width": 3,
-                                  "height": 16
+                                  "type": "frame",
+                                  "id": "q1COvj",
+                                  "name": "Rail Track",
+                                  "width": 10,
+                                  "height": 32,
+                                  "cornerRadius": 5,
+                                  "stroke": "$night-ink-2",
+                                  "strokeWidth": 1.5,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 2,
+                                      "id": "ZCoD4",
+                                      "x": 3,
+                                      "y": 3,
+                                      "name": "Rail Fill",
+                                      "enabled": false,
+                                      "fill": "$night-ink",
+                                      "width": 4,
+                                      "height": 26
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -3265,7 +3346,7 @@
                                 "tone": "night",
                                 "state": "active"
                               },
-                              "height": 36,
+                              "height": 44,
                               "fill": "$night-sky-mid",
                               "cornerRadius": "$radius-tag",
                               "gap": "$space-sm",
@@ -3287,13 +3368,29 @@
                                   "fontWeight": "600"
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": 2,
-                                  "id": "DhqiP",
-                                  "name": "Rail Tick",
-                                  "fill": "$accent",
-                                  "width": 3,
-                                  "height": 28
+                                  "type": "frame",
+                                  "id": "bjxmO",
+                                  "name": "Rail Track",
+                                  "width": 10,
+                                  "height": 32,
+                                  "cornerRadius": 5,
+                                  "stroke": "$night-ink-2",
+                                  "strokeWidth": 1.5,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 2,
+                                      "id": "PXzqQ",
+                                      "x": 3,
+                                      "y": 3,
+                                      "name": "Rail Fill",
+                                      "enabled": false,
+                                      "fill": "$night-ink",
+                                      "width": 4,
+                                      "height": 26
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -3305,7 +3402,7 @@
                                 "tone": "night",
                                 "state": "hover"
                               },
-                              "height": 36,
+                              "height": 44,
                               "fill": "$night-sky-mid",
                               "cornerRadius": "$radius-tag",
                               "gap": "$space-sm",
@@ -3327,13 +3424,29 @@
                                   "fontWeight": "500"
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": 2,
-                                  "id": "cLqVb",
-                                  "name": "Rail Tick",
-                                  "fill": "$night-ink",
-                                  "width": 3,
-                                  "height": 16
+                                  "type": "frame",
+                                  "id": "TkQPl",
+                                  "name": "Rail Track",
+                                  "width": 10,
+                                  "height": 32,
+                                  "cornerRadius": 5,
+                                  "stroke": "$night-ink-2",
+                                  "strokeWidth": 1.5,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 2,
+                                      "id": "MLdOf",
+                                      "x": 3,
+                                      "y": 3,
+                                      "name": "Rail Fill",
+                                      "enabled": false,
+                                      "fill": "$night-ink",
+                                      "width": 4,
+                                      "height": 26
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -3345,7 +3458,7 @@
                                 "tone": "night",
                                 "state": "focus"
                               },
-                              "height": 36,
+                              "height": 44,
                               "fill": "$night-sky-mid",
                               "cornerRadius": "$radius-tag",
                               "stroke": "$focus-on-dark",
@@ -3369,13 +3482,179 @@
                                   "fontWeight": "500"
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": 2,
-                                  "id": "nCI9Z",
-                                  "name": "Rail Tick",
-                                  "fill": "$night-ink-2",
-                                  "width": 3,
-                                  "height": 16
+                                  "type": "frame",
+                                  "id": "vmAa7",
+                                  "name": "Rail Track",
+                                  "width": 10,
+                                  "height": 32,
+                                  "cornerRadius": 5,
+                                  "stroke": "$night-ink-2",
+                                  "strokeWidth": 1.5,
+                                  "layout": "none",
+                                  "children": [
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": 2,
+                                      "id": "g6wEu",
+                                      "x": 3,
+                                      "y": 3,
+                                      "name": "Rail Fill",
+                                      "enabled": false,
+                                      "fill": "$night-ink",
+                                      "width": 4,
+                                      "height": 26
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "C8TOC",
+                          "name": "Rail fill states",
+                          "gap": "$space-md",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "hdCTo",
+                              "name": "Rail fill day",
+                              "fill": "$paper",
+                              "cornerRadius": "$radius-tag",
+                              "layout": "vertical",
+                              "padding": "$space-md",
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "id": "DRDiJ",
+                                  "type": "ref",
+                                  "ref": "MmB9F",
+                                  "name": "Rail Empty",
+                                  "fill": "#00000000",
+                                  "variant": {
+                                    "tone": "day",
+                                    "state": "default"
+                                  },
+                                  "descendants": {
+                                    "Lb58u": {
+                                      "content": "Empty"
+                                    },
+                                    "gBEsx": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "p6hYcJ",
+                                  "type": "ref",
+                                  "ref": "MmB9F",
+                                  "name": "Rail Partial",
+                                  "fill": "#00000000",
+                                  "variant": {
+                                    "tone": "day",
+                                    "state": "default"
+                                  },
+                                  "descendants": {
+                                    "Lb58u": {
+                                      "content": "Partial"
+                                    },
+                                    "gBEsx": {
+                                      "enabled": true,
+                                      "height": 10
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "d4iGrg",
+                                  "type": "ref",
+                                  "ref": "MmB9F",
+                                  "name": "Rail Full",
+                                  "fill": "#00000000",
+                                  "variant": {
+                                    "tone": "day",
+                                    "state": "default"
+                                  },
+                                  "descendants": {
+                                    "Lb58u": {
+                                      "content": "Full"
+                                    },
+                                    "gBEsx": {
+                                      "enabled": true,
+                                      "height": 26
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "uBASF",
+                              "name": "Rail fill night",
+                              "fill": "$night-sky-mid",
+                              "cornerRadius": "$radius-tag",
+                              "layout": "vertical",
+                              "padding": "$space-md",
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "id": "s93GU2",
+                                  "type": "ref",
+                                  "ref": "MmB9F",
+                                  "name": "Rail Empty",
+                                  "fill": "#00000000",
+                                  "variant": {
+                                    "tone": "night",
+                                    "state": "default"
+                                  },
+                                  "descendants": {
+                                    "hodnp": {
+                                      "content": "Empty"
+                                    },
+                                    "ZCoD4": {
+                                      "enabled": false
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "p1EB4s",
+                                  "type": "ref",
+                                  "ref": "MmB9F",
+                                  "name": "Rail Partial",
+                                  "fill": "#00000000",
+                                  "variant": {
+                                    "tone": "night",
+                                    "state": "default"
+                                  },
+                                  "descendants": {
+                                    "hodnp": {
+                                      "content": "Partial"
+                                    },
+                                    "ZCoD4": {
+                                      "enabled": true,
+                                      "height": 10
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "Yszcg",
+                                  "type": "ref",
+                                  "ref": "MmB9F",
+                                  "name": "Rail Full",
+                                  "fill": "#00000000",
+                                  "variant": {
+                                    "tone": "night",
+                                    "state": "default"
+                                  },
+                                  "descendants": {
+                                    "hodnp": {
+                                      "content": "Full"
+                                    },
+                                    "ZCoD4": {
+                                      "enabled": true,
+                                      "height": 26
+                                    }
+                                  }
                                 }
                               ]
                             }
@@ -5286,95 +5565,109 @@
                   "type": "frame",
                   "id": "sDUcD",
                   "x": 1232,
-                  "y": 278,
+                  "y": 250,
                   "name": "Section Rail",
                   "width": 140,
                   "layout": "vertical",
-                  "gap": "$space-2xs",
                   "alignItems": "end",
                   "children": [
                     {
-                      "id": "F6YS6h",
+                      "id": "jUZfY",
                       "type": "ref",
                       "ref": "MmB9F",
+                      "name": "Rail Hello",
+                      "fill": "#00000000",
                       "variant": {
                         "tone": "night",
                         "state": "active"
                       },
-                      "name": "Rail Hello",
-                      "fill": "#00000000",
                       "descendants": {
                         "rMjh8": {
                           "content": "Hello"
+                        },
+                        "PXzqQ": {
+                          "enabled": false
                         }
                       }
                     },
                     {
-                      "id": "Fjbao",
+                      "id": "RSoFe",
                       "type": "ref",
                       "ref": "MmB9F",
+                      "name": "Rail About",
+                      "fill": "#00000000",
                       "variant": {
                         "tone": "night",
                         "state": "default"
                       },
-                      "name": "Rail About",
-                      "fill": "#00000000",
                       "descendants": {
                         "hodnp": {
                           "content": "About"
+                        },
+                        "ZCoD4": {
+                          "enabled": false
                         }
                       }
                     },
                     {
-                      "id": "sHh7f",
+                      "id": "DNphC",
                       "type": "ref",
                       "ref": "MmB9F",
+                      "name": "Rail Skills",
+                      "fill": "#00000000",
                       "variant": {
                         "tone": "night",
                         "state": "default"
                       },
-                      "name": "Rail Skills",
-                      "fill": "#00000000",
                       "descendants": {
                         "hodnp": {
                           "content": "Skills"
+                        },
+                        "ZCoD4": {
+                          "enabled": false
                         }
                       }
                     },
                     {
-                      "id": "tyI4z",
+                      "id": "q2Cor",
                       "type": "ref",
                       "ref": "MmB9F",
+                      "name": "Rail Experience",
+                      "fill": "#00000000",
                       "variant": {
                         "tone": "night",
                         "state": "default"
                       },
-                      "name": "Rail Experience",
-                      "fill": "#00000000",
                       "descendants": {
                         "hodnp": {
                           "content": "Experience"
+                        },
+                        "ZCoD4": {
+                          "enabled": false
                         }
                       }
                     },
                     {
-                      "id": "I1uhV",
+                      "id": "oQnsD",
                       "type": "ref",
                       "ref": "MmB9F",
+                      "name": "Rail Projects",
+                      "fill": "#00000000",
                       "variant": {
                         "tone": "night",
                         "state": "default"
                       },
-                      "name": "Rail Projects",
-                      "fill": "#00000000",
                       "descendants": {
                         "hodnp": {
                           "content": "Projects"
+                        },
+                        "ZCoD4": {
+                          "enabled": false
                         }
                       }
                     },
                     {
-                      "id": "d44qC",
+                      "id": "L5QEFG",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Contact",
@@ -5386,6 +5679,9 @@
                       "descendants": {
                         "hodnp": {
                           "content": "Contact"
+                        },
+                        "ZCoD4": {
+                          "enabled": false
                         }
                       }
                     }
@@ -8931,15 +9227,14 @@
                           "type": "frame",
                           "id": "AALqs",
                           "x": 1232,
-                          "y": 278,
+                          "y": 250,
                           "name": "Section Rail",
                           "width": 140,
                           "layout": "vertical",
-                          "gap": "$space-2xs",
                           "alignItems": "end",
                           "children": [
                             {
-                              "id": "uGZz0",
+                              "id": "s95yo",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Hello",
@@ -8951,11 +9246,14 @@
                               "descendants": {
                                 "rMjh8": {
                                   "content": "Hello"
+                                },
+                                "PXzqQ": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "jjKvs",
+                              "id": "qDtAS",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail About",
@@ -8967,11 +9265,14 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "About"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "MIj4e",
+                              "id": "mLfVJ",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Skills",
@@ -8983,11 +9284,14 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Skills"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "cqx8D",
+                              "id": "c5mcbd",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Experience",
@@ -8999,11 +9303,14 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Experience"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "LaC2Z",
+                              "id": "JoumK",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Projects",
@@ -9015,11 +9322,14 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Projects"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "Ekfth",
+                              "id": "jN3zv",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Contact",
@@ -9031,6 +9341,9 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Contact"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             }
@@ -10057,15 +10370,14 @@
                           "type": "frame",
                           "id": "DpBTV",
                           "x": 1232,
-                          "y": 278,
+                          "y": 250,
                           "name": "Section Rail",
                           "width": 140,
                           "layout": "vertical",
-                          "gap": "$space-2xs",
                           "alignItems": "end",
                           "children": [
                             {
-                              "id": "W75WV",
+                              "id": "LGhpc",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Hello",
@@ -10077,11 +10389,15 @@
                               "descendants": {
                                 "rMjh8": {
                                   "content": "Hello"
+                                },
+                                "PXzqQ": {
+                                  "enabled": true,
+                                  "height": 9
                                 }
                               }
                             },
                             {
-                              "id": "W7IRuB",
+                              "id": "rs44L",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail About",
@@ -10093,11 +10409,14 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "About"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "l1AIck",
+                              "id": "n8D9oc",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Skills",
@@ -10109,11 +10428,14 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Skills"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "wVx8d",
+                              "id": "z4SAcK",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Experience",
@@ -10125,11 +10447,14 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Experience"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "vz5GB",
+                              "id": "XlcIx",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Projects",
@@ -10141,11 +10466,14 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Projects"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "kkc1D",
+                              "id": "aGpJ5",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Contact",
@@ -10157,6 +10485,9 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Contact"
+                                },
+                                "ZCoD4": {
+                                  "enabled": false
                                 }
                               }
                             }
@@ -11214,15 +11545,14 @@
                           "type": "frame",
                           "id": "qNZwv",
                           "x": 1232,
-                          "y": 278,
+                          "y": 250,
                           "name": "Section Rail",
                           "width": 140,
                           "layout": "vertical",
-                          "gap": "$space-2xs",
                           "alignItems": "end",
                           "children": [
                             {
-                              "id": "kJn50",
+                              "id": "YPyQ8",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Hello",
@@ -11234,11 +11564,15 @@
                               "descendants": {
                                 "rZ7ll": {
                                   "content": "Hello"
+                                },
+                                "ftQCd": {
+                                  "enabled": true,
+                                  "height": 18
                                 }
                               }
                             },
                             {
-                              "id": "A9zHU",
+                              "id": "QxhGI",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail About",
@@ -11250,11 +11584,14 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "About"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "urZ2l",
+                              "id": "rQHs9",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Skills",
@@ -11266,11 +11603,14 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Skills"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "UsKki",
+                              "id": "n9aNp",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Experience",
@@ -11282,11 +11622,14 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Experience"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "ZO4d2",
+                              "id": "X9Rq0",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Projects",
@@ -11298,11 +11641,14 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Projects"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "lLWtZ",
+                              "id": "J99n6g",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Contact",
@@ -11314,6 +11660,9 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Contact"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             }
@@ -12431,15 +12780,14 @@
                           "type": "frame",
                           "id": "eEsmR",
                           "x": 1232,
-                          "y": 278,
+                          "y": 250,
                           "name": "Section Rail",
                           "width": 140,
                           "layout": "vertical",
-                          "gap": "$space-2xs",
                           "alignItems": "end",
                           "children": [
                             {
-                              "id": "wFWL3",
+                              "id": "WHNZu",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Hello",
@@ -12451,11 +12799,15 @@
                               "descendants": {
                                 "rZ7ll": {
                                   "content": "Hello"
+                                },
+                                "ftQCd": {
+                                  "enabled": true,
+                                  "height": 26
                                 }
                               }
                             },
                             {
-                              "id": "C0tF3",
+                              "id": "F0OMt",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail About",
@@ -12467,11 +12819,14 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "About"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "h4K3k",
+                              "id": "TuXAn",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Skills",
@@ -12483,11 +12838,14 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Skills"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "H0gHo",
+                              "id": "Hl4Fa",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Experience",
@@ -12499,11 +12857,14 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Experience"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "l9XaHk",
+                              "id": "ICpwN",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Projects",
@@ -12515,11 +12876,14 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Projects"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             },
                             {
-                              "id": "b3Ho4E",
+                              "id": "nzn5N",
                               "type": "ref",
                               "ref": "MmB9F",
                               "name": "Rail Contact",
@@ -12531,6 +12895,9 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Contact"
+                                },
+                                "gBEsx": {
+                                  "enabled": false
                                 }
                               }
                             }
@@ -19492,7 +19859,7 @@
                   "type": "frame",
                   "id": "oux5M",
                   "x": 0,
-                  "y": -40,
+                  "y": -588,
                   "name": "Projects (excerpt)",
                   "width": 1440,
                   "layout": "vertical",
@@ -19868,15 +20235,14 @@
                   "type": "frame",
                   "id": "oLK15",
                   "x": 1364,
-                  "y": 270,
+                  "y": 242,
                   "name": "Section Rail (compact)",
                   "layout": "vertical",
-                  "gap": "$space-2xs",
                   "padding": "$space-xs",
                   "alignItems": "end",
                   "children": [
                     {
-                      "id": "S5fe1I",
+                      "id": "mqRVG",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Hello",
@@ -19892,13 +20258,14 @@
                           "content": "Hello",
                           "enabled": false
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": true,
+                          "height": 26
                         }
                       }
                     },
                     {
-                      "id": "cl7iV",
+                      "id": "BkVK6",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail About",
@@ -19914,13 +20281,14 @@
                           "content": "About",
                           "enabled": false
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": true,
+                          "height": 26
                         }
                       }
                     },
                     {
-                      "id": "dXo6k",
+                      "id": "L390Mi",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Skills",
@@ -19936,13 +20304,14 @@
                           "content": "Skills",
                           "enabled": false
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": true,
+                          "height": 26
                         }
                       }
                     },
                     {
-                      "id": "V6RAF",
+                      "id": "tDLg0",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Experience",
@@ -19958,13 +20327,14 @@
                           "content": "Experience",
                           "enabled": false
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": true,
+                          "height": 26
                         }
                       }
                     },
                     {
-                      "id": "gCKLz",
+                      "id": "M8db0D",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Projects",
@@ -19980,13 +20350,14 @@
                           "content": "Projects",
                           "enabled": false
                         },
-                        "YiZ75": {
-                          "fill": "$ink"
+                        "ftQCd": {
+                          "enabled": true,
+                          "height": 10
                         }
                       }
                     },
                     {
-                      "id": "yqs3v",
+                      "id": "fXX3Y",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Contact",
@@ -20002,8 +20373,8 @@
                           "content": "Contact",
                           "enabled": false
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": false
                         }
                       }
                     }
@@ -20025,7 +20396,7 @@
                   "type": "frame",
                   "id": "e1iMb",
                   "x": 0,
-                  "y": -40,
+                  "y": -588,
                   "name": "Projects (excerpt)",
                   "width": 1440,
                   "layout": "vertical",
@@ -20400,20 +20771,19 @@
                 {
                   "type": "frame",
                   "id": "iji17",
-                  "x": 1301,
-                  "y": 270,
+                  "x": 1294,
+                  "y": 242,
                   "name": "Section Rail (expanded)",
                   "fill": "$paper",
                   "cornerRadius": "$radius-control",
                   "stroke": "$rule",
                   "strokeWidth": 1,
                   "layout": "vertical",
-                  "gap": "$space-2xs",
                   "padding": "$space-xs",
                   "alignItems": "end",
                   "children": [
                     {
-                      "id": "Q6eAS",
+                      "id": "OITCe",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Hello",
@@ -20426,13 +20796,14 @@
                         "Lb58u": {
                           "content": "Hello"
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": true,
+                          "height": 26
                         }
                       }
                     },
                     {
-                      "id": "CH36A",
+                      "id": "b3DiKM",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail About",
@@ -20445,13 +20816,14 @@
                         "Lb58u": {
                           "content": "About"
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": true,
+                          "height": 26
                         }
                       }
                     },
                     {
-                      "id": "esplD",
+                      "id": "MCItX",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Skills",
@@ -20464,13 +20836,14 @@
                         "Lb58u": {
                           "content": "Skills"
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": true,
+                          "height": 26
                         }
                       }
                     },
                     {
-                      "id": "PRU6P",
+                      "id": "gNiu8",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Experience",
@@ -20483,13 +20856,14 @@
                         "Lb58u": {
                           "content": "Experience"
                         },
-                        "mUqDs": {
-                          "fill": "$ink-2"
+                        "gBEsx": {
+                          "enabled": true,
+                          "height": 26
                         }
                       }
                     },
                     {
-                      "id": "vwKpE",
+                      "id": "NWzY0",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Projects",
@@ -20502,13 +20876,14 @@
                         "rZ7ll": {
                           "content": "Projects"
                         },
-                        "YiZ75": {
-                          "fill": "$ink"
+                        "ftQCd": {
+                          "enabled": true,
+                          "height": 10
                         }
                       }
                     },
                     {
-                      "id": "VCFRw",
+                      "id": "k5SLnV",
                       "type": "ref",
                       "ref": "MmB9F",
                       "name": "Rail Contact",
@@ -20521,8 +20896,8 @@
                         "t4Gjpp": {
                           "content": "Contact"
                         },
-                        "Av8Zf": {
-                          "fill": "$ink-2"
+                        "qZgBn": {
+                          "enabled": false
                         }
                       }
                     }
