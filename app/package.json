@@ -4,11 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/build-hero-masks.mjs",
     "dev": "vite",
-    "prebuild": "node ../design-system/scripts/build-tokens.mjs --check",
+    "prebuild": "node ../design-system/scripts/build-tokens.mjs --check && node scripts/build-hero-masks.mjs",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",
+    "pretest": "node scripts/build-hero-masks.mjs",
     "test": "node scripts/test.mjs",
     "e2e": "playwright test",
     "lint": "eslint ."
