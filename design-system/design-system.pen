@@ -1725,6 +1725,7 @@
                       "lineHeight": 1.22,
                       "fontFamily": "$font-display",
                       "fontSize": "$text-statement",
+                      "fontWeight": "normal",
                       "letterSpacing": -0.6
                     }
                   ]
@@ -4380,6 +4381,7 @@
                   "lineHeight": 1.22,
                   "fontFamily": "$font-display",
                   "fontSize": "$text-statement",
+                  "fontWeight": "normal",
                   "letterSpacing": -0.6
                 }
               ]
@@ -4904,41 +4906,311 @@
                     },
                     {
                       "type": "frame",
-                      "id": "Jheyq",
-                      "name": "Others Placeholder",
+                      "id": "R1b8U",
+                      "name": "Skill Group Also",
                       "width": "fill_container",
-                      "cornerRadius": "$radius-tag",
-                      "stroke": "$rule-strong",
-                      "strokeWidth": 1,
-                      "strokeDash": [
-                        6,
-                        4
-                      ],
-                      "layout": "vertical",
-                      "gap": "$space-xs",
-                      "padding": "$space-lg",
+                      "gap": "$space-2xl",
                       "children": [
                         {
-                          "type": "text",
-                          "id": "JlXwG",
-                          "name": "Others Title",
-                          "fill": "$ink",
-                          "content": "Others",
-                          "fontFamily": "$font-body",
-                          "fontSize": "$text-body",
-                          "fontWeight": "600"
+                          "type": "frame",
+                          "id": "ERVzl",
+                          "name": "Also Title Column",
+                          "width": 395,
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jEx47",
+                              "name": "Group Title",
+                              "fill": "$ink",
+                              "content": "Also",
+                              "fontFamily": "$font-display",
+                              "fontSize": "$text-lede",
+                              "fontWeight": "500"
+                            }
+                          ]
                         },
                         {
-                          "type": "text",
-                          "id": "yakTn",
-                          "name": "Others Note",
-                          "fill": "$muted",
-                          "textGrowth": "fixed-width",
+                          "type": "frame",
+                          "id": "lZPuc",
+                          "name": "Also List",
                           "width": "fill_container",
-                          "content": "[Placeholder] The current site lists about 40 more tools as an icon wall. Send their names and they go here as one line of text.",
-                          "fontFamily": "$font-body",
-                          "fontSize": "$text-small",
-                          "fontWeight": "normal"
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "eyO38",
+                              "name": "Also Row Web",
+                              "width": "fill_container",
+                              "stroke": "$rule",
+                              "gap": "$space-lg",
+                              "padding": [
+                                "$space-xs",
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "wsi2S",
+                                  "name": "Also Label",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 120,
+                                  "content": "Web",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "njd8D",
+                                  "name": "Also Names",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "HTML, CSS, Next.js, Vite, Redux, React Query, tRPC, shadcn/ui, Lucide",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-body",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZeIGw",
+                              "name": "Also Row Languages",
+                              "width": "fill_container",
+                              "stroke": "$rule",
+                              "gap": "$space-lg",
+                              "padding": [
+                                "$space-xs",
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "AjLsf",
+                                  "name": "Also Label",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 120,
+                                  "content": "Languages",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "fJMGi",
+                                  "name": "Also Names",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "JavaScript, C#, Bash",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-body",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "RESZ2",
+                              "name": "Also Row Mobile",
+                              "width": "fill_container",
+                              "stroke": "$rule",
+                              "gap": "$space-lg",
+                              "padding": [
+                                "$space-xs",
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bbod1",
+                                  "name": "Also Label",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 120,
+                                  "content": "Mobile",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BrX0i",
+                                  "name": "Also Names",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "React Native, Expo",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-body",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HvTfN",
+                              "name": "Also Row Data",
+                              "width": "fill_container",
+                              "stroke": "$rule",
+                              "gap": "$space-lg",
+                              "padding": [
+                                "$space-xs",
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "n4lfNw",
+                                  "name": "Also Label",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 120,
+                                  "content": "Data",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "TB9q6",
+                                  "name": "Also Names",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "SQLite, MSSQL",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-body",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "aDXsA",
+                              "name": "Also Row Workflow",
+                              "width": "fill_container",
+                              "stroke": "$rule",
+                              "gap": "$space-lg",
+                              "padding": [
+                                "$space-xs",
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "sFSOT",
+                                  "name": "Also Label",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 120,
+                                  "content": "Workflow",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "QrjJE",
+                                  "name": "Also Names",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "GitHub, npm, Swagger, Figma",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-body",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "eoKIW",
+                              "name": "Also Row Platforms",
+                              "width": "fill_container",
+                              "stroke": "$rule",
+                              "gap": "$space-lg",
+                              "padding": [
+                                "$space-xs",
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "r9i7Fi",
+                                  "name": "Also Label",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 120,
+                                  "content": "Platforms",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "AkFFr",
+                                  "name": "Also Names",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Windows, Ubuntu",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-body",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "aJinU",
+                              "name": "Also Row Blockchain",
+                              "width": "fill_container",
+                              "stroke": "$rule",
+                              "gap": "$space-lg",
+                              "padding": [
+                                "$space-xs",
+                                0
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "X4jdz",
+                                  "name": "Also Label",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": 120,
+                                  "content": "Blockchain",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BSWbd",
+                                  "name": "Also Names",
+                                  "fill": "$ink",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Solidity, Hardhat, MetaMask, Ethereum",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-body",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
                         }
                       ]
                     }
