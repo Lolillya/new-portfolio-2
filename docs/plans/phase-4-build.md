@@ -1,6 +1,6 @@
 # Phase 4: Build
 
-> Owned by **architect**. Written 2026-12-09. How the site is built is in `docs/architecture.md` (section numbers below, as "§"). What it looks like and how it moves is in `design-system/claude.md` and `docs/designs/`.
+> Owned by **architect**. Written 2026-12-09, and updated the same day once P2 to P4 were done. How the site is built is in `docs/architecture.md` (section numbers below, as "§"). What it looks like and how it moves is in `design-system/claude.md` and `docs/designs/`.
 
 ## Rules for every task
 
@@ -11,14 +11,14 @@
 - **No invented content.** Copy comes from `docs/designs/COPY.md`; unknowns stay as the design's placeholders.
 - **Before investigating any tool problem,** grep `.claude/learnings.md` (#vitest #windows #pendev).
 
-## Prerequisites from ui-designer (one pen.dev session, no image generation)
+## Prerequisites from ui-designer: all done (2026-12-09)
 
-| # | Task | Files | Done when |
+| # | Task | Output | Status |
 | --- | --- | --- | --- |
-| P1 | Token build script | `design-system/scripts/build-tokens.mjs`, `src/styles/tokens.css`, `src/styles/motion.ts` | **Done** (2026-12-09), per the contract in `design-system/claude.md` |
-| P2 | Verbatim copy dump | `docs/designs/COPY.md` | every text node of `Page · Desktop`, `Home · 390` and `Menu · 390 · open`, grouped by section in page order, copied character for character (apostrophes, line breaks in the headline, placeholders), with the mobile-only differences marked |
-| P3 | Hero layout export | `design-system/assets/hero-layout.json` | for `desktop` (1440 x 900) and `mobile` (390 x 844): every named layer in the Motion table with its box (scene units), paint (token names and stop positions), CSS blur (pen.dev radius halved), plus the stars (x, y, size, opacity), moon, owl, owl rim, lids, and the hero text block's box; layer names match the Motion table exactly |
-| P4 | Design calls the build needs | `design-system/claude.md` | decided and written down: (a) the rail's behaviour past the hero, since at 1440 it overlaps the content column at x of about 1360; (b) whether the desktop nav takes the paper fill after the hero; (c) whether Contact joins the rail; (d) which project `infectino.png` belongs to, if known; (e) the "inline SVG paths" line updated to the mask approach (architecture §5.2) |
+| P1 | Token build script | `design-system/scripts/build-tokens.mjs` → `src/styles/tokens.css`, `src/styles/motion.ts` | **Done**; contract in `design-system/claude.md` |
+| P2 | Verbatim copy dump | `docs/designs/COPY.md` | **Done**; the source for `constants.json`, the accessible labels and the list of mismatches |
+| P3 | Hero layout export | `design-system/assets/hero-layout.json` | **Done**: 32 layers per breakpoint, with names matching the Motion table and the near group marked `"group": "near"` |
+| P4 | Design calls | "Build calls (P4, 2026-12-09)" in `design-system/claude.md` | **Done**: (a) the rail folds to ticks past the hero; (b) the desktop nav takes the 72px paper bar; (c) Contact joins the rail, six items; (d) the logo pairings, `infectino` → Multimodal; (e) masks recorded in the spec |
 
 ## Build tasks
 
@@ -87,15 +87,18 @@
 - **Files:**
   - `src/content/constants.json`, `src/content/types.ts`, `src/content/index.ts`
   - `src/content/skill-icons.ts`, `src/content/project-logos.ts`, `src/content/content.test.ts`
-  - `src/assets/projects/*`: SVGs copied as they are; PNGs resized to at most 400 x 256 and 30 KB each
+  - `src/assets/projects/*`: SVGs copied as they are; PNGs resized to at most 400 x 256 and 30 KB each. Crop `infectino.png` to (368, 231)–(916, 977) of its 1280² canvas **before** resizing (architecture §3.1)
 - **Done when:**
   - `constants.json` matches `docs/designs/COPY.md` word for word. Spot-check five strings, including the headline, one Experience description and one "Also" row;
+  - COPY.md's mismatches (`Javascript`, `.Net Core`, `ir1ya` and the rest) are copied as written, not corrected;
+  - the logo keys follow the table in architecture §3.1: Multimodal Banana Panama Disease Detection System is `infectino`, and Prison Coin is `null`;
+  - `a11y` holds "Menu", "Close menu", "Sections" and "About", from COPY.md's labels table;
   - the shape is the `Content` type in §3.1, and `content` is assigned to that type, so `tsc` fails on a missing field;
   - `content.test.ts` passes every check in §3.3, including the fixture check that a broken href is caught;
   - the `LAUNCH=1` test fails, listing every placeholder;
   - `skill-icons.ts` reads `design-system/assets/skills/*.svg` with `import.meta.glob` (`?raw`) and uses no `dangerouslySetInnerHTML`;
   - `LICENSE-devicon` reaches the build: the Devicon notice is copied to `public/licenses/devicon.txt`;
-  - Prison Coin has `logo: null`, and so does any pairing P4 left unconfirmed.
+  - the cropped `infectino` logo fills the 200 x 128 plate the way the other logos do (attach a screenshot).
 
 ### 5. Layout shell
 
@@ -104,9 +107,16 @@
 - **Done when:**
   - the landmarks, the six section stubs with ids and `scroll-margin-top`, and the skip link to `#main` are in place (§1, §6);
   - the nav has the home link labelled from `content.owner.homeLabel`, and the CV link goes through `ContentLink`, so the placeholder shows as text;
-  - the rail is visible at 1024 and up, with `aria-current` following the section in view, and it follows P4(a);
-  - the menu button is visible below 1024; it is a stub that opens nothing yet;
-  - the tone and fill classes are wired to `HeroProgress`, with `heroGone` from a sentinel (§5.4);
+  - the nav bar is fixed and 72px tall at every width; it is transparent in the hero, then gets the paper fill, the bottom `rule`, and its content moved from y 28 to y 12 when `heroGone` (§5.4);
+  - `scroll-margin-top: 72px` is set on every section;
+  - the rail shows at 1024 and up, with six items and its centre at `top: 44svh; translate: 0 -50%`:
+    - it is labelled in the hero, compact past the hero and always without JS, and expanded on `:hover` and `:focus-within` (the §5.4 state table);
+    - compact labels are `opacity: 0` but still in the accessibility tree;
+    - compact ticks are `ink-2` and `ink`;
+    - its `<nav>` is labelled "Sections", and `aria-current` follows the section in view;
+  - the screenshots match `nav-desktop-1440-scrolled.png`, `rail-desktop-1440-over-content.png` and `rail-desktop-1440-over-content-expanded.png`;
+  - the menu button is visible below 1024, labelled "Menu"; it is a stub that opens nothing yet;
+  - the tone, bar and rail-fold classes are wired to `HeroProgress`, with `heroGone` from a sentinel (§5.4); the fold transitions are instant under reduced motion;
   - the unit tests pass.
 
 ### 6a. About and Skills
@@ -144,7 +154,9 @@
 - **Owner:** frontend-dev
 - **Files:** `scripts/build-hero-masks.mjs`, `package.json` (`predev`, `prebuild`), `src/sections/hero/{Hero,Scene,SceneLayer,HeroText}.tsx`, `src/sections/hero/layers.ts`, `src/sections/hero/tracks.ts` (the p 0 values only, for now), `src/styles/main.css` (the grain, and the reduced-motion and no-JS rules)
 - **Done when:**
-  - the masks are generated from `hero-scene.json` (none committed); the layers come from `layers.ts` data, with no per-layer JSX (§5.2, §5.3);
+  - the masks are generated from `hero-scene.json` (none committed);
+  - the layers come from `layers.ts`, which imports `design-system/assets/hero-layout.json` (32 layers per breakpoint) and joins it by name; there is no per-layer JSX (§5.2, §5.3);
+  - the `"group": "near"` layers share one parallax wrapper;
   - the scene box rules hold (§5.1);
   - screenshots at 1440 x 900 and 390 x 844 match `hero-desktop-1440-scroll-000-night.png` and `hero-mobile-390-night.png` by eye. Send them, with 768 x 1024, 1024 x 768 and 1440 x 760, to ui-designer, who accepts the tablet and short-laptop crops or asks for changes;
   - the `h1` is the night copy, and the day copy is `aria-hidden`;
@@ -157,6 +169,7 @@
 - **Files:** `src/sections/hero/tracks.ts`, `tracks.test.ts`, `SceneLayer.tsx`, `HeroText.tsx`, `src/hooks/HeroProgress.tsx`
 - **Done when:**
   - every row of the Motion layer table, desktop and mobile, is in `tracks.ts`, including the extra stops (§5.3);
+  - `mobileTracks` has the three overrides: the moon (+100 at 0.35, +440 by 0.6), `Paper Fade`, and `Low Mist`, which starts at op 0.3 (not 0.4);
   - `tracks.test.ts` pins the values at 0, 0.35, 0.7 and 1 and at the extra stops, and checks that the layer names match `hero-layout.json` both ways;
   - screenshots at p 0.35, 0.7 and 1 match the keyframe PNGs at 390 and 1440 by eye;
   - the tone switches at p 0.5, and the text crossfades over 0.48 to 0.52;
@@ -198,7 +211,7 @@
 - **Owner:** frontend-dev
 - **Files:** `src/components/MenuSheet.tsx`, `Nav.tsx`, `src/styles/main.css`
 - **Done when:**
-  - the native `<dialog>` with `showModal()` has every behaviour in §6 "Menu sheet": the labels, `autoFocus` on the first link, Esc, focus returned to the menu button, the scroll lock, a link that closes the menu and then scrolls, and `aria-current`;
+  - the native `<dialog>` with `showModal()` has every behaviour in §6 "Menu sheet": the labels from `content.a11y` (the dialog "Menu", the close button "Close menu"), `autoFocus` on the first link, Esc, focus returned to the menu button, the scroll lock, a link that closes the menu and then scrolls, and `aria-current`;
   - the CSS fade (160ms) and link rise (8px, 40ms stagger) are instant under reduced motion;
   - with JS off, the menu button is hidden.
 
@@ -256,4 +269,4 @@
 2. **CV:** please send the PDF you want published. Before it ships, its file metadata (author, address and so on) should be checked and stripped.
 3. **Experience dates:** what dates should each of the four entries show?
 4. **Hosting:** should the redesign replace the current Vercel project (`plsss-no.vercel.app`, keeping its URL), or go to a new project? Is there a custom domain?
-5. **Logos and copy:** which project does `infectino.png` belong to? And is the copy that ui-designer proposed on 2026-12-04 approved as it now appears in the designs?
+5. **Spellings and the footer name:** `docs/designs/COPY.md` lists mismatches in the copy: `Javascript` vs `JavaScript`, `.Net Core` vs `.NET Core`, `Yolo` vs `YOLO`, `ShadCN` vs `shadcn/ui`, `Nativewind`, `Nest.js`, and the `© 2026 ir1ya` copyright. Which spellings do you want, and is `ir1ya` the name for the footer? The build copies them as they are until you say.
