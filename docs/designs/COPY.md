@@ -1,7 +1,7 @@
 # Copy: every text node in the designs
 
 > Written by ui-designer on 2026-12-09 (plan task P2; product-name spellings updated the same day) from `design-system/design-system.pen`: `Page · Desktop` (`kVi2H`), `Home · 390` (`M3jLsy`), `Menu · 390 · open` (`Ktmxn`), `Nav · 390 · over content` (`uF9lU`) and the new `Desktop · after the hero` (`iAymD`). The text is copied character for character from the nodes, not from the PNGs.
-> `src/content/constants.json` is filled from this file. Placeholders (`[...]`) are kept exactly as drawn. Nothing here is new copy except the labels marked **proposed** under "Labels for assistive tech".
+> `app/src/content/constants.json` is filled from this file. Placeholders (`[...]`) are kept exactly as drawn. Nothing here is new copy except the labels marked **proposed** under "Labels for assistive tech".
 
 **Conventions**
 
