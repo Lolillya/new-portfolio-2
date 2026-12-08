@@ -4,6 +4,7 @@
 
 ## Rules for every task
 
+- **The frontend lives in `app/`** (user decision, 2026-12-09; architecture §2 and §2.1). **In the task "Files" lists, paths are relative to `app/`.** The exceptions are paths that start with `design-system/` or `docs/`, and files marked "(root)". Run every npm command from `app/` (`cd app`), or from the root with `npm --prefix app …`. Never create a root `package.json`.
 - **One task is one reviewable change.** Each task ends with code-reviewer's "OK to commit", and the lead commits it, split by concern. Agents don't commit.
 - **"Done when" means shown, not claimed.** Paste the command output or the screenshot path in the hand-off (`verification-before-completion`).
 - **Unit tests ship with the code they test** (Vitest + RTL). qa-tester owns the end-to-end suite and the manual checklist.
@@ -15,7 +16,7 @@
 
 | # | Task | Output | Status |
 | --- | --- | --- | --- |
-| P1 | Token build script | `design-system/scripts/build-tokens.mjs` → `src/styles/tokens.css`, `src/styles/motion.ts` | **Done**; contract in `design-system/claude.md` |
+| P1 | Token build script | `design-system/scripts/build-tokens.mjs` → `app/src/styles/tokens.css`, `app/src/styles/motion.ts` | **Done**; contract in `design-system/claude.md` |
 | P2 | Verbatim copy dump | `docs/designs/COPY.md` | **Done**; the source for `constants.json`, the accessible labels and the list of mismatches |
 | P3 | Hero layout export | `design-system/assets/hero-layout.json` | **Done**: 32 layers per breakpoint, with names matching the Motion table and the near group marked `"group": "near"` |
 | P4 | Design calls | "Build calls (P4, 2026-12-09)" in `design-system/claude.md` | **Done**: (a) the rail folds to ticks past the hero; (b) the desktop nav takes the 72px paper bar; (c) Contact joins the rail, six items; (d) the logo pairings, `infectino` → Multimodal; (e) masks recorded in the spec |
@@ -44,20 +45,23 @@
 - **Owner:** frontend-dev
 - **Files:**
   - `package.json`, `package-lock.json`
-  - `vite.config.ts`, `tsconfig.json` (plus `tsconfig.node.json` if Vite's template needs it)
+  - `vite.config.ts`, `tsconfig.json` (plus `tsconfig.app.json` and `tsconfig.node.json` if Vite's template splits them)
+  - `eslint.config.js`
   - `index.html`, `src/main.tsx`, `src/App.tsx`
   - `scripts/test.mjs`, `src/test/setup.ts`
   - `playwright.config.ts`
-  - `.gitignore`, `.gitattributes`
+  - `.gitignore` (root)
 - **Dependencies (current stable, all free and open source):**
   - runtime: `react`, `react-dom`, `motion`, `@fontsource-variable/besley`, `@fontsource-variable/hanken-grotesk`;
-  - dev: `typescript`, `vite`, `@vitejs/plugin-react`, `tailwindcss`, `@tailwindcss/vite`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@playwright/test`, `@axe-core/playwright`, and optionally `@capsizecss/metrics` for the font fallback numbers.
+  - dev: `typescript`, `vite`, `@vitejs/plugin-react`, `tailwindcss`, `@tailwindcss/vite`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@playwright/test`, `@axe-core/playwright`, `eslint`, `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`, and optionally `@capsizecss/metrics` for the font fallback numbers.
 - **Done when:**
-  - `tsconfig` has `strict`, `noUncheckedIndexedAccess` and `resolveJsonModule`;
-  - `npm run dev` serves the page, and `npm run build` succeeds;
+  - everything is inside `app/`, and the repo root has no `package.json`, lockfile or `node_modules/`;
+  - `tsconfig` has `strict`, `noUncheckedIndexedAccess` and `resolveJsonModule`, the `@design/*` path, and `include: ["src", "../design-system/assets/*.json"]` (§2.1);
+  - `vite.config.ts` has the `@design` alias and `server.fs.allow` set to the workspace root plus `design-system/assets` only (§2.1);
+  - in `app/`, `npm run dev` serves the page, and `npm run build` and `npm run lint` succeed;
   - `npm test` runs one passing smoke test through `scripts/test.mjs`, the drive-letter fix from learnings #vitest #windows;
-  - `.gitignore` lists `dist/`, `dist-ssr/`, `src/assets/hero/`, `test-results/`, `playwright-report/`, `.vercel/` and `.env*`;
-  - `.gitattributes` pins `src/styles/tokens.css` and `src/styles/motion.ts` to `eol=lf`.
+  - the root `.gitignore` gains exactly `dist-ssr/` and `app/src/assets/hero/` (the other patterns are already there and match at any depth; §10);
+  - the `.gitattributes` LF pins (already at `app/src/styles/…`) are unchanged.
 
 ### 2. Prerender and the `.js` flag
 
@@ -72,8 +76,10 @@
 ### 3. Tokens and fonts wiring
 
 - **Owner:** frontend-dev
-- **Files:** `src/styles/main.css`, `src/styles/fonts.css`, `src/styles/tokens.test.ts`, `package.json` (`prebuild`: `build-tokens.mjs --check`)
+- **Files:** `src/styles/main.css`, `src/styles/fonts.css`, `src/styles/tokens.test.ts`, `package.json` (`prebuild`: `node ../design-system/scripts/build-tokens.mjs --check`)
 - **Done when:**
+  - a `@design/…` import (for example `hero-layout.json`) works in `npm run dev` with no 403, and also in `npm run build`;
+  - `tokens.test.ts` reads its files with `new URL(…, import.meta.url)`;
   - `tokens.css` is imported unlayered; the defaults are cleared; every token is mapped in `@theme inline`, and the fonts carry their fallback stack in the mapping (§4.1);
   - `tokens.test.ts` passes, and fails when a mapping line is removed;
   - a build in which `bg-red-500` is used emits no rule for it;
@@ -96,7 +102,7 @@
   - the shape is the `Content` type in §3.1, and `content` is assigned to that type, so `tsc` fails on a missing field;
   - `content.test.ts` passes every check in §3.3, including the fixture check that a broken href is caught;
   - the `LAUNCH=1` test fails, listing every placeholder;
-  - `skill-icons.ts` reads `design-system/assets/skills/*.svg` with `import.meta.glob` (`?raw`) and uses no `dangerouslySetInnerHTML`;
+  - `skill-icons.ts` reads `design-system/assets/skills/*.svg` with `import.meta.glob("@design/skills/*.svg", { query: "?raw", import: "default", eager: true })` and uses no `dangerouslySetInnerHTML`;
   - `LICENSE-devicon` reaches the build: the Devicon notice is copied to `public/licenses/devicon.txt`;
   - the cropped `infectino` logo fills the 200 x 128 plate the way the other logos do (attach a screenshot).
 
@@ -154,7 +160,7 @@
 - **Owner:** frontend-dev
 - **Files:** `scripts/build-hero-masks.mjs`, `package.json` (`predev`, `prebuild`), `src/sections/hero/{Hero,Scene,SceneLayer,HeroText}.tsx`, `src/sections/hero/layers.ts`, `src/sections/hero/tracks.ts` (the p 0 values only, for now), `src/styles/main.css` (the grain, and the reduced-motion and no-JS rules)
 - **Done when:**
-  - the masks are generated from `hero-scene.json` (none committed);
+  - the masks are generated from `design-system/assets/hero-scene.json` into `app/src/assets/hero/`; after `npm run build`, `git status` shows none of them (the root `.gitignore` entry works);
   - the layers come from `layers.ts`, which imports `design-system/assets/hero-layout.json` (32 layers per breakpoint) and joins it by name; there is no per-layer JSX (§5.2, §5.3);
   - the `"group": "near"` layers share one parallax wrapper;
   - the scene box rules hold (§5.1);
@@ -246,7 +252,8 @@
 - **Files:** none in the repo, beyond any `vercel.json` fix that comes out of it
 - **Done when:**
   - the user has connected the Git repo to a Vercel Hobby project (open question 4). This is the user's account action, so no agent signs up or logs in;
-  - a preview deploy builds green;
+  - the project's **Root Directory is `app`**, and **"Include files outside the root directory in the Build Step" is enabled**. Both are checked in the project settings; the second is an assumption until then (architecture §2.1);
+  - a preview deploy builds green, and its build log shows the `build-tokens.mjs --check` step passing, which proves `../design-system` was reachable;
   - qa-tester confirms with `curl -I` that the CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy` and `X-Frame-Options` headers are present and that `/assets/*` is immutable;
   - the console has no CSP violations at 390 and 1440;
   - an unknown path returns 404;
@@ -255,8 +262,13 @@
 ### 14. README
 
 - **Owner:** docs-writer
-- **Files:** `README.md`
-- **Done when:** a newcomer can find install, dev, test, e2e, build and deploy steps; where content lives (`src/content/constants.json`); how tokens are regenerated; and the placeholder launch gate (`LAUNCH=1 npm test`).
+- **Files:** `README.md` (root)
+- **Done when:**
+  - the README says first to `cd app` (or use `npm --prefix app`), and never to run npm at the root;
+  - a newcomer can find the install, dev, test, e2e, lint, build and deploy steps, including Vercel's Root Directory `app`;
+  - it says where content lives (`app/src/content/constants.json`);
+  - it says how tokens are regenerated (`node design-system/scripts/build-tokens.mjs` from the root);
+  - it explains the placeholder launch gate (`LAUNCH=1 npm test` in `app/`).
 
 ## Out of Phase 4
 
