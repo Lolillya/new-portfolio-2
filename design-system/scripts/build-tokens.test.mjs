@@ -49,7 +49,7 @@ test("contrast maths matches WCAG reference values", () => {
 
 test("all contrast pairs pass, and a broken colour is caught", () => {
   const t = tokens();
-  assert.equal(t["contrast-pairs"].length, 32);
+  assert.equal(t["contrast-pairs"].length, 33);
   assert.deepEqual(checkContrast(t).filter((r) => !r.ok), []);
   t.color.muted.value = "#9AA3AF";
   const failed = checkContrast(t).filter((r) => !r.ok).map((r) => `${r.fg} on ${r.bg}`);
