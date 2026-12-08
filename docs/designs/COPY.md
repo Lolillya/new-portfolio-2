@@ -1,6 +1,6 @@
 # Copy: every text node in the designs
 
-> Written by ui-designer on 2026-12-09 (plan task P2) from `design-system/design-system.pen`: `Page · Desktop` (`kVi2H`), `Home · 390` (`M3jLsy`), `Menu · 390 · open` (`Ktmxn`), `Nav · 390 · over content` (`uF9lU`) and the new `Desktop · after the hero` (`iAymD`). The text is copied character for character from the nodes, not from the PNGs.
+> Written by ui-designer on 2026-12-09 (plan task P2; product-name spellings updated the same day) from `design-system/design-system.pen`: `Page · Desktop` (`kVi2H`), `Home · 390` (`M3jLsy`), `Menu · 390 · open` (`Ktmxn`), `Nav · 390 · over content` (`uF9lU`) and the new `Desktop · after the hero` (`iAymD`). The text is copied character for character from the nodes, not from the PNGs.
 > `src/content/constants.json` is filled from this file. Placeholders (`[...]`) are kept exactly as drawn. Nothing here is new copy except the labels marked **proposed** under "Labels for assistive tech".
 
 **Conventions**
@@ -86,10 +86,10 @@ Every entry's dates are the placeholder `[Dates to confirm]`.
 
 | # | Company (`h3`) | Role | Description | Tags, in order |
 | --- | --- | --- | --- | --- |
-| 1 | `CHED` | `Frontend developer` | `Built a responsive event website in React (Vite), Tailwind CSS and GSAP from Figma mockups, serving hundreds of concurrent users.` | `Vite React`, `Javascript`, `TypeScript`, `HTML`, `CSS`, `Tailwind CSS`, `GSAP`, `ShadCN` |
+| 1 | `CHED` | `Frontend developer` | `Built a responsive event website in React (Vite), Tailwind CSS and GSAP from Figma mockups, serving hundreds of concurrent users.` | `Vite React`, `JavaScript`, `TypeScript`, `HTML`, `CSS`, `Tailwind CSS`, `GSAP`, `shadcn/ui` |
 | 2 | `Contractual developer` | `Software engineer` | `Shipped a full-stack inventory platform with role-based access that replaced a client’s manual tracking, with REST APIs for products, users and transactions.` | `React`, `.NET`, `C#`, `MySQL`, `Docker` |
-| 3 | `Hafstaff` | `Shopify developer` | `Extended Shopify storefronts with Liquid, GraphQL and Shopify CLI to improve page loads and checkout, and built reusable components from Figma.` | `Liquid Shopify`, `HTML`, `CSS`, `Javascript`, `TypeScript` |
-| 4 | `Cloudnode` | `Backend game developer` | `Built Node.js and TypeScript services and REST APIs for gameplay loops and Ethereum smart-contract interactions, and fixed game-state bottlenecks.` | `Nest.js`, `TypeScript`, `Prisma ORM`, `Postman`, `Docker`, `PostgreSQL`, `Vitest` |
+| 3 | `Hafstaff` | `Shopify developer` | `Extended Shopify storefronts with Liquid, GraphQL and Shopify CLI to improve page loads and checkout, and built reusable components from Figma.` | `Liquid Shopify`, `HTML`, `CSS`, `JavaScript`, `TypeScript` |
+| 4 | `Cloudnode` | `Backend game developer` | `Built Node.js and TypeScript services and REST APIs for gameplay loops and Ethereum smart-contract interactions, and fixed game-state bottlenecks.` | `NestJS`, `TypeScript`, `Prisma ORM`, `Postman`, `Docker`, `PostgreSQL`, `Vitest` |
 
 - **Desktop only:** the sticky index pane repeats each company and role (`CHED` / `Frontend developer`, and so on). It is `aria-hidden`, so it adds no copy to the content model.
 - **Mobile only:** the four position ticks in each sticky head carry no text.
@@ -100,13 +100,13 @@ Every entry's dates are the placeholder `[Dates to confirm]`.
 
 | # | Name (`h3`) | Description | Stack (one text node, as drawn) | Logo |
 | --- | --- | --- | --- | --- |
-| 1 | `Chedx Website` | `Event website for CHEDx 2.0, CHED’s national IT education summit.` | `Vite React, Tailwind CSS, TypeScript, ShadCN, GSAP` | `chedx` |
-| 2 | `Prison Coin` | `A permissioned blockchain currency for correctional facilities: secure, accountable, transparent.` | `Vite React, Tailwind CSS, TypeScript, .Net Core, C#, Ganache, Solidity, Hardhat, Docker` | none (`null`) |
-| 3 | `Multimodal Banana Panama Disease Detection System` | `Detects Panama disease in banana plants with IoT sensors and image classification.` | `Vite React, React Native, Tailwind CSS, Nativewind CSS, TypeScript, .Net Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4` | `infectino` (P4) |
+| 1 | `CHEDx Website` | `Event website for CHEDx 2.0, CHED’s national IT education summit.` | `Vite React, Tailwind CSS, TypeScript, shadcn/ui, GSAP` | `chedx` |
+| 2 | `Prison Coin` | `A permissioned blockchain currency for correctional facilities: secure, accountable, transparent.` | `Vite React, Tailwind CSS, TypeScript, .NET Core, C#, Ganache, Solidity, Hardhat, Docker` | none (`null`) |
+| 3 | `Multimodal Banana Panama Disease Detection System` | `Detects Panama disease in banana plants with IoT sensors and image classification.` | `Vite React, React Native, Tailwind CSS, NativeWind, TypeScript, .NET Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4` | `infectino` (P4) |
 | 4 | `Prince Educational Supplies Inventory System` | `Replaced manual processes with invoice tracking, supplier stock levels and analytics.` | `Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM` | `prince` |
-| 5 | `Closeout Connection` | `Shopify Liquid store for a New York luxury homeware retailer.` | `HTML, CSS, Javascript, Liquid Shopify` | `closeout-connection` |
-| 6 | `PopStop E-Commerce Website` | `Shopify Liquid store for a New Zealand pop culture collectibles shop.` | `HTML, CSS, Javascript, Liquid Shopify` | `popstop` |
-| 7 | `PeelHealth` | `Flutter app that detects banana diseases with YOLO, built front to back.` | `Flutter, Dart, SQLite, Yolo, Ultralitycs, Machine Learning` | `peelhealth` |
+| 5 | `Closeout Connection` | `Shopify Liquid store for a New York luxury homeware retailer.` | `HTML, CSS, JavaScript, Liquid Shopify` | `closeout-connection` |
+| 6 | `PopStop E-Commerce Website` | `Shopify Liquid store for a New Zealand pop culture collectibles shop.` | `HTML, CSS, JavaScript, Liquid Shopify` | `popstop` |
+| 7 | `PeelHealth` | `Flutter app that detects banana diseases with YOLO, built front to back.` | `Flutter, Dart, SQLite, YOLO, Ultralytics, Machine Learning` | `peelhealth` |
 
 - The Logo column is not drawn text; it is the pairing recorded in `design-system/claude.md` (P4). Logos show only in the desktop hover plate, never on mobile.
 
@@ -154,15 +154,10 @@ Named in the spec (`design-system/claude.md`, `docs/architecture.md`):
 
 ## Mismatches and likely typos (reported, not changed)
 
-Nothing below was changed in the design. Each one needs the user's call.
+Items 1 and 2 still need the user's call; nothing was changed for them.
+
+**Resolved on 2026-12-09 (user decision, copy pass):** product names now follow their official spelling everywhere they are drawn: `JavaScript`, `.NET Core`, `YOLO`, `shadcn/ui`, `NativeWind`, `NestJS`, `Ultralytics`, and the project name `CHEDx Website`. The tables above already use them.
 
 1. **The CV link in the desktop nav** draws `CV` with no placeholder, but the mobile menu draws `CV` `[CV link to confirm]`. Built through `ContentLink`, the desktop nav will show the placeholder too until the real link arrives. That is the honest behaviour, and the design should follow it.
-2. **The copyright reads `© 2026 ir1ya`,** not `Jerald`. It looks like a handle carried over from the old site. Confirm it is the name the owner wants in the footer.
-3. **`Javascript` and `JavaScript`:** the CHED and Hafstaff tags and the Closeout and PopStop stacks spell it `Javascript`, while the "Also" row spells it `JavaScript`.
-4. **`.Net Core` and `.NET Core`:** the Prison Coin and Multimodal stacks use `.Net Core`; Skills uses `.NET Core`.
-5. **`Yolo` and `YOLO`:** the PeelHealth stack says `Yolo`; its description says `YOLO`.
-6. **`Ultralitycs`:** the library is spelled `Ultralytics`. CLAUDE.md records that the user confirmed this spelling (2026-12-09). Worth one more look, because it's a real product name.
-7. **`ShadCN` and `shadcn/ui`:** a CHED tag and the Chedx stack say `ShadCN`; the "Also" row says `shadcn/ui`.
-8. **`Chedx Website` and `CHEDx 2.0`:** the project name and its own description case the name differently.
-9. **Smaller product names:** `Nativewind CSS` (the product is NativeWind), `Nest.js` (officially NestJS).
-10. **Desktop and mobile copy match everywhere else.** The differences between widths are layout only: the About path's position, the Skills column order, and the "Also" label placement.
+2. ~~**The copyright reads `© 2026 ir1ya`**~~: confirmed by the user on 2026-12-09; it stays.
+3. **Desktop and mobile copy match everywhere else.** The differences between widths are layout only: the About path's position, the Skills column order, and the "Also" label placement.
