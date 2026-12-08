@@ -19,7 +19,7 @@
 | P1 | Token build script | `design-system/scripts/build-tokens.mjs` → `app/src/styles/tokens.css`, `app/src/styles/motion.ts` | **Done**; contract in `design-system/claude.md` |
 | P2 | Verbatim copy dump | `docs/designs/COPY.md` | **Done**; the source for `constants.json`, the accessible labels and the list of mismatches |
 | P3 | Hero layout export | `design-system/assets/hero-layout.json` | **Done**: 32 layers per breakpoint, with names matching the Motion table and the near group marked `"group": "near"` |
-| P4 | Design calls | "Build calls (P4, 2026-12-09)" in `design-system/claude.md` | **Done**: (a) the rail folds to ticks past the hero; (b) the desktop nav takes the 72px paper bar; (c) Contact joins the rail, six items; (d) the logo pairings, `infectino` → Multimodal; (e) masks recorded in the spec |
+| P4 | Design calls | "Build calls (P4, 2026-12-09)" in `design-system/claude.md` | **Done**: (a) the rail folds to its pills past the hero, and it is a clickable scroll-progress bar (user decision, 2026-12-09; "The rail fills" in the Motion section); (b) the desktop nav takes the 72px paper bar; (c) Contact joins the rail, six items; (d) the logo pairings, `infectino` → Multimodal; (e) masks recorded in the spec |
 
 ## Build tasks
 
@@ -34,9 +34,10 @@
 | 7 | frontend-dev | 5, P3 |
 | 8 | frontend-dev | 7 |
 | 9a, 9b, 9c | frontend-dev | 6a to 6c, 8 |
+| 9d | frontend-dev | 5, 6a to 6c, 8 |
 | 10 | frontend-dev | 5 |
 | 11 | frontend-dev | 2, 10 |
-| 12 | qa-tester | 1 to 11 |
+| 12 | qa-tester | 1 to 11, including 9d |
 | 13 | lead with the user, then qa-tester | 12 |
 | 14 | docs-writer | 13 |
 
@@ -109,18 +110,30 @@
 ### 5. Layout shell
 
 - **Owner:** frontend-dev
-- **Files:** `src/App.tsx`, `src/components/{SkipLink,Nav,Rail,Button,IconButton,OwlMark,ContentLink}.tsx`, `src/hooks/{useActiveId,HeroProgress}.ts(x)`, `public/favicon.svg`, plus tests for `useActiveId` and `ContentLink`
+- **Files:**
+  - `src/App.tsx`
+  - `src/components/{SkipLink,Nav,Rail,Button,IconButton,OwlMark,ContentLink}.tsx`
+  - `src/hooks/{useActiveId.ts,HeroProgress.tsx,SectionProgress.tsx,sectionProgress.ts}`
+  - `public/favicon.svg`
+  - tests: `sectionProgress.test.ts`, `useActiveId`, `ContentLink`
+- **Scope:** the rail's markup, states and current section belong here, because they are navigation state. **The fills belong in task 9d,** because they are scroll-linked motion, and Hello's fill needs the hero's `p` from task 8. Until 9d, every rod renders at `scaleY(0)`, which is exactly the no-JS look.
 - **Done when:**
   - the landmarks, the six section stubs with ids and `scroll-margin-top`, and the skip link to `#main` are in place (§1, §6);
   - the nav has the home link labelled from `content.owner.homeLabel`, and the CV link goes through `ContentLink`, so the placeholder shows as text;
   - the nav bar is fixed and 72px tall at every width; it is transparent in the hero, then gets the paper fill, the bottom `rule`, and its content moved from y 28 to y 12 when `heroGone` (§5.4);
   - `scroll-margin-top: 72px` is set on every section;
-  - the rail shows at 1024 and up, with six items and its centre at `top: 44svh; translate: 0 -50%`:
-    - it is labelled in the hero, compact past the hero and always without JS, and expanded on `:hover` and `:focus-within` (the §5.4 state table);
+  - the rail shows at 1024 and up, with six items and its centre at `top: 42.4svh; translate: 0 -50%`:
+    - each item is a native `<a href="#…">` with its label and an `aria-hidden` pill: a 10 x 32 track with a 1.5px border, holding a 4 x 26 rod at 3px, `origin-top`;
+    - it is labelled in the hero, compact past the hero and always without JS (44 x 44 items, pills 38px clear of the content at 1440), and expanded on `:hover` and `:focus-within` (the §5.4 state table);
     - compact labels are `opacity: 0` but still in the accessibility tree;
-    - compact ticks are `ink-2` and `ink`;
-    - its `<nav>` is labelled "Sections", and `aria-current` follows the section in view;
-  - the screenshots match `nav-desktop-1440-scrolled.png`, `rail-desktop-1440-over-content.png` and `rail-desktop-1440-over-content-expanded.png`;
+    - its `<nav>` is labelled "Sections";
+  - `SectionProgress` is in place (§5.4):
+    - one shared `useScroll()`;
+    - `measure()` runs on mount, from a `ResizeObserver` on `<main>`, on `resize`, after `document.fonts.ready` and on `load`, and nowhere else;
+    - the current section is in React state that changes only when the id changes;
+    - it sets `aria-current="location"` and the current label style on the rail, and the menu reads it later;
+  - `sectionProgress.test.ts` covers §9's cases, including **the clamp to `max`, so that at the bottom of a fixture page whose last sections can't reach the trigger line, every section's progress is 1**, and the `a = b` case;
+  - the layout of the compact and expanded rail matches `rail-desktop-1440-over-content.png` and `rail-desktop-1440-over-content-expanded.png` (the fills are checked in 9d), and the nav matches `nav-desktop-1440-scrolled.png`;
   - the menu button is visible below 1024, labelled "Menu"; it is a stub that opens nothing yet;
   - the tone, bar and rail-fold classes are wired to `HeroProgress`, with `heroGone` from a sentinel (§5.4); the fold transitions are instant under reduced motion;
   - the unit tests pass.
@@ -212,12 +225,28 @@
   - it is perched with JS off and under reduced motion;
   - "Back to the night sky" scrolls smoothly, or jumps under reduced motion, and the hero plays back to night.
 
+### 9d. Rail fills (the scroll-progress bar)
+
+- **Owner:** frontend-dev
+- **Files:** `src/components/Rail.tsx` (the fill binding), `src/hooks/SectionProgress.tsx`, `src/styles/main.css` (smooth scrolling under `no-preference` only, and the pill's `forced-color-adjust`)
+- **Done when:**
+  - each rod's `scaleY` is `useTransform([scrollY, aMV, bMV], ([y, a, b]) => progressAt(y, a, b))`, linear, with no spring and no CSS transition on the rod (§5.4);
+  - Hello's rod is the hero's `p`; under reduced motion it uses its measured range instead;
+  - **no React render per scroll frame:** a React Profiler recording of a full-page scroll shows renders only when the current section changes (at most six);
+  - **no layout read per scroll frame:** a DevTools Performance trace of a full-page scroll at 1440 shows no forced reflow from app code; attach the screenshot of the summary;
+  - screenshots at 1440 match the drawn fill states:
+    - the hero at 0%, 35%, 70% and 100%: Hello at 0, about 0.35, about 0.7, and 1 with About empty;
+    - `rail-desktop-1440-over-content*.png` at 40% through Projects: Hello to Experience full, Projects at about 0.4, Contact empty;
+  - at the very bottom of the page every pill is full, with Contact current;
+  - under reduced motion the fills still follow the scroll and a click jumps instantly; with JS off every pill is empty and every link still jumps;
+  - the fills don't overflow their tracks under forced colours (Windows High Contrast, or Chromium's emulation).
+
 ### 10. Menu sheet
 
 - **Owner:** frontend-dev
 - **Files:** `src/components/MenuSheet.tsx`, `Nav.tsx`, `src/styles/main.css`
 - **Done when:**
-  - the native `<dialog>` with `showModal()` has every behaviour in §6 "Menu sheet": the labels from `content.a11y` (the dialog "Menu", the close button "Close menu"), `autoFocus` on the first link, Esc, focus returned to the menu button, the scroll lock, a link that closes the menu and then scrolls, and `aria-current`;
+  - the native `<dialog>` with `showModal()` has every behaviour in §6 "Menu sheet": the labels from `content.a11y` (the dialog "Menu", the close button "Close menu"), `autoFocus` on the first link, Esc, focus returned to the menu button, the scroll lock, a link that closes the menu and then scrolls, and `aria-current="location"` on the current link, from `SectionProgress`;
   - the CSS fade (160ms) and link rise (8px, 40ms stagger) are instant under reduced motion;
   - with JS off, the menu button is hidden.
 
@@ -239,9 +268,15 @@
 ### 12. Tests and verification
 
 - **Owner:** qa-tester
-- **Files:** `e2e/{page,hero,menu,a11y,reduced,no-js}.spec.ts`, `playwright.config.ts` (projects), `docs/testing.md`
+- **Files:** `e2e/{page,hero,rail,menu,a11y,reduced,no-js}.spec.ts`, `playwright.config.ts` (projects), `docs/testing.md`
 - **Done when:**
   - the e2e matrix in §9 passes: `default` at 390x844, 768x1024, 1024x768 and 1440x900, and `reduced` and `no-js` at 390 and 1440;
+  - `rail.spec.ts`, and the rail rows in `reduced.spec.ts` and `no-js.spec.ts`, cover:
+    - a click lands its section's top on the 72px line (± 1px);
+    - the pills are full through the sections before the clicked one, and the clicked one is empty and `aria-current="location"`;
+    - every pill is full at the page bottom;
+    - under reduced motion a click jumps instantly (`scroll-behavior: auto`, final `scrollY` on the next frame) and the fills still follow;
+    - with JS off, the links work and every pill is empty;
   - the hero screenshots at p 0, 0.35, 0.5, 0.7 and 1 are saved and compared with the PNGs, and differences are listed;
   - `docs/testing.md` has the manual checklist, and it has been run once: Lighthouse mobile and desktop against the §7 budgets, with the numbers recorded; hero text contrast at the four keyframes; keyboard-only use; 1440 x 760;
   - failures are filed back to frontend-dev as new tasks, not fixed by QA.
