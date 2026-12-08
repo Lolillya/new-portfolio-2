@@ -33,5 +33,6 @@ Notes:
 - `.NET Core` and `MySQL` exist in Simple Icons (`dotnet`, `mysql`), but at 20px they read as unreadable wordmarks, so the Devicon marks are used: the .NET Core disc and the MySQL dolphin. Devicon has no `mysql-plain`; `mysql-original` is a single one-colour path, so it is monochrome once its fill is replaced.
 - `dotnetcore.svg` has two paths; pen.dev joins them into one path node.
 - TypeScript appears in two columns and uses the same file.
+- React Native (Frontend column, after React) uses `react.svg`. React Native's official mark is the React atom: Simple Icons has no `reactnative` icon, and Devicon's `reactnative-original` is the same atom, so no separate file is kept.
 
 Devicon's MIT licence, which requires keeping its copyright notice with the files, is in `LICENSE-devicon`. Simple Icons is CC0 and needs no notice.
