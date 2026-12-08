@@ -1,0 +1,27 @@
+// The trigger line sits this far below the viewport top: the bottom edge of the fixed nav bar.
+// Must equal --layout-nav-height (a test pins it).
+export const NAV_HEIGHT = 72;
+
+export const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
+
+/** Document-pixel scroll range over which a section's rail pill fills: [a, b]. */
+export function sectionRange(top: number, bottom: number, max: number): [a: number, b: number] {
+  return [clamp(top - NAV_HEIGHT, 0, max), clamp(bottom - NAV_HEIGHT, 0, max)];
+}
+
+/** Linear 0 to 1 between a and b. When a = b it is 0 below b and 1 at b (no divide by zero). */
+export function progressAt(y: number, a: number, b: number): number {
+  if (y >= b) return 1;
+  if (y <= a) return 0;
+  return (y - a) / (b - a);
+}
+
+/** The hero is gone once its track is out of view above the trigger line (observed with a -72px top margin). */
+export const isHeroGone = (isIntersecting: boolean, trackBottom: number): boolean => !isIntersecting && trackBottom < NAV_HEIGHT;
+
+/** The last section whose a <= y; the first one when none has started. */
+export function currentSectionAt<T>(y: number, sections: readonly { id: T; a: number }[]): T | undefined {
+  let current = sections[0]?.id;
+  for (const s of sections) if (s.a <= y) current = s.id;
+  return current;
+}
