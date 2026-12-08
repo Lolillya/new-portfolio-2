@@ -26,6 +26,8 @@ const LENGTH = /^-?\d+(\.\d+)?(px|svh|dvh|lvh|vh|vw|rem|em|%)$/;
 const safe = (s) => s.replaceAll("*/", "* /");
 const comment = (s) => (s ? ` /* ${safe(s)} */` : "");
 const camel = (k) => k.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+// CSS font-weight takes 1 to 1000; anything outside is dropped without a warning.
+const validWeight = (n) => Number.isFinite(n) && n >= 1 && n <= 1000;
 // Numbers are px; a string (a layout length such as "42.4svh") passes through as written.
 const px = (n) => (typeof n === "number" ? `${n}px` : n);
 
@@ -139,6 +141,9 @@ function penVariables(t) {
 
 /** Builds every output from a parsed tokens.json. */
 export function build(tokens) {
+  for (const g of ["color", "font", "font-weight", "text", "space", "radius", "layout", "shadow", "motion"]) {
+    if (tokens?.[g] === null || typeof tokens?.[g] !== "object" || Array.isArray(tokens[g])) throw new Error(`tokens.json: missing "${g}" group.`);
+  }
   for (const [k, v] of Object.entries(tokens.color)) {
     if (!HEX.test(v.value)) throw new Error(`color.${k}: "${v.value}" is not #RRGGBB or #RRGGBBAA (pen.dev takes hex only).`);
   }
@@ -154,6 +159,9 @@ export function build(tokens) {
   for (const group of ["text", "space", "radius", "font-weight"]) {
     for (const [k, v] of Object.entries(tokens[group])) {
       if (!Number.isFinite(v.value)) throw new Error(`${group}.${k}: "${v.value}" must be a number${group === "font-weight" ? "" : " (px)"}.`);
+      if (group === "font-weight" && !validWeight(v.value)) throw new Error(`font-weight.${k}: "${v.value}" must be a number from 1 to 1000.`);
+      // text weights are digit strings in tokens.json ("500"), written to CSS as is; a plain number works too.
+      if (group === "text" && !(/^\d+$/.test(String(v.weight)) && validWeight(Number(v.weight)))) throw new Error(`text.${k}.weight: "${v.weight}" must be a number from 1 to 1000.`);
       if (v.tracking !== undefined && !Number.isFinite(v.tracking)) throw new Error(`${group}.${k}.tracking: "${v.tracking}" must be a number (px).`);
     }
   }

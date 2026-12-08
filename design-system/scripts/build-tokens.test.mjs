@@ -115,3 +115,29 @@ test("layout and motion distance strings must be plain CSS lengths", () => {
   assert.doesNotThrow(() => build(ok));
 });
 
+
+test("a missing group is named, not a TypeError", () => {
+  for (const g of ["color", "font", "font-weight", "text", "space", "radius", "layout", "shadow", "motion"]) {
+    const t = tokens();
+    delete t[g];
+    assert.throws(() => build(t), new RegExp(`tokens\\.json: missing "${g}" group\\.`), g);
+  }
+});
+
+test("font weights must be 1 to 1000, in font-weight and in text", () => {
+  for (const bad of [0, 6000, -1]) {
+    const t = tokens();
+    t["font-weight"].strong.value = bad;
+    assert.throws(() => build(t), /font-weight\.strong: .* must be a number from 1 to 1000/, `accepted ${bad}`);
+  }
+  for (const bad of ["6000", "0", "bold", "500.5", undefined]) {
+    const t = tokens();
+    t.text.body.weight = bad;
+    assert.throws(() => build(t), /text\.body\.weight: .* must be a number from 1 to 1000/, `accepted ${JSON.stringify(bad)}`);
+  }
+  const ok = tokens();
+  ok["font-weight"].strong.value = 1000;
+  ok.text.body.weight = "1";
+  ok.text.small.weight = 600; // a plain number is fine too
+  assert.doesNotThrow(() => build(ok));
+});
