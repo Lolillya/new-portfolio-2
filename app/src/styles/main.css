@@ -127,7 +127,26 @@
   /* Zero, so p-0, m-0, inset-0 and top-0 compile with the numeric --spacing scale cleared. */
   --spacing-0: 0px;
 
-  /* Layout */
+  /* Layout: sizes as spacing utilities (h-nav-height, size-touch-target, scroll-mt-nav-height) */
+  --spacing-control-height: var(--layout-control-height);
+  --spacing-nav-height: var(--layout-nav-height);
+  --spacing-touch-target: var(--layout-touch-target);
+  --spacing-rail-top: var(--layout-rail-top);
+  --spacing-rail-pill-width: var(--layout-rail-pill-width);
+  --spacing-rail-pill-height: var(--layout-rail-pill-height);
+  --spacing-rail-pill-border: var(--layout-rail-pill-border);
+  --spacing-rail-pill-gap: var(--layout-rail-pill-gap);
+  --spacing-plate-width: var(--layout-plate-width);
+  --spacing-plate-height: var(--layout-plate-height);
+  --spacing-index-sticky-top: var(--layout-index-sticky-top);
+  --spacing-project-name-column: var(--layout-project-name-column);
+  --spacing-also-label: var(--layout-also-label);
+  --spacing-skill-icon: var(--layout-skill-icon);
+  --spacing-menu-link-height: var(--layout-menu-link-height);
+  --spacing-tick-width: var(--layout-tick-width);
+  --spacing-tick-height: var(--layout-tick-height);
+  --spacing-tick-height-active: var(--layout-tick-height-active);
+  --spacing-rail-fold: var(--distance-rail-fold);
   --container-page: var(--layout-container);
 
   /* Fonts carry their fallback stack; the token itself stays family-only. */
@@ -139,5 +158,150 @@
   body {
     /* font-body carries the one fallback stack. */
     @apply bg-paper font-body text-ink;
+  }
+}
+
+@layer components {
+  /* The hero track: 260svh while the scrub runs; one screen under reduced motion and without JS. */
+  .hero-track {
+    height: 100svh;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .hero-track {
+      height: var(--scroll-hero-track);
+    }
+  }
+
+  /* The nav bar. Without JS it scrolls away with the hero instead of sitting in night tone on paper. */
+  .site-nav {
+    @apply absolute inset-x-0 top-0 z-20 h-nav-height border-b border-transparent;
+    color: var(--color-night-ink);
+    transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+  }
+  html.js .site-nav {
+    position: fixed;
+  }
+  .site-nav[data-tone="day"] {
+    color: var(--color-ink);
+  }
+  .site-nav[data-gone] {
+    @apply border-rule bg-paper;
+  }
+  .site-nav-inner {
+    @apply flex h-full items-center justify-between px-gutter-mobile lg:px-gutter;
+    translate: 0 var(--space-md);
+    transition: translate var(--duration-fast) var(--ease-out);
+  }
+  .site-nav[data-gone] .site-nav-inner {
+    translate: 0 0;
+  }
+  /* Focus ring colour follows the tone: focus on light surfaces, focus-on-dark on the night hero. */
+  [data-tone="night"] {
+    --focus-ring: var(--color-focus-on-dark);
+  }
+  [data-tone="day"] {
+    --focus-ring: var(--color-focus);
+  }
+  .site-nav-brand {
+    @apply flex items-center gap-sm rounded-tag focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--focus-ring);
+  }
+
+  /* The menu button: below 1024 only, and only with JS because the dialog needs it. */
+  .icon-button {
+    @apply flex size-touch-target items-center justify-center rounded-control border border-night-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--focus-ring);
+  }
+  .site-nav[data-tone="day"] .icon-button {
+    border-color: var(--color-ink-2);
+  }
+  .menu-button {
+    @apply hidden;
+  }
+  html.js .menu-button {
+    @apply max-lg:flex;
+  }
+
+  /* The section rail (desktop). Compact by default, so it is also what shows without JS. */
+  .rail {
+    --rail-track: var(--color-ink-2);
+    --rail-strong: var(--color-ink);
+    --focus-ring: var(--color-focus);
+    @apply fixed top-rail-top right-md z-10 hidden flex-col items-end rounded-control p-xs lg:flex;
+    translate: 0 -50%;
+    transition: translate var(--duration-base) var(--ease-out), background-color var(--duration-fast), outline-color var(--duration-fast);
+    /* The panel's 1px rule is an inset outline, so it doesn't push the pills 1px left. */
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+  }
+  /* Night tone only with JS: without it the rail is compact over content, in day tone. */
+  html.js .rail[data-tone="night"] {
+    --rail-track: var(--color-night-ink-2);
+    --rail-strong: var(--color-night-ink);
+    --focus-ring: var(--color-focus-on-dark);
+  }
+  /* In the hero: labelled, shifted left by the fold distance. */
+  html.js .rail[data-hero] {
+    translate: calc(-1 * var(--distance-rail-fold)) -50%;
+  }
+  /* Expanded: a paper panel on hover or focus, past the hero. */
+  .rail:is(:hover, :focus-within) {
+    @apply bg-paper;
+    outline-color: var(--color-rule);
+  }
+  html.js .rail[data-hero] {
+    background-color: transparent;
+    outline-color: transparent;
+  }
+
+  .rail-item {
+    @apply flex h-touch-target w-touch-target items-center justify-end gap-sm rounded-tag px-xs text-small focus-visible:outline-2 focus-visible:outline-offset-2;
+    color: var(--rail-track);
+    outline-color: var(--focus-ring);
+  }
+  .rail-item:hover,
+  .rail-item[aria-current="location"] {
+    color: var(--rail-strong);
+  }
+  .rail-item[aria-current="location"] {
+    /* One step above the label weight token (500 to 600): there is no weight token for the current label. */
+    font-weight: calc(var(--text-small--font-weight) + 100);
+  }
+  /* Compact: labels are invisible but still name the links. */
+  .rail-label {
+    @apply pointer-events-none absolute opacity-0;
+    transition: opacity var(--duration-fast);
+  }
+  html.js .rail[data-hero] .rail-label,
+  .rail:is(:hover, :focus-within) .rail-label {
+    @apply pointer-events-auto static opacity-100;
+  }
+  html.js .rail[data-hero] .rail-item,
+  .rail:is(:hover, :focus-within) .rail-item {
+    width: auto;
+  }
+
+  /* The pill: a 10 x 32 track with a 1.5px border and 1.5px of ground inside it. The rod is its content box (4 x 26). */
+  .rail-pill {
+    @apply box-border shrink-0;
+    width: var(--layout-rail-pill-width);
+    height: var(--layout-rail-pill-height);
+    border: var(--layout-rail-pill-border) solid var(--rail-track);
+    padding: var(--layout-rail-pill-gap);
+    border-radius: var(--radius-pill);
+    forced-color-adjust: none;
+  }
+  .rail-rod {
+    @apply block size-full origin-top;
+    background-color: var(--rail-strong);
+    border-radius: var(--radius-pill);
+    transform: scaleY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav,
+    .site-nav-inner,
+    .rail,
+    .rail-label {
+      transition: none;
+    }
   }
 }
