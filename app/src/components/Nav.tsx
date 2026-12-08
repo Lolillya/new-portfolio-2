@@ -10,8 +10,8 @@ export function Nav() {
     <header className="site-nav" data-tone={tone} data-gone={heroGone || undefined}>
       <div className="site-nav-inner">
         <a href="#hello" aria-label={content.owner.homeLabel} className="site-nav-brand">
-          <OwlMark className="h-xl" />
-          <span className="font-display text-lede">{content.owner.name}</span>
+          <OwlMark className="h-nav-owl-mobile lg:h-nav-owl" />
+          <span className="font-display text-wordmark-mobile lg:text-wordmark">{content.owner.name}</span>
         </a>
         <div className="flex items-center">
           <span className="hidden lg:block">
