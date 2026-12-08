@@ -1,6 +1,6 @@
 # Architecture
 
-> Owned by **architect**. Last updated 2026-12-09 (first version, written for Phase 4).
+> Owned by **architect**. Last updated 2026-12-09 (first version for Phase 4, then updated for ui-designer's P2 to P4 outputs).
 > Binding rules are in `.claude/CLAUDE.md`. The design spec (sections, components, motion tables) is `design-system/claude.md`. This file says how the site is built from them. When the two disagree on how something looks or moves, `design-system/claude.md` wins; when they disagree on how it is built, this file wins. Tell architect either way.
 
 ## 1. What the site is
@@ -9,10 +9,10 @@
 - **Light theme only** for the MVP. Every colour is a CSS variable, so a dark theme can be added later by overriding variables.
 - **Sections, top to bottom:** Hello (hero), About, Skills, Experience, Projects, Contact, then the footer.
 - **No project pages.** Project rows are static content: not links, not focusable.
-- **Navigation:**
-  - a fixed nav bar with the home link (owl and wordmark) and a "CV" link;
-  - a section rail on the right at 1024px and wider;
-  - a menu button below 1024px that opens a full-height menu sheet (a modal dialog).
+- **Navigation** (ui-designer's P4 build calls, 2026-12-09, in `design-system/claude.md`):
+  - **The nav bar:** fixed and 72px tall at every width, with the home link (owl and wordmark) and a "CV" link. It is transparent over the hero; past the hero it takes `paper` and a bottom `rule` hairline (§5.4).
+  - **The section rail:** on the right at 1024px and wider, with six items like the menu. Its centre sits at `top: 44svh; translate: 0 -50%`. Over the hero it is labelled. Past the hero it folds to ticks in the gutter and opens as a paper panel on hover or focus (§5.4).
+  - **The menu:** a menu button below 1024px opens a full-height menu sheet (a modal dialog).
 
 ### Section ids and anchors
 
@@ -23,9 +23,9 @@
 | Skills | `skills` | `h2` "What I build with" | yes | yes |
 | Experience | `experience` | `h2` "Experience" | yes | yes |
 | Projects | `projects` | `h2` "Projects" | yes | yes |
-| Contact | `contact` | `h2` "Get in touch" | not drawn (see open items) | yes |
+| Contact | `contact` | `h2` "Get in touch" | yes (joined in P4) | yes |
 
-- Every section has `scroll-margin-top` equal to the nav height (72px), so anchors land below the fixed nav.
+- Every section has `scroll-margin-top: 72px` at every width, because the bar is 72px tall everywhere, so anchors land below the fixed nav.
 - The hero actions are plain anchors: "See projects" goes to `#projects`, "Get in touch" goes to `#contact`.
 
 ## 2. Folder layout
@@ -109,7 +109,8 @@ portfolio-new/
 - `src/content/constants.json` holds every word and link on the page (user decision, 2026-12-09). No component hard-codes copy, URLs or dates.
 - `src/content/types.ts` declares `Content`. `src/content/index.ts` does `import raw from "./constants.json"` and `export const content: Content = raw;`. With `resolveJsonModule`, `tsc` then fails the build on a missing field or a wrong type.
 - **TypeScript can't catch every mistake.** JSON strings widen to `string`, so a mistyped logo key or a malformed URL still compiles. `content.test.ts` catches those (section 3.3).
-- **The copy comes from `docs/designs/COPY.md`,** a verbatim dump of the text nodes in `design-system.pen` that ui-designer writes (plan task P2). The PNG exports are too small to transcribe from reliably. Copy it exactly as written there, including the typographic apostrophe in "I’m" and the headline line break.
+- **Build `constants.json` from `docs/designs/COPY.md`.** ui-designer wrote it on 2026-12-09 (P2): every text node in `design-system.pen`, copied character for character. Don't transcribe from the PNG exports. Copy it exactly as written there, including the typographic apostrophe in "I’m" and the headline line break.
+- **Don't fix spellings in the build.** COPY.md's "Mismatches and likely typos" list (`Javascript` and `JavaScript`, `.Net Core` and `.NET Core`, the `ir1ya` copyright, and others) is for the user to decide. The build copies the text exactly as it is until the user decides.
 
 ```ts
 // src/content/types.ts (shape; frontend-dev owns the file)
@@ -150,12 +151,26 @@ export interface Content {
   };
   contact: { heading: string; note: string; profiles: LinkItem[] };  // GitHub, LinkedIn, Facebook, WhatsApp
   footer: { copyright: string; backToTop: string };
+  a11y: { menu: string; closeMenu: string; sections: string; aboutHeading: string };  // §6 labels
 }
 ```
 
 - **Stacks and names are arrays.** The comma-separated lines (the project stack, the "Also" names) are joined with `", "` in the component, so the commas are plain text, as the design asks.
 - **`meta.title` and `meta.description`** are built only from words already on the page (section 8).
-- **Logos:** a project with no saved logo (Prison Coin) has `logo: null`. The pairing of `infectino.png` to a project is still open (open question 5); until it is confirmed, no project uses it.
+- **Logos** (P4 (d), 2026-12-09):
+
+  | Project | Logo |
+  | --- | --- |
+  | Chedx Website | `chedx` |
+  | Prison Coin | `null` (none saved) |
+  | Multimodal Banana Panama Disease Detection System | `infectino` |
+  | Prince Educational Supplies Inventory System | `prince` |
+  | Closeout Connection | `closeout-connection` |
+  | PopStop E-Commerce Website | `popstop` |
+  | PeelHealth | `peelhealth` |
+
+  - **Crop `infectino.png` before resizing it,** to its alpha box (368, 231) to (916, 977) of the 1280 x 1280 canvas. Uncropped, the mark fills only about a third of the plate.
+  - `shopify.png` and `ched.svg` aren't used.
 
 ### 3.2 Placeholders
 
@@ -185,7 +200,7 @@ design-system/tokens.json ──build-tokens.mjs──► src/styles/tokens.css 
                                           └────► design-system/scripts/pen-variables.json
 ```
 
-- `build-tokens.mjs` belongs to ui-designer and was written on 2026-12-09. **Its output contract is specified in `design-system/claude.md` ("CSS variable names" and "Motion tokens in TypeScript"),** and this section follows it. The script is plain Node with no dependencies. It writes LF output, re-checks the 32 AA pairs in `tokens.json` under `contrast-pairs`, and exits 1 on a break. `--check` writes nothing and exits 1 when a committed file is stale.
+- `build-tokens.mjs` belongs to ui-designer and was written on 2026-12-09. **Its output contract is specified in `design-system/claude.md` ("CSS variable names" and "Motion tokens in TypeScript"),** and this section follows it. The script is plain Node with no dependencies. It writes LF output, re-checks the AA pairs (33 on 2026-12-09) in `tokens.json` under `contrast-pairs`, and exits 1 on a break. `--check` writes nothing and exits 1 when a committed file is stale.
 - Both generated files are committed and pinned `eol=lf` in `.gitattributes` (learnings: #ci #windows).
 - `npm run build` starts with `node design-system/scripts/build-tokens.mjs --check` (`prebuild`). A stale `tokens.css` or `motion.ts` fails the build instead of deploying something that differs from `tokens.json`.
 
@@ -273,7 +288,12 @@ design-system/tokens.json ──build-tokens.mjs──► src/styles/tokens.css 
 
 - **Why masks and not inline paths for the pines:** `hero-scene.json` holds roughly 100 to 180 KB of path data for the two breakpoints. Inline SVG in a prerendered, hydrated app ships every path twice: once in the HTML and once in the JS bundle that React needs for hydration. The design intent is kept: the paths come from `hero-scene.json`, are drawn as vectors and are filled from tokens. Masks also keep them out of the JS budget, and the browser fetches only the visible breakpoint's files and caches them.
 - `scripts/build-hero-masks.mjs` reads `hero-scene.json` and writes one SVG per path per breakpoint to `src/assets/hero/`: `viewBox="0 0 W H"`, `preserveAspectRatio="none"`, black fill, fill rule as noted in the JSON. It runs in `predev` and `prebuild`; its output is gitignored, so it can't drift.
-- **`hero-layout.json` is new:** ui-designer exports it from `design-system.pen` (P3). For each breakpoint it lists each named layer's box (scene units), paint (token names and stop positions), CSS blur (already halved), and the star, moon, owl and lid placements. frontend-dev never measures a PNG.
+- **`design-system/assets/hero-layout.json`** comes from ui-designer, exported from `design-system.pen` on 2026-12-09 (P3):
+  - 32 layers per breakpoint, each with its box (scene units), paint (token names and stop positions) and CSS blur (already halved);
+  - the star, moon, owl and lid placements, and the hero text block's box;
+  - a `"group": "near"` marker on the near group (`Branch Rim`, `Branch`, `Branch Dawn`, `Owl Rim`, `Owl`, `Owl Lids`, `Pines Near`), which is adjacent in z-order, so one wrapper carries the 48px parallax.
+
+  Layer `name`s match the Motion table's backticked names exactly; frontend-dev never measures a PNG. **Import it; don't copy it.** A rename has to happen in pen.dev, `hero-layout.json` and `tracks.ts` together.
 
 ### 5.3 Layer tables as data
 
@@ -287,9 +307,15 @@ export interface LayerTracks {
   staticOpacity?: number;               // value under reduced motion and without JS, when it isn't the p 0 value
 }
 export const desktopTracks: Record<LayerName, LayerTracks> = { … };
-export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spreads desktop, overrides the moon, the fade and edge fog R
+export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spreads desktop, then overrides (below)
 ```
 
+- **`mobileTracks` overrides,** from the Motion section's "five differences":
+  - `Moon`, `Moon Halo`, `Moon Glow`: Y +100 at 0.35, then +440 (`distance.moonSetMobile`) by 0.6;
+  - `Paper Fade`: 0.15 at 0.48, 0.8 at 0.52, 1 from 0.7;
+  - `Low Mist`: op **0.3** at p 0 (0.4 on desktop), then 0.75, 0, 0.
+
+  `Edge Fog R`'s position and the lid scale are geometry, so they live in `hero-layout.json`, not in the tracks.
 - `layers.ts` joins `hero-layout.json` (geometry and paint) with `tracks.ts` (motion) by layer name, which gives `LayerSpec[]` per breakpoint. `Scene` maps over it. **There is no hand-written JSX per layer.**
 - `SceneLayer` calls `useTransform(p, track.map(t => t[0]), track.map(t => t[1]))` for each track it has (the default clamp, linear) and renders an `m.div` with `style={{ opacity, x, y }}`. When a layer has no track, it renders a plain `div`, so it calls no hooks it doesn't need.
 - **Compound motions nest instead of doing maths:**
@@ -308,7 +334,24 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - The nav, rail and menu button switch tone by a class, with a 160ms colour transition (none under reduced motion).
   - The hero's secondary link ("Get in touch") switches the same way. The primary button never changes.
   - The headline and lede crossfade instead: the night copy goes 1 to 0 and the day copy 0 to 1 over p 0.48 to 0.52. The day copy is `aria-hidden` and is a `div`, not a second `h1`.
-- **Nav fill:** the nav takes `paper` with a 1px `rule` hairline when `heroGone` is true, at every width. The design draws this only at 390 (`Nav · 390 · over content`); desktop uses the same rule, pending ui-designer's confirmation (P4).
+- **The nav bar** (P4 (b)):
+  - fixed and 72px tall at every width;
+  - in the hero it is transparent, and its content sits at y 28 as drawn (`translateY(16px)` inside the bar);
+  - when `heroGone`, it takes `paper` and a 1px bottom `rule`, and its content moves to y 12, vertically centred. Both happen over `duration.fast`, the move with `ease-out`;
+  - past the hero the brand is `ink`, and the CV link is the day-tone `link` Button at the right gutter;
+  - under reduced motion there are no transitions.
+
+  Drawn as `Nav · 1440 · over content` and `Nav · 390 · over content`.
+- **The rail** (P4 (a) and (c)): one `<nav aria-label="Sections">` with six `<a>` items. Its centre is at `top: 44svh; translate: 0 -50%`, so it never meets the bar. Three states, all CSS: a class driven by `heroGone`, plus `:hover` and `:focus-within`.
+
+  | State | When | Look |
+  | --- | --- | --- |
+  | Labelled | in the hero, until `heroGone` | as drawn in the hero frames; items' right edge 68px from the viewport edge; night or day tone from `tone` |
+  | Compact | `heroGone`, **and always without JS** | translated 44px right (items' right edge 24px from the viewport edge, 45px clear of the content column at 1440); labels at `opacity: 0`, still in the accessibility tree (never `display: none` or `visibility: hidden`); each item a 44 x 36 link with its tick 8px in from the right; ticks `ink-2` 3 x 16, active `ink` 3 x 28 (not `rule-strong` or `accent`, which fail 3:1 over content) |
+  | Expanded | compact plus `:hover` or `:focus-within` | a `paper` panel with a 1px `rule` border, `rounded-control` and `p-xs`; labels at full opacity in the `Rail item` day states (active `ink` at weight 600); the ticks don't move, the panel grows left over the content; no shadow |
+
+  - **Motion:** the fold fades the labels over `duration.fast` and translates over `duration.base` with `ease-out`; the tick colours change over `duration.fast`; expanding and collapsing fade over `duration.fast`. All of it is instant under reduced motion.
+  - **The active item** has `aria-current="true"` from `useActiveId`. It is marked by tick length and colour together.
 - **`will-change`:** blurred layers get `will-change: transform, opacity` only while the hero is on screen (a class driven by `heroGone`).
 
 ### 5.5 Other sections
@@ -342,14 +385,15 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 - **Under reduced motion with JS,** `Hero` passes a constant `motionValue(0)` instead of the scroll progress, so no layer moves, and tone comes from `heroGone`. The menu sheet appears at once, the Experience tick jumps, the plate appears fixed with no follow, scale or nudge, and "Back to the night sky" jumps.
 - **Without JS:**
   - the nav is `position: absolute`, so it scrolls away with the hero instead of sitting in night tone on paper;
-  - the rail and the menu button are hidden, because they need JS;
+  - the rail shows in its compact state (P4 (a)). Its links are plain anchors, and its expand is pure CSS (`:hover`, `:focus-within`), so it works without JS; only `aria-current` needs JS;
+  - the menu button is hidden, because the dialog needs JS;
   - the hero actions and every section stay plain HTML with working anchors;
   - every word of content is present and visible.
 
 ## 6. Accessibility
 
 - **Landmarks:**
-  - `<header>` with the nav;
+  - `<header>` with the bar. The bar holds only the home link and the CV link, so it is not a `<nav>` and needs no "Main" label;
   - the rail as `<nav aria-label="Sections">` (desktop);
   - `<main id="main">` holding the hero and every section;
   - `<footer>` with the owl perch, the copyright and "Back to the night sky".
@@ -363,10 +407,21 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - the desktop Experience index pane, because the entries' `h3`s carry the same names;
   - the hero's day-tone copy;
   - project logos (`alt=""`; the plate is decoration on a non-interactive row).
-- **Home link:** the nav owl sits inside it, and its accessible name is "Jerald, home" (`content.owner.homeLabel`).
+- **Accessible labels** (from `docs/designs/COPY.md`, "Labels for assistive tech"; the proposed ones are adopted here):
+
+  | Element | Label |
+  | --- | --- |
+  | home link (nav owl and wordmark) | "Jerald, home" (`content.owner.homeLabel`) |
+  | mobile menu button | "Menu", with `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls` pointing at the dialog |
+  | menu sheet `<dialog>` | `aria-label="Menu"` |
+  | close button in the sheet | "Close menu" |
+  | desktop rail `<nav>` | `aria-label="Sections"` |
+  | About's visually hidden `h2` | "About" |
+  | project logo in the hover plate | `alt=""` |
+
+  **The labels live in `constants.json`** under `a11y` (`menu`, `closeMenu`, `sections`), next to `owner.homeLabel`, so no component hard-codes them.
 - **Menu sheet** (native `<dialog>` opened with `showModal()`):
-  - the menu button has `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`;
-  - the dialog is labelled "Menu" (`aria-label`);
+  - the labels are in the table above;
   - `showModal()` makes the rest of the page inert and traps Tab;
   - on open, focus goes to the first section link (`autoFocus`);
   - it closes on the close button, on any link, or on Esc (the native `cancel` event);
@@ -374,7 +429,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - page scroll is locked with `html:has(dialog[open]) { overflow: hidden }`;
   - a link closes the dialog first, then scrolls to its section;
   - the current section's link has `aria-current="true"` and is marked by its label colour and tick height, not by the accent alone.
-- **Rail:** links with `aria-current="true"` on the active section, from `useActiveId`.
+- **Rail:** links with `aria-current="true"` on the active section, from `useActiveId`. When compact, the labels are transparent but still name the links. Focusing a link expands the panel (`:focus-within`), so a keyboard user sees the label they're on. Each target is 44 x 36.
 - **Focus:** a 2px ring with a 2px offset, instant. It uses `focus` on light surfaces and `focus-on-dark` on the night hero, following the tone class. Use `:focus-visible`.
 - **Targets:** the menu and close buttons are 44 x 44; buttons are 48 tall; contact rows are at least 61 tall on mobile.
 - **Contrast:** the token pairs are checked by the build script. The hero's 4% tone-switch dip is accepted by the user (2026-12-09). QA re-measures the built hero at the four keyframes (plan task 12).
@@ -440,11 +495,11 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Spec | Checks |
 | --- | --- |
 | `page.spec.ts` | no console errors or warnings (hydration mismatches included); one `h1`; landmarks present; every `#anchor` resolves to an id; no horizontal overflow at any width; placeholders render as text, not links |
-| `hero.spec.ts` | scrolls the track to p 0, 0.35, 0.5, 0.7 and 1 (`scrollTo(trackTop + p * (trackHeight - innerHeight))`, then waits two animation frames); saves screenshots to compare by eye with `docs/designs/light/hero-*.png`. No pixel diff against pen.dev exports, which won't match a browser render. Also checks that the nav, rail and menu button switch tone at 0.5, and that the nav fills after the hero |
+| `hero.spec.ts` | scrolls the track to p 0, 0.35, 0.5, 0.7 and 1 (`scrollTo(trackTop + p * (trackHeight - innerHeight))`, then waits two animation frames); saves screenshots to compare by eye with `docs/designs/light/hero-*.png`. No pixel diff against pen.dev exports, which won't match a browser render. Also checks that the nav, rail and menu button switch tone at 0.5; that past the hero the nav fills and the rail folds to ticks that don't overlap the content column at 1024 and 1440; and that the rail expands on hover and on focus |
 | `menu.spec.ts` | at 390: open, focus on the first link, Tab stays inside, Esc closes and focus returns to the button; a link closes the menu and lands on its section; the page doesn't scroll while the menu is open |
 | `a11y.spec.ts` | `@axe-core/playwright` with no serious or critical violations, at 390 and 1440, at p 0 and below the hero; the skip link is the first Tab stop and moves focus to `#main` |
 | `reduced.spec.ts` | the hero track is 100svh; scrolling doesn't change any layer's computed transform or opacity; the menu opens with no transition; the content is fully visible |
-| `no-js.spec.ts` | every section heading and every content string is visible (opacity 1); the hero is 100svh; the rail and menu button are hidden; the anchors work |
+| `no-js.spec.ts` | every section heading and every content string is visible (opacity 1); the hero is 100svh; the menu button is hidden; the rail is compact and expands on keyboard focus; the anchors work |
 
 **Manual checks** live in `docs/testing.md` (qa-tester): Lighthouse budgets, hero contrast at the keyframes, a 1440 x 760 laptop viewport (the moon under the nav), the tablet hero at 768 and 1024, and keyboard-only use. Hallmark's `sloplint.mjs` and the taste inspector are re-run on the built page (learnings: run the linters on the built site in Phase 4; use Playwright's Chromium, not the Edge stub).
 
@@ -511,11 +566,11 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | A hydration mismatch makes the scene jump | no `window` or `matchMedia` reads during render (only in effects); both scenes in the HTML; `page.spec.ts` fails on hydration warnings |
 | Hero performance on phones (about 25 composited layers, blurred, per scene) | blur is static; only opacity and transform animate; `will-change` only on screen; measure on a real mid-range phone in Phase 5; if it drops frames, merge static layers first |
 | Tablet and short-laptop hero crops (not drawn) | the scene box rules in section 5.1; screenshots at 768x1024, 1024x768 and 1440x760 go to ui-designer for review |
-| **The desktop rail overlaps the content column** past the hero: the rail sits at x of about 1360 at 1440, where Projects descriptions, Experience tags and Contact URLs end | design decision needed from ui-designer before plan task 5 ships the rail (P4) |
+| The desktop rail overlapping the content column past the hero | **resolved** by P4 (a): it folds to ticks in the gutter (§5.4). QA checks that it clears the content at 1024 and 1440 |
 | React fails to hydrate and content stays hidden | reveal hides need `data-reveal-armed`, which only a hydrated effect sets; the CSS hero entrance always ends visible; `page.spec.ts` catches hydration errors |
 | Placeholders reach production | the launch-gate test (`LAUNCH=1`) in Phase 5 |
 | Personal data: the CV PDF can carry metadata (author, address), and a WhatsApp link publishes a phone number | the user approves each before it ships; strip the PDF metadata |
-| pen.dev free plan (5 agent-design days a month) | P2, P3 and P4 are read and export work in one ui-designer session; no image generation |
+| pen.dev free plan (5 agent-design days a month) | P2 to P4 are done; later design follow-ups (the tablet hero review, re-exports) are batched into one session; no image generation |
 | A secret in the bundle | none needed; no `VITE_*` variables at all |
 
 ## 12. Key decisions
@@ -536,18 +591,14 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Native `<dialog>` for the menu | built-in inertness, Esc and top layer; less code than a focus-trap library |
 | Fonts from `@fontsource-variable/*`, with our own `@font-face` | self-hosted, no CDN; family names match the tokens; latin only |
 | Mobile layout below 1024 (`lg`), desktop at 1024 and up | the sticky Experience diptych and the rail need the width; tablet is not drawn |
+| Past the hero, the rail folds to ticks in the gutter and expands on hover or focus; the nav takes a 72px paper bar at every width (ui-designer, P4, 2026-12-09) | keeps desktop section navigation without reflowing three sections; one bar rule at all widths; the compact rail works without JS |
 | `VERCEL_PROJECT_PRODUCTION_URL` for canonical, OG and the sitemap | no invented domain; local builds stay valid |
 
 ## 13. Open items
 
-**For ui-designer** (plan tasks P2 to P4; P1, the token script, is done):
+**For ui-designer:**
 
-- `docs/designs/COPY.md`;
-- `design-system/assets/hero-layout.json`;
-- the rail overlap at 1440;
-- whether the desktop nav takes the paper fill after the hero;
-- whether Contact joins the rail (the desktop design shows five rail items);
-- the `infectino.png` pairing, if the design file records it;
-- the design spec says the hero pines are "inline SVG paths". The build draws them as masks of the same paths (section 5.2). ui-designer updates that line in `design-system/claude.md`.
+- P1 to P4 are done (2026-12-09). The decisions are under "Build calls (P4)" in `design-system/claude.md`.
+- Still open: reviewing the tablet hero (768 to 1023) and short-laptop screenshots from plan task 7 (§5.1). ui-designer either accepts them or draws a tablet hero frame.
 
 **For the user:** see the open questions in `docs/plans/phase-4-build.md`.
