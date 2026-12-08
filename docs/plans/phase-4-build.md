@@ -113,9 +113,10 @@
 - **Files:**
   - `src/App.tsx`
   - `src/components/{SkipLink,Nav,Rail,Button,IconButton,OwlMark,ContentLink}.tsx`
-  - `src/hooks/{useActiveId.ts,HeroProgress.tsx,SectionProgress.tsx,sectionProgress.ts}`
+  - `src/hooks/{useActiveId.ts,HeroProgress.tsx,SectionProgress.tsx,sectionMath.ts}`
   - `public/favicon.svg`
-  - tests: `sectionProgress.test.ts`, `useActiveId`, `ContentLink`
+  - tests: `sectionMath.test.ts`, `useActiveId`, `ContentLink`
+- **Status:** **done**, committed as `28abaee`, `29ec005`, `c7ac462` and `0cc1e3d`. Follow-ups are tracked in tasks 6c, 7 and 12.
 - **Scope:** the rail's markup, states and current section belong here, because they are navigation state. **The fills belong in task 9d,** because they are scroll-linked motion, and Hello's fill needs the hero's `p` from task 8. Until 9d, every rod renders at `scaleY(0)`, which is exactly the no-JS look.
 - **Done when:**
   - the landmarks, the six section stubs with ids and `scroll-margin-top`, and the skip link to `#main` are in place (§1, §6);
@@ -130,12 +131,12 @@
   - `SectionProgress` is in place (§5.4):
     - one shared `useScroll()`;
     - `measure()` runs on mount, from a `ResizeObserver` on `<main>`, on `resize`, after `document.fonts.ready` and on `load`, and nowhere else;
-    - the current section is in React state that changes only when the id changes;
+    - the current section is in React state that changes only when the id changes; it starts `undefined`, so the prerendered HTML has no `aria-current`, and `measure()` sets it on mount;
     - it sets `aria-current="location"` and the current label style on the rail, and the menu reads it later;
-  - `sectionProgress.test.ts` covers §9's cases, including **the clamp to `max`, so that at the bottom of a fixture page whose last sections can't reach the trigger line, every section's progress is 1**, and the `a = b` case;
+  - `sectionMath.test.ts` covers §9's cases, including **the clamp to `max`, so that at the bottom of a fixture page whose last sections can't reach the trigger line, every section's progress is 1**, and the `a = b` case;
   - the layout of the compact and expanded rail matches `rail-desktop-1440-over-content.png` and `rail-desktop-1440-over-content-expanded.png` (the fills are checked in 9d), and the nav matches `nav-desktop-1440-scrolled.png`;
   - the menu button is visible below 1024, labelled "Menu"; it is a stub that opens nothing yet;
-  - the tone, bar and rail-fold classes are wired to `HeroProgress`, with `heroGone` from a sentinel (§5.4); the fold transitions are instant under reduced motion;
+  - the tone, bar and rail-fold classes are wired to `HeroProgress`, with `heroGone` from an IntersectionObserver on the hero track through `isHeroGone()` (§5.4); the rail's night tone applies only under `html.js`, and focus rings take `--focus-ring` from `data-tone`; the fold transitions are instant under reduced motion;
   - the unit tests pass.
 
 ### 6a. About and Skills
@@ -161,8 +162,9 @@
 ### 6c. Projects, Contact and footer
 
 - **Owner:** frontend-dev
-- **Files:** `src/sections/Projects.tsx`, `src/sections/Contact.tsx`, `src/sections/Footer.tsx`
+- **Files:** `src/sections/Projects.tsx`, `src/sections/Contact.tsx`, `src/sections/Footer.tsx`, `src/styles/main.css` (the `--focus-ring` default)
 - **Done when:**
+  - **shell follow-up from task 5:** `main.css` sets `:root { --focus-ring: var(--color-focus); }`, so a Button outside any `data-tone` element (Contact's "Download CV") gets the `focus` ring, not a `currentcolor` fallback; a keyboard screenshot of it focused is attached;
   - project rows are not links and not focusable, with names as `h3` and the stack as one comma-joined line (there is no plate yet);
   - Contact lists four profiles and "Download CV" through `ContentLink`, so placeholders render as text, with rows at least 61px tall on mobile;
   - the footer has the copyright from the content and "Back to the night sky" as a working anchor or button to the top (there is no smooth scroll yet);
@@ -171,8 +173,10 @@
 ### 7. Hero, static
 
 - **Owner:** frontend-dev
-- **Files:** `scripts/build-hero-masks.mjs`, `package.json` (`predev`, `prebuild`), `src/sections/hero/{Hero,Scene,SceneLayer,HeroText}.tsx`, `src/sections/hero/layers.ts`, `src/sections/hero/tracks.ts` (the p 0 values only, for now), `src/styles/main.css` (the grain, and the reduced-motion and no-JS rules)
+- **Files:** `scripts/build-hero-masks.mjs`, `package.json` (`predev`, `prebuild`), `src/sections/hero/{Hero,Scene,SceneLayer,HeroText}.tsx`, `src/sections/hero/layers.ts`, `src/sections/hero/tracks.ts` (the p 0 values only, for now), `src/styles/main.css` (the grain, the reduced-motion and no-JS rules, and the tone-aware placeholder colour), `src/components/ContentLink.tsx`
+- **Don't deploy `main` before this task lands.** Until then the hero is a paper stub, and without JS the nav sits in night tone over it.
 - **Done when:**
+  - **the CV placeholder is legible at night:** the placeholder span in `ContentLink.tsx` is always `text-muted`, about 2.8:1 on the night nav. It takes a tone-aware colour instead (`night-ink-2` under `[data-tone="night"]`, `muted` otherwise) and passes AA over the hero at p 0, with and without JS;
   - the masks are generated from `design-system/assets/hero-scene.json` into `app/src/assets/hero/`; after `npm run build`, `git status` shows none of them (the root `.gitignore` entry works);
   - the layers come from `layers.ts`, which imports `design-system/assets/hero-layout.json` (32 layers per breakpoint) and joins it by name; there is no per-layer JSX (§5.2, §5.3);
   - the `"group": "near"` layers share one parallax wrapper;
@@ -277,6 +281,7 @@
     - every pill is full at the page bottom;
     - under reduced motion a click jumps instantly (`scroll-behavior: auto`, final `scrollY` on the next frame) and the fills still follow;
     - with JS off, the links work and every pill is empty;
+  - `no-js.spec.ts` also checks that the nav text (brand, CV link and its placeholder) meets AA contrast over the hero at 390 and 1440;
   - the hero screenshots at p 0, 0.35, 0.5, 0.7 and 1 are saved and compared with the PNGs, and differences are listed;
   - `docs/testing.md` has the manual checklist, and it has been run once: Lighthouse mobile and desktop against the §7 budgets, with the numbers recorded; hero text contrast at the four keyframes; keyboard-only use; 1440 x 760;
   - failures are filed back to frontend-dev as new tasks, not fixed by QA.
