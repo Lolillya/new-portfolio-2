@@ -4,7 +4,7 @@ import { ContentLink } from "./ContentLink";
 test("a placeholder href renders as text, never as a link", () => {
   render(<ContentLink item={{ label: "CV", href: "[CV link to confirm]" }} />);
   expect(screen.queryByRole("link")).toBeNull();
-  expect(screen.getByText("[CV link to confirm]")).toHaveClass("text-muted");
+  expect(screen.getByText("[CV link to confirm]")).toHaveClass("text-(color:--placeholder)");
   expect(screen.getByText(/^CV/)).toBeInTheDocument();
 });
 

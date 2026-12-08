@@ -46,8 +46,9 @@ test("Contact: heading, note, and the four profiles plus the CV as text while th
     ...content.contact.profiles.map((p) => `${p.label} ${p.href}`),
     `${content.contact.cvLabel} ${content.cv.href}`,
   ]);
-  // muted fails AA on the sky field.
-  for (const row of rows) expect(within(row).getByText(/^\[/)).toHaveClass("text-ink-2");
+  // muted fails AA on the sky field, so the section sets the placeholder colour to ink-2.
+  expect(document.getElementById("contact")).toHaveClass("[--placeholder:var(--color-ink-2)]");
+  for (const row of rows) expect(within(row).getByText(/^\[/)).toHaveClass("text-(color:--placeholder)");
 });
 
 test("Footer: the copyright and a back-to-top anchor", () => {

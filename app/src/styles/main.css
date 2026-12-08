@@ -213,6 +213,8 @@
   /* The default focus ring; a data-tone element overrides it. */
   :root {
     --focus-ring: var(--color-focus);
+    /* The colour of a placeholder shown as text (ContentLink). Night and Contact override it: muted fails AA on both. */
+    --placeholder: var(--color-muted);
   }
   body {
     /* font-body carries the one fallback stack. */
@@ -228,6 +230,78 @@
   @media (prefers-reduced-motion: no-preference) {
     html.js .hero-track {
       height: var(--scroll-hero-track);
+    }
+  }
+
+  /* The hero scene: sticky in its track, one design frame per breakpoint, bottom-centred and covering the viewport
+     (the CSS form of xMidYMax slice). The sizes and the text's place arrive as --w-*, --h-*, --text-*-* from Hero.tsx. */
+  .hero-scene {
+    --W: var(--w-m);
+    --H: var(--h-m);
+    --text-x: var(--text-x-m);
+    --text-y: var(--text-y-m);
+    --text-w: var(--text-w-m);
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+    container-type: inline-size;
+    background: var(--color-night-sky-mid);
+  }
+  @media (width >= theme(--breakpoint-lg)) {
+    .hero-scene {
+      --W: var(--w-d);
+      --H: var(--h-d);
+      --text-x: var(--text-x-d);
+      --text-y: var(--text-y-d);
+      --text-w: var(--text-w-d);
+    }
+  }
+  .scene-frame {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    aspect-ratio: calc(var(--W) / var(--H));
+    width: max(100%, calc(100svh * var(--W) / var(--H)));
+  }
+  /* Tablet is not drawn: the mobile frame is fitted to the height, and its gradient layers run out to the viewport edges. */
+  @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-lg)) {
+    .scene-frame {
+      width: calc(100svh * var(--W) / var(--H));
+    }
+    .scene-frame [data-bleed] {
+      left: 50% !important;
+      width: 100vw !important;
+      translate: -50% 0;
+    }
+  }
+  /* The text block keeps its design place in the frame but never leaves the page gutter when the frame is cropped. */
+  .hero-text {
+    position: absolute;
+    top: var(--text-y);
+    left: max(var(--text-x), calc((100% - 100cqw) / 2 + var(--space-gutter-mobile)));
+    width: var(--text-w);
+  }
+  @media (width >= theme(--breakpoint-lg)) {
+    .hero-text {
+      left: max(var(--text-x), calc((100% - 100cqw) / 2 + var(--space-gutter)));
+      width: var(--layout-hero-text);
+    }
+  }
+  /* Fine noise, rendered once by the browser and tiled; never animated. The strength is the layer's opacity. */
+  .grain {
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+  /* The static state is the finished page (without JS, and under reduced motion): the desktop fade to paper is whole. */
+  html:not(.js) .scene-frame [data-static="paper-fade"] {
+    opacity: 1 !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene-frame [data-static="paper-fade"] {
+      opacity: 1 !important;
     }
   }
 
@@ -248,8 +322,13 @@
   }
   .site-nav-inner {
     @apply flex h-full items-center justify-between px-gutter-mobile lg:px-gutter;
-    translate: 0 var(--space-md);
     transition: translate var(--duration-fast) var(--ease-out);
+  }
+  /* Desktop only: the hero nav sits 16px low, as drawn; the 390 nav is centred in its bar. */
+  @media (width >= theme(--breakpoint-lg)) {
+    .site-nav-inner {
+      translate: 0 var(--space-md);
+    }
   }
   .site-nav[data-gone] .site-nav-inner {
     translate: 0 0;
@@ -257,6 +336,7 @@
   /* Focus ring colour follows the tone: focus on light surfaces, focus-on-dark on the night hero. */
   [data-tone="night"] {
     --focus-ring: var(--color-focus-on-dark);
+    --placeholder: var(--color-night-ink-2);
   }
   [data-tone="day"] {
     --focus-ring: var(--color-focus);
