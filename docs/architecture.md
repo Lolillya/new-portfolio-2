@@ -1,6 +1,6 @@
 # Architecture
 
-> Owned by **architect**. Last updated 2026-12-09 (first version for Phase 4, then updated for ui-designer's P2 to P4 outputs).
+> Owned by **architect**. Last updated 2026-12-09 (first version for Phase 4, then updated for ui-designer's P2 to P4 outputs and for the move of the frontend into `app/`).
 > Binding rules are in `.claude/CLAUDE.md`. The design spec (sections, components, motion tables) is `design-system/claude.md`. This file says how the site is built from them. When the two disagree on how something looks or moves, `design-system/claude.md` wins; when they disagree on how it is built, this file wins. Tell architect either way.
 
 ## 1. What the site is
@@ -30,24 +30,41 @@
 
 ## 2. Folder layout
 
+**The whole frontend lives in `app/`** (user decision, 2026-12-09). `design-system/`, `docs/` and `.claude/` stay at the repo root. There is no root `package.json` (§2.1).
+
+**Path convention in this document:** a path that starts with `app/`, `design-system/`, `docs/` or `.claude/` is from the repo root. Commands and `package.json` scripts run with `app/` as the working directory, so their paths (`scripts/…`, `src/…`, `dist/`) are relative to `app/`.
+
 ```
-portfolio-new/
-├── index.html                  ← shell: <!--app-head-->, <!--app-html-->, the inline .js flag script
-├── vercel.json                 ← build settings and security headers
-├── vite.config.ts              ← React plugin, @tailwindcss/vite, build.manifest: true
-├── playwright.config.ts        ← e2e matrix (section 9)
-├── tsconfig.json               ← strict, resolveJsonModule, noUncheckedIndexedAccess
-├── scripts/
-│   ├── test.mjs                ← Vitest wrapper that fixes the c:/C: drive-letter case (learnings: #vitest #windows)
-│   ├── build-hero-masks.mjs    ← hero-scene.json → src/assets/hero/*.svg (generated, gitignored)
-│   └── prerender.mjs           ← renders the app to HTML and fills dist/index.html
-├── public/
-│   ├── favicon.svg             ← the owl mark, ink fill
-│   ├── robots.txt
-│   ├── licenses/devicon.txt    ← Devicon MIT notice (required with the VS Code, Azure, .NET Core and MySQL marks)
-│   └── cv.pdf                  ← later: the user's CV, once supplied and approved
-├── e2e/                        ← Playwright specs (section 9)
-└── src/
+portfolio-new/                  ← repo root: no package.json, no node_modules
+├── .gitignore                  ← the only .gitignore (§10)
+├── .gitattributes              ← LF pins for app/src/styles/tokens.css and motion.ts
+├── design-system/              ← ui-designer; the app reads design-system/assets/ and runs scripts/build-tokens.mjs --check
+├── docs/
+└── app/                        ← Vite root, npm root, Vercel Root Directory
+    ├── package.json, package-lock.json
+    ├── index.html              ← shell: <!--app-head-->, <!--app-html-->, the inline .js flag script
+    ├── vercel.json             ← build settings and security headers (Vercel reads it from the Root Directory)
+    ├── vite.config.ts          ← React plugin, @tailwindcss/vite, build.manifest, the @design alias, server.fs.allow (§2.1)
+    ├── tsconfig.json (+ tsconfig.app.json, tsconfig.node.json if Vite's template splits them)
+    ├── eslint.config.js        ← flat config: typescript-eslint, react-hooks, jsx-a11y
+    ├── playwright.config.ts    ← e2e matrix (section 9)
+    ├── node_modules/
+    ├── dist/                   ← build output (gitignored by the root dist/ pattern)
+    ├── scripts/
+    │   ├── test.mjs            ← Vitest wrapper that fixes the c:/C: drive-letter case (learnings: #vitest #windows)
+    │   ├── build-hero-masks.mjs ← design-system/assets/hero-scene.json → app/src/assets/hero/*.svg (generated, gitignored)
+    │   └── prerender.mjs       ← renders the app to HTML and fills app/dist/index.html
+    ├── public/
+    │   ├── favicon.svg         ← the owl mark, ink fill
+    │   ├── robots.txt
+    │   ├── licenses/devicon.txt ← Devicon MIT notice (required with the VS Code, Azure, .NET Core and MySQL marks)
+    │   └── cv.pdf              ← later: the user's CV, once supplied and approved
+    ├── e2e/                    ← Playwright specs (section 9)
+    └── src/                    ← the next tree
+```
+
+```
+app/src/
     ├── main.tsx                ← client entry: hydrateRoot (createRoot in dev when #root is empty)
     ├── entry-server.tsx        ← render(): renderToString(<App />), used only by prerender.mjs
     ├── App.tsx                 ← landmarks and section order, nothing else
@@ -99,21 +116,42 @@ portfolio-new/
         └── projects/           ← project logos, copied from design-system/assets/ (SVGs as-is, PNGs resized)
 ```
 
-- **Design assets are imported from `design-system/`, not copied,** where that is possible: `hero-scene.json`, `hero-layout.json`, the skill SVGs and `owl-mark.svg`. This means no drift. Vite reads files anywhere under the project root.
-- **Project logos are copied** into `src/assets/projects/`, because the PNGs need resizing for the web. That is a one-off step in the content task.
+- **Design assets are imported from `design-system/assets/`, not copied:** `hero-layout.json`, the skill SVGs and `owl-mark.svg`. This means no drift. `hero-scene.json` is read only by `app/scripts/build-hero-masks.mjs` (Node), never by the bundle.
+- **Project logos are copied** into `app/src/assets/projects/`, because the PNGs need resizing for the web. That is a one-off step in the content task.
+
+### 2.1 Living in `app/`: what reaches outside it
+
+The app's root is `app/`, but it reads `design-system/` one level up. Each place that crosses the boundary is set once:
+
+| Where | Setting | Why |
+| --- | --- | --- |
+| Imports in `app/src` | a Vite alias, `@design` → `<repo>/design-system/assets` (`resolve.alias`, built with `fileURLToPath(new URL("../design-system/assets", import.meta.url))`), plus the matching tsconfig `paths`: `"@design/*": ["../design-system/assets/*"]` | no `../../../` chains that break when a file moves; Vite also accepts the alias in `import.meta.glob("@design/skills/*.svg", { query: "?raw", import: "default", eager: true })` |
+| The dev server | `server.fs.allow: [searchForWorkspaceRoot(process.cwd()), <repo>/design-system/assets]` | Vite refuses to serve files outside its root unless they are allowed. Setting `allow` turns off the automatic root, so it is added back with `searchForWorkspaceRoot`. **Only `design-system/assets` is allowed, not the whole repo,** so a dev server started with `--host` can't serve `.claude/`, `docs/` or the `.pen` file. Vite's default `fs.deny` (`.env`, certificates) still applies |
+| TypeScript | `include`: `["src", "../design-system/assets/*.json"]` in the app tsconfig, with `resolveJsonModule` | `tsc -b` with project references can reject an imported file that no `include` lists (TS6307); listing the JSON keeps `hero-layout.json` typed and in the program |
+| ESLint | `eslint.config.js` ignores `dist/`, and lints `src/`, `scripts/` and `e2e/` only | it should never lint `design-system/` |
+| The token check | `prebuild` runs **`node ../design-system/scripts/build-tokens.mjs --check`** from `app/` | the script resolves every path from its own file location (`import.meta.url`), not from the working directory, so it gives the same result from `app/` or the root. One command keeps `npm run build` self-contained |
+| The hero masks | `app/scripts/build-hero-masks.mjs` reads `new URL("../../design-system/assets/hero-scene.json", import.meta.url)` and writes `app/src/assets/hero/` | it is resolved from the script's file location, as above, so it doesn't depend on the working directory |
+| Tests that read files | `csp.test.ts` and `tokens.test.ts` open `index.html`, `vercel.json`, `tokens.css` and `main.css` with `new URL(…, import.meta.url)` | not dependent on the working directory; the Vitest wrapper changes it anyway |
+| Vitest | configured in `vite.config.ts` (`test.include: ["src/**/*.test.{ts,tsx}"]`); root `app/` | it never picks up `design-system/scripts/build-tokens.test.mjs`, which runs with `node --test` from the root |
+| Playwright | `playwright.config.ts` in `app/`: `testDir: "e2e"`, `webServer.command: "npm run preview"`, `webServer.cwd` left at the config's directory | the paths resolve from the config file |
+| Vercel | Root Directory **`app`**; `vercel.json` in `app/`; output `dist` (that is, `app/dist`); **"Include files outside the root directory in the Build Step" enabled** | the build reads `../design-system`. That setting is on by default for new projects; **it is an assumption to verify in plan task 13**. If it is off, the build fails loudly on the first import of `@design/…` |
+
+- **Commands run from `app/`:** `cd app` and then `npm ci`, `npm run dev`, `npm test`, `npm run e2e` and `npm run build`. From the root, use `npm --prefix app run build`.
+- **No root `package.json`:** nothing at the root needs npm. `build-tokens.mjs` is plain Node with no dependencies. Its tests run with `node --test design-system/scripts/build-tokens.test.mjs` from the root, and the hero-scene generator is also plain Node.
+- **The catch:** `npm install <pkg>` run at the root by mistake creates a stray root `package.json`, lockfile and `node_modules/`. The README (plan task 14) says `cd app` first, and code-reviewer rejects a root `package.json`.
 
 ## 3. Content model
 
 ### 3.1 Where it lives and how it is typed
 
-- `src/content/constants.json` holds every word and link on the page (user decision, 2026-12-09). No component hard-codes copy, URLs or dates.
-- `src/content/types.ts` declares `Content`. `src/content/index.ts` does `import raw from "./constants.json"` and `export const content: Content = raw;`. With `resolveJsonModule`, `tsc` then fails the build on a missing field or a wrong type.
+- `app/src/content/constants.json` holds every word and link on the page (user decision, 2026-12-09). No component hard-codes copy, URLs or dates.
+- `app/src/content/types.ts` declares `Content`. `app/src/content/index.ts` does `import raw from "./constants.json"` and `export const content: Content = raw;`. With `resolveJsonModule`, `tsc` then fails the build on a missing field or a wrong type.
 - **TypeScript can't catch every mistake.** JSON strings widen to `string`, so a mistyped logo key or a malformed URL still compiles. `content.test.ts` catches those (section 3.3).
 - **Build `constants.json` from `docs/designs/COPY.md`.** ui-designer wrote it on 2026-12-09 (P2): every text node in `design-system.pen`, copied character for character. Don't transcribe from the PNG exports. Copy it exactly as written there, including the typographic apostrophe in "I’m" and the headline line break.
 - **Copy is final as COPY.md has it.** The user settled the spellings on 2026-12-09 (official tool names, `CHEDx Website`, `© 2026 ir1ya`), and COPY.md already uses them. The build copies the text exactly.
 
 ```ts
-// src/content/types.ts (shape; frontend-dev owns the file)
+// app/src/content/types.ts (shape; frontend-dev owns the file)
 export type Placeholder = `[${string}]`;   // e.g. "[URL to confirm]", "[Dates to confirm]"
 export type Href = string;                  // "https://…", "mailto:…", "/cv.pdf", "#section", or a Placeholder
 
@@ -195,16 +233,16 @@ The validator is a plain function in `content/index.ts` (`validateContent(c): st
 ## 4. Tokens and motion tokens
 
 ```
-design-system/tokens.json ──build-tokens.mjs──► src/styles/tokens.css   (CSS variables plus the Tailwind @theme mapping)
-                                          └────► src/styles/motion.ts    (typed constants for motion/react)
+design-system/tokens.json ──build-tokens.mjs──► app/src/styles/tokens.css   (CSS variables on an unlayered :root)
+                                          └────► app/src/styles/motion.ts    (typed constants for motion/react)
                                           └────► design-system/scripts/pen-variables.json
 ```
 
 - `build-tokens.mjs` belongs to ui-designer and was written on 2026-12-09. **Its output contract is specified in `design-system/claude.md` ("CSS variable names" and "Motion tokens in TypeScript"),** and this section follows it. The script is plain Node with no dependencies. It writes LF output, re-checks the AA pairs (33 on 2026-12-09) in `tokens.json` under `contrast-pairs`, and exits 1 on a break. `--check` writes nothing and exits 1 when a committed file is stale.
 - Both generated files are committed and pinned `eol=lf` in `.gitattributes` (learnings: #ci #windows).
-- `npm run build` starts with `node design-system/scripts/build-tokens.mjs --check` (`prebuild`). A stale `tokens.css` or `motion.ts` fails the build instead of deploying something that differs from `tokens.json`.
+- `npm run build` (run in `app/`) starts with `node ../design-system/scripts/build-tokens.mjs --check` (`prebuild`, §2.1). A stale `tokens.css` or `motion.ts` fails the build instead of deploying something that differs from `tokens.json`.
 
-### 4.1 `src/styles/tokens.css` and the Tailwind mapping
+### 4.1 `app/src/styles/tokens.css` and the Tailwind mapping
 
 - **`tokens.css`** is unprefixed variables on an unlayered `:root`, in px:
   - `--color-<k>`, `--font-<k>` (family only), `--text-<k>` with `--line-height`, `--font-weight` and `--letter-spacing`;
@@ -224,27 +262,27 @@ design-system/tokens.json ──build-tokens.mjs──► src/styles/tokens.css 
 - **Tailwind's base `--spacing` stays,** because `0`, `px` and the layout utilities need it. Components use the named spaces (`p-lg`, `gap-xl`); code-reviewer flags numeric spacing such as `p-4`.
 - **A dark theme later:** utilities compile to `var(--color-…)`, so a `[data-theme="dark"] { --color-…: … }` block is enough, with no utility rebuild.
 
-### 4.2 `src/styles/motion.ts`
+### 4.2 `app/src/styles/motion.ts`
 
 - **Contents:** `duration`, `easing`, `distance` and `scroll`, each `as const`, with camelCase keys (`easing.inOut`, `distance.moonSet`, `scroll.heroTrack`).
 - **Units:**
-  - durations and `scroll.stagger` are numbers in **ms**. motion/react takes seconds, so convert at the call site with one helper, `s(ms) = ms / 1000`, in `src/hooks/`;
+  - durations and `scroll.stagger` are numbers in **ms**. motion/react takes seconds, so convert at the call site with one helper, `s(ms) = ms / 1000`, in `app/src/hooks/`;
   - easings are cubic-bezier tuples or `"linear"`;
   - distances are numbers in px;
   - `scroll.heroTrack` is the string `"260svh"`.
 - **CSS transitions** use the CSS variables instead (`duration-(--duration-fast)`, `ease-out`, `--scroll-stagger`), so CSS and JS read the same token.
-- **The hero layer values** (each layer's opacity and offset at each keyframe) are not tokens. They live in `src/sections/hero/tracks.ts` (section 5.3). That file uses `distance.*` wherever the design names a distance token.
+- **The hero layer values** (each layer's opacity and offset at each keyframe) are not tokens. They live in `app/src/sections/hero/tracks.ts` (section 5.3). That file uses `distance.*` wherever the design names a distance token.
 
 ### 4.3 Fonts
 
-- Besley and Hanken Grotesk (both OFL) come from the npm packages `@fontsource-variable/besley` and `@fontsource-variable/hanken-grotesk`. These are dependencies, not a CDN: Vite copies the `woff2` files into `dist/assets/` with hashed names.
+- Besley and Hanken Grotesk (both OFL) come from the npm packages `@fontsource-variable/besley` and `@fontsource-variable/hanken-grotesk`. These are dependencies, not a CDN: Vite copies the `woff2` files into `app/dist/assets/` with hashed names.
 - **Don't import the packages' CSS.** `fonts.css` declares its own `@font-face` with these settings:
   - family names exactly as in the tokens (`"Besley"`, `"Hanken Grotesk"`);
   - the latin `wght` variable file only;
   - `font-display: swap`;
   - `unicode-range` for latin.
 - **Metric-matched fallbacks** (`"Besley Fallback"` on local Georgia, `"Hanken Grotesk Fallback"` on local Arial) use `size-adjust`, `ascent-override`, `descent-override` and `line-gap-override`. Compute the values once, for example with `@capsizecss/metrics` as a dev dependency, and write them into `fonts.css`. This keeps the swap from shifting the layout (CLS budget, section 7).
-- `prerender.mjs` adds `<link rel="preload" as="font" type="font/woff2" crossorigin>` for both files. It finds their hashed names in `dist/.vite/manifest.json`.
+- `prerender.mjs` adds `<link rel="preload" as="font" type="font/woff2" crossorigin>` for both files. It finds their hashed names in `app/dist/.vite/manifest.json`.
 
 ## 5. Hero and scroll architecture
 
@@ -287,7 +325,7 @@ design-system/tokens.json ──build-tokens.mjs──► src/styles/tokens.css 
 | Grain | one `div` with a tiled `data:` SVG background (`feTurbulence`, rendered once by the browser and cached), at about 6% opacity, never animated | built in CSS; never the export's 2.9MB WebP |
 
 - **Why masks and not inline paths for the pines:** `hero-scene.json` holds roughly 100 to 180 KB of path data for the two breakpoints. Inline SVG in a prerendered, hydrated app ships every path twice: once in the HTML and once in the JS bundle that React needs for hydration. The design intent is kept: the paths come from `hero-scene.json`, are drawn as vectors and are filled from tokens. Masks also keep them out of the JS budget, and the browser fetches only the visible breakpoint's files and caches them.
-- `scripts/build-hero-masks.mjs` reads `hero-scene.json` and writes one SVG per path per breakpoint to `src/assets/hero/`: `viewBox="0 0 W H"`, `preserveAspectRatio="none"`, black fill, fill rule as noted in the JSON. It runs in `predev` and `prebuild`; its output is gitignored, so it can't drift.
+- `app/scripts/build-hero-masks.mjs` reads `design-system/assets/hero-scene.json`, resolved from its own file location (§2.1), and writes one SVG per path per breakpoint to `app/src/assets/hero/`: `viewBox="0 0 W H"`, `preserveAspectRatio="none"`, black fill, fill rule as noted in the JSON. It runs in `predev` and `prebuild`; its output is gitignored, so it can't drift.
 - **`design-system/assets/hero-layout.json`** comes from ui-designer, exported from `design-system.pen` on 2026-12-09 (P3):
   - 32 layers per breakpoint, each with its box (scene units), paint (token names and stop positions) and CSS blur (already halved);
   - the star, moon, owl and lid placements, and the hero text block's box;
@@ -372,7 +410,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 ### 5.6 Reduced motion and no JS
 
 - **The static state is the finished page,** and the prerendered HTML is it. The p = 0 night hero is the reduced-motion still.
-- An inline script in `<head>` adds `js` to `<html>` before first paint. The hero entrance is scoped to `html.js`, and the reveals to `[data-reveal-armed]`, so with JS off nothing is ever hidden. Its CSP hash is pinned in `vercel.json` and checked by a test (section 10).
+- An inline script in `<head>` adds `js` to `<html>` before first paint. The hero entrance is scoped to `html.js`, and the reveals to `[data-reveal-armed]`, so with JS off nothing is ever hidden. Its CSP hash is pinned in `app/vercel.json` and checked by a test (section 10).
 - **Under reduced motion and without JS,** CSS does the layout part:
   - `.hero-track { height: 100svh }`, with the scene not sticky;
   - entrance and reveal hides off;
@@ -445,10 +483,10 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Scroll | no long tasks over 50 ms while scrubbing the hero; only composite work (opacity and transform) per frame | DevTools Performance on desktop; a real mid-range Android phone in Phase 5 |
 | JS, initial, gzip | ≤ 110 KB total | `vite build` report |
 | CSS, gzip | ≤ 20 KB | `vite build` report |
-| HTML, gzip | ≤ 30 KB | the size of `dist/index.html` |
-| Fonts | 2 `woff2` files (latin, variable), ≤ 120 KB together, preloaded | `dist/assets` |
-| Hero mask SVGs | ≤ 60 KB gzip per breakpoint | `dist/assets` |
-| Project logos | ≤ 30 KB each; 400 x 256 at most for PNGs (2x the plate); `loading="lazy"`, not shown below 1024 or without a fine pointer, so phones never fetch them | `dist/assets` |
+| HTML, gzip | ≤ 30 KB | the size of `app/dist/index.html` |
+| Fonts | 2 `woff2` files (latin, variable), ≤ 120 KB together, preloaded | `app/dist/assets` |
+| Hero mask SVGs | ≤ 60 KB gzip per breakpoint | `app/dist/assets` |
+| Project logos | ≤ 30 KB each; 400 x 256 at most for PNGs (2x the plate); `loading="lazy"`, not shown below 1024 or without a fine pointer, so phones never fetch them | `app/dist/assets` |
 | First load at 390 | ≤ 300 KB transferred | DevTools Network |
 
 - **The LCP element should be the `h1` text.** There are no raster images in the first viewport.
@@ -467,24 +505,24 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - `meta.title` joins the owner's name and the role the hero states ("Jerald" and "Software engineer"). frontend-dev writes it as `Jerald · Software engineer`, the shortest form, and lists it for the user's review;
   - no other meta copy is written.
 - **URL-dependent tags (`canonical`, `og:url`, `og:image`, `sitemap.xml`)** need an absolute URL. `prerender.mjs` emits them only when `VERCEL_PROJECT_PRODUCTION_URL` is set. Vercel sets this system variable at build time; it is a public domain name, not a secret, and it is never put in a `VITE_*` variable. A local build simply omits these tags. No domain is invented.
-- **OG image:** `public/og.png`, 1200 x 630, a Playwright screenshot of the built hero at p 0 (a real render of the page, not generated art), under 150 KB. It is added in plan task 11 and referenced only when the production URL is known.
+- **OG image:** `app/public/og.png`, 1200 x 630, a Playwright screenshot of the built hero at p 0 (a real render of the page, not generated art), under 150 KB. It is added in plan task 11 and referenced only when the production URL is known.
 - **JSON-LD:** one `Person` block, with `name` "Jerald", `jobTitle` "Software engineer", and `url` when known. `sameAs` gets the profile URLs only once they are real, never placeholders.
-- `public/robots.txt`: `User-agent: *` / `Allow: /`. A `Sitemap:` line is added by the prerender step only when the production URL is known.
+- `app/public/robots.txt`: `User-agent: *` / `Allow: /`. A `Sitemap:` line is added by the prerender step only when the production URL is known.
 
 ## 9. Testing strategy
 
-**Unit and component tests** (Vitest, React Testing Library, jsdom, run with `npm test` through `scripts/test.mjs`):
+**Unit and component tests** (Vitest, React Testing Library, jsdom, run with `npm test` in `app/`, through `app/scripts/test.mjs`; test files live next to their code in `app/src/`):
 
 - `content.test.ts`: section 3.3;
 - `tracks.test.ts`: section 5.3;
 - `plate.test.ts`: the plate clamp band, including the "too narrow, don't show" case;
 - `useActiveId`: with a mocked IntersectionObserver, the right id wins;
 - `ContentLink`: a placeholder renders no `<a>`; a real URL renders `<a>` with `rel="noopener noreferrer"` when it opens a new tab;
-- `csp.test.ts`: the SHA-256 of the inline script in `index.html` appears in the CSP in `vercel.json`;
+- `csp.test.ts`: the SHA-256 of the inline script in `app/index.html` appears in the CSP in `app/vercel.json`;
 - `App` render: exactly one `h1`, six sections with the expected ids, and no text missing from `constants.json`;
 - the menu dialog's focus behaviour is tested in Playwright, not jsdom, because jsdom's `<dialog>` support is incomplete.
 
-**End-to-end tests** (Playwright with `@playwright/test`, Chromium, against `vite preview` of the prerendered build; `webServer` in `playwright.config.ts`):
+**End-to-end tests** (Playwright with `@playwright/test`, Chromium, against `vite preview` of the prerendered build; specs in `app/e2e/`, `webServer` in `app/playwright.config.ts`, run with `npm run e2e` in `app/`):
 
 | Project | Viewports | Settings |
 | --- | --- | --- |
@@ -505,26 +543,32 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 
 ## 10. Build and deploy
 
-- **Scripts (`package.json`):**
+- **Scripts (`app/package.json`, run in `app/`; paths are relative to `app/`):**
   - `predev`: `node scripts/build-hero-masks.mjs`
   - `dev`: `vite`
-  - `prebuild`: `node design-system/scripts/build-tokens.mjs --check && node scripts/build-hero-masks.mjs`
+  - `prebuild`: `node ../design-system/scripts/build-tokens.mjs --check && node scripts/build-hero-masks.mjs`
   - `build`: `tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs`
   - `preview`: `vite preview`
   - `test`: `node scripts/test.mjs`
   - `e2e`: `playwright test`
-- **`prerender.mjs`:**
-  1. imports `dist-ssr/entry-server.js` and calls `render()`;
-  2. puts the HTML into `<!--app-html-->` and the head tags (section 8) and font preloads into `<!--app-head-->` in `dist/index.html`;
-  3. writes `sitemap.xml` and adds the robots `Sitemap:` line when `VERCEL_PROJECT_PRODUCTION_URL` is set;
-  4. deletes `dist-ssr/`.
-- **The `.js` flag:** `index.html` holds one inline script, `document.documentElement.classList.add("js")`. Its SHA-256 goes in the CSP; `csp.test.ts` fails if the script changes and the hash doesn't.
+  - `lint`: `eslint .`
+- **From the repo root,** use `npm --prefix app run <script>`. The design-system self-check stays at the root: `node --test design-system/scripts/build-tokens.test.mjs`.
+- **`app/scripts/prerender.mjs`:**
+  1. imports `app/dist-ssr/entry-server.js` and calls `render()`;
+  2. puts the HTML into `<!--app-html-->` and the head tags (section 8) and font preloads into `<!--app-head-->` in `app/dist/index.html`;
+  3. writes `app/dist/sitemap.xml` and adds the robots `Sitemap:` line when `VERCEL_PROJECT_PRODUCTION_URL` is set;
+  4. deletes `app/dist-ssr/`.
+
+  It resolves every path from its own file location, as the other scripts do (§2.1).
+- **The `.js` flag:** `app/index.html` holds one inline script, `document.documentElement.classList.add("js")`. Its SHA-256 goes in the CSP; `csp.test.ts` fails if the script changes and the hash doesn't.
 - **Vercel (Hobby, from Git):**
-  - framework preset Vite, build `npm run build`, output `dist`, Node LTS;
+  - **Root Directory: `app`**. Vercel runs the install and the build inside `app/`, and reads `app/vercel.json`. A `vercel.json` at the repo root would be ignored;
+  - **"Include files outside the root directory in the Build Step": enabled.** The build reads `../design-system`. This is on by default; it is an assumption to verify in plan task 13 (§2.1);
+  - framework preset Vite, build `npm run build`, output `dist` (relative to the Root Directory, so `app/dist`), Node LTS;
   - every push makes a preview deployment;
   - **no rewrites:** there is no client router, and navigation is by `#hash`, so an unknown path should return a real 404, not the home page;
   - no environment variables and no secrets are needed.
-- **`vercel.json`:**
+- **`app/vercel.json`:**
 
 ```json
 {
@@ -556,13 +600,22 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 - **Why `style-src 'unsafe-inline'`:** React's server render writes `style` attributes (the motion values at p 0, the scene percentages), and `style-src-attr` support is uneven across browsers. The site has no user input and no third-party content, so the injection risk this allows is very low. Scripts stay strict.
 - **`img-src data:`** covers the grain tile and any small asset Vite inlines.
 - **The JSON-LD block** is a data block, not a script, so browsers don't run it and CSP doesn't block it. QA confirms the console is clean on the preview.
-- **`.gitignore` adds:** `dist/`, `dist-ssr/`, `src/assets/hero/`, `test-results/`, `playwright-report/`, `.vercel/`, `.env*`.
+- **The root `.gitignore`** already has `node_modules/`, `dist/`, `.vercel/`, `.env`, `.env.*`, `playwright-report/` and `test-results/`. A pattern with no slash in the middle matches at any depth, so these already cover `app/`. **Add two lines:**
+  - `dist-ssr/`;
+  - `app/src/assets/hero/`. **It needs the `app/` prefix:** a pattern with a slash in the middle is anchored to the `.gitignore`'s folder, so `src/assets/hero/` would match nothing, and the generated masks would get committed.
+
+  Keep one `.gitignore` at the root; don't add `app/.gitignore`.
 
 ## 11. Risks
 
 | Risk | Mitigation |
 | --- | --- |
-| No-JS and the first paint depend on the prerender step | `no-js.spec.ts`; a build fails if `<!--app-html-->` is still in `dist/index.html` (a check in `prerender.mjs`) |
+| No-JS and the first paint depend on the prerender step | `no-js.spec.ts`; a build fails if `<!--app-html-->` is still in `app/dist/index.html` (a check in `prerender.mjs`) |
+| **`app/` move:** Vercel's "Include files outside the root directory" is turned off, so `../design-system` is missing at build | it is on by default; plan task 13 checks it; the build fails loudly at the first `@design/…` import or the `--check` step, so it can't ship half-built |
+| **`app/` move:** a `.gitignore` pattern written relative to `app/` matches nothing (anchored at the root) | the root `.gitignore` uses `app/src/assets/hero/` (§10); task 7 checks `git status` after `npm run build` shows no generated SVG |
+| **`app/` move:** the dev server shows a 403 for design-system files, or serves more than it should | `server.fs.allow` lists `design-system/assets` only (§2.1); task 3 checks a `@design` import in `npm run dev` |
+| **`app/` move:** npm is run at the root by mistake and creates a stray root `package.json` and `node_modules/` | the README says `cd app`; code-reviewer rejects a root `package.json` |
+| **`app/` move:** a script or test depends on the working directory (the Vitest wrapper changes it, and Vercel runs in `app/`) | every script and file-reading test resolves paths with `import.meta.url` (§2.1) |
 | A hydration mismatch makes the scene jump | no `window` or `matchMedia` reads during render (only in effects); both scenes in the HTML; `page.spec.ts` fails on hydration warnings |
 | Hero performance on phones (about 25 composited layers, blurred, per scene) | blur is static; only opacity and transform animate; `will-change` only on screen; measure on a real mid-range phone in Phase 5; if it drops frames, merge static layers first |
 | Tablet and short-laptop hero crops (not drawn) | the scene box rules in section 5.1; screenshots at 768x1024, 1024x768 and 1440x760 go to ui-designer for review |
@@ -577,6 +630,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 
 | Decision | Reason |
 | --- | --- |
+| The frontend in `app/` (Vite root, npm root, Vercel Root Directory); `design-system/` and `docs/` at the root; no root `package.json`; design assets through the `@design` alias (user decision, 2026-12-09) | keeps the app separate from design and docs; one alias and one `fs.allow` entry are the only crossings, so the boundary is easy to see |
 | Prerender with Vite SSR and a 40-line `prerender.mjs`, then hydrate | content must be visible without JS (design spec), and SEO needs real HTML; this needs no new dependency or framework |
 | No client router, no rewrites | one page, hash anchors; honest 404s |
 | Content in one `constants.json`, typed by assignment, with a plain validator test | user decision 2026-12-09; type safety without a schema library |
@@ -584,7 +638,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | `tokens.css` (unlayered, generated) mapped by a hand-written `@theme inline` in `main.css`, defaults cleared, fonts given their fallback stack in the mapping | tokens are the only theme values; a dark theme can be added later with no rebuild; follows ui-designer's script contract |
 | `motion.ts` generated from the same `tokens.json`, `prebuild` runs `--check` | one source for CSS and JS motion values; a stale file fails the build |
 | Hero pines and branch as CSS masks of generated SVGs from `hero-scene.json` (the owl stays inline SVG) | avoids shipping about 150 KB of paths twice (HTML and hydration JS); the fill still comes from tokens |
-| Skill logos as inline SVG, parsed at build from `design-system/assets/skills/*.svg` with `import.meta.glob(…, { query: "?raw", eager: true })` | as the design asks (monochrome `currentColor`, `aria-hidden`); small; no `dangerouslySetInnerHTML`, no SVGR dependency |
+| Skill logos as inline SVG, parsed at build from `design-system/assets/skills/*.svg` with `import.meta.glob("@design/skills/*.svg", { query: "?raw", import: "default", eager: true })` | as the design asks (monochrome `currentColor`, `aria-hidden`); small; no `dangerouslySetInnerHTML`, no SVGR dependency |
 | One scene box per breakpoint, both in the HTML, CSS picks one | exact design geometry at any size; no hydration mismatch |
 | The layer table as data (`tracks.ts`) joined to exported geometry (`hero-layout.json`) | no hand-written JSX per layer; one test pins the spec |
 | Reveals and entrances in CSS, triggered by IntersectionObserver; motion/react only for scroll-linked and pointer-follow effects | the prerendered HTML is the finished page; a smaller JS bundle |
