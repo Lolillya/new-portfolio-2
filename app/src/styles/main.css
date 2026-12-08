@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@import "./fonts.css";
+/* Unlayered on purpose: the self-mappings below only resolve because this :root wins the cascade. */
+@import "./tokens.css";
+
+/* Clear Tailwind's defaults so an off-palette utility such as bg-red-500 does not exist. */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --ease-*: initial;
+}
+
+@theme inline {
+  /* Colour */
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-rule: var(--color-rule);
+  --color-rule-strong: var(--color-rule-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-focus: var(--color-focus);
+  --color-focus-on-dark: var(--color-focus-on-dark);
+  --color-disabled-fill: var(--color-disabled-fill);
+  --color-disabled-ink: var(--color-disabled-ink);
+  --color-day-sky-top: var(--color-day-sky-top);
+  --color-night-sky-top: var(--color-night-sky-top);
+  --color-night-sky-mid: var(--color-night-sky-mid);
+  --color-night-sky-horizon: var(--color-night-sky-horizon);
+  --color-night-ink: var(--color-night-ink);
+  --color-night-ink-2: var(--color-night-ink-2);
+  --color-moon: var(--color-moon);
+  --color-moon-glow: var(--color-moon-glow);
+  --color-moon-glow-0: var(--color-moon-glow-0);
+  --color-star: var(--color-star);
+  --color-deep-sky-top: var(--color-deep-sky-top);
+  --color-deep-sky-mid: var(--color-deep-sky-mid);
+  --color-deep-sky-horizon: var(--color-deep-sky-horizon);
+  --color-predawn-sky-top: var(--color-predawn-sky-top);
+  --color-predawn-sky-mid: var(--color-predawn-sky-mid);
+  --color-predawn-sky-horizon: var(--color-predawn-sky-horizon);
+  --color-dawn-sky-top: var(--color-dawn-sky-top);
+  --color-dawn-sky-mid: var(--color-dawn-sky-mid);
+  --color-dawn-sky-horizon: var(--color-dawn-sky-horizon);
+  --color-dawn-glow: var(--color-dawn-glow);
+  --color-dawn-glow-0: var(--color-dawn-glow-0);
+  --color-fog-night: var(--color-fog-night);
+  --color-fog-night-0: var(--color-fog-night-0);
+  --color-fog-dawn: var(--color-fog-dawn);
+  --color-fog-dawn-0: var(--color-fog-dawn-0);
+  --color-tree-1: var(--color-tree-1);
+  --color-tree-2: var(--color-tree-2);
+  --color-tree-3: var(--color-tree-3);
+  --color-tree-near: var(--color-tree-near);
+  --color-paper-0: var(--color-paper-0);
+
+  /* Type */
+  --text-display: var(--text-display);
+  --text-display--line-height: var(--text-display--line-height);
+  --text-display--font-weight: var(--text-display--font-weight);
+  --text-display--letter-spacing: var(--text-display--letter-spacing);
+  --text-display-mobile: var(--text-display-mobile);
+  --text-display-mobile--line-height: var(--text-display-mobile--line-height);
+  --text-display-mobile--font-weight: var(--text-display-mobile--font-weight);
+  --text-display-mobile--letter-spacing: var(--text-display-mobile--letter-spacing);
+  --text-section: var(--text-section);
+  --text-section--line-height: var(--text-section--line-height);
+  --text-section--font-weight: var(--text-section--font-weight);
+  --text-section--letter-spacing: var(--text-section--letter-spacing);
+  --text-statement: var(--text-statement);
+  --text-statement--line-height: var(--text-statement--line-height);
+  --text-statement--font-weight: var(--text-statement--font-weight);
+  --text-statement--letter-spacing: var(--text-statement--letter-spacing);
+  --text-title: var(--text-title);
+  --text-title--line-height: var(--text-title--line-height);
+  --text-title--font-weight: var(--text-title--font-weight);
+  --text-title--letter-spacing: var(--text-title--letter-spacing);
+  --text-lede: var(--text-lede);
+  --text-lede--line-height: var(--text-lede--line-height);
+  --text-lede--font-weight: var(--text-lede--font-weight);
+  --text-body: var(--text-body);
+  --text-body--line-height: var(--text-body--line-height);
+  --text-body--font-weight: var(--text-body--font-weight);
+  --text-small: var(--text-small);
+  --text-small--line-height: var(--text-small--line-height);
+  --text-small--font-weight: var(--text-small--font-weight);
+
+  /* Radius */
+  --radius-tag: var(--radius-tag);
+  --radius-control: var(--radius-control);
+  --radius-plate: var(--radius-plate);
+
+  /* Shadow */
+  --shadow-plate: var(--shadow-plate);
+
+  /* Ease */
+  --ease-out: var(--ease-out);
+  --ease-in-out: var(--ease-in-out);
+  --ease-scrub: var(--ease-scrub);
+
+  /* Space (Tailwind's name: p-lg, gap-xl) */
+  --spacing-2xs: var(--space-2xs);
+  --spacing-xs: var(--space-xs);
+  --spacing-sm: var(--space-sm);
+  --spacing-md: var(--space-md);
+  --spacing-lg: var(--space-lg);
+  --spacing-xl: var(--space-xl);
+  --spacing-2xl: var(--space-2xl);
+  --spacing-3xl: var(--space-3xl);
+  --spacing-4xl: var(--space-4xl);
+  --spacing-5xl: var(--space-5xl);
+  --spacing-6xl: var(--space-6xl);
+  --spacing-gutter: var(--space-gutter);
+  --spacing-gutter-mobile: var(--space-gutter-mobile);
+
+  /* Layout */
+  --container-page: var(--layout-container);
+
+  /* Fonts carry their fallback stack; the token itself stays family-only. */
+  --font-display: var(--font-display), "Besley Fallback", Georgia, serif;
+  --font-body: var(--font-body), "Hanken Grotesk Fallback", Arial, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body), "Hanken Grotesk Fallback", Arial, sans-serif;
+  }
+}
