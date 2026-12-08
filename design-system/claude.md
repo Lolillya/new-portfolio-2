@@ -51,7 +51,7 @@ Decided under the user's standing approval of design recommendations (2026-12-09
   - **Pills:** they don't move. The panel grows to the left over the content.
   - **No shadow:** the logo plate keeps the page's only shadow.
 - **Motion:**
-  - **Fold at `heroGone`:** the labels fade out (`duration.fast`), and the rail translates 44px (`duration.base`, `easing.out`). The pill colours don't change: the rail is already in day tone from p 0.5.
+  - **Fold at `heroGone`:** the labels fade out (`duration.fast`), and the rail translates 44px (`distance.rail-fold`, `duration.base`, `easing.out`). The pill colours don't change: the rail is already in day tone from p 0.5.
   - **Expand and collapse:** the panel fill and labels fade in and out over `duration.fast`.
   - **Fills:** scroll-linked, see "The rail fills" in Motion.
   - **Reduced motion:** every change is instant; the fills still follow the scroll.
@@ -95,7 +95,7 @@ Decided under the user's standing approval of design recommendations (2026-12-09
 ## Tokens
 
 - Source of truth: `design-system/tokens.json`. Every colour has a `use` note.
-- Build (2026-12-09): `node design-system/scripts/build-tokens.mjs` reads `tokens.json` and writes three GENERATED files, LF, trailing newline, in `tokens.json` key order: `app/src/styles/tokens.css`, `app/src/styles/motion.ts` and `design-system/scripts/pen-variables.json` (72 variables, the payload for `SetVariables(payload, true)`; diff it against `GetVariables()` before and after the push). Add `--check` in CI: it writes nothing and exits 1 if any of the three differs from a fresh build. Both modes first check the 39 AA pairs in `tokens.json` under `contrast-pairs` (`fg`, `bg`, `min`: 4.5 for text, 3 for UI parts and focus rings) and exit 1, writing nothing, if any falls short. Self-check: `node --test design-system/scripts/build-tokens.test.mjs`. Plain Node, no dependencies.
+- Build (2026-12-09): `node design-system/scripts/build-tokens.mjs` reads `tokens.json` and writes three GENERATED files, LF, trailing newline, in `tokens.json` key order: `app/src/styles/tokens.css`, `app/src/styles/motion.ts` and `design-system/scripts/pen-variables.json` (89 variables, the payload for `SetVariables(payload, true)`; diff it against `GetVariables()` before and after the push). Add `--check` in CI: it writes nothing and exits 1 if any of the three differs from a fresh build. Both modes first check the 39 AA pairs in `tokens.json` under `contrast-pairs` (`fg`, `bg`, `min`: 4.5 for text, 3 for UI parts and focus rings) and exit 1, writing nothing, if any falls short. Self-check: `node --test design-system/scripts/build-tokens.test.mjs`. Plain Node, no dependencies.
 - **A new colour pairing** (text or a control's edge on a new ground) gets a `contrast-pairs` entry in the same change. Pairs take opaque colours only; the `*-0` and `moon-glow` tokens can't be checked this way. Contrast over the drawn hero scene is measured on exports (figures below), not by the build.
 - **Colour, light theme:** `paper`, `paper-2` (wells, hover), `ink`, `ink-2` (secondary text), `muted` (captions, tags; 4.5:1 on paper and paper-2, but only 4.39:1 on `day-sky-top`, so it never sets text in the Contact close, where `ink-2` is used instead, 6.49:1), `rule` (decorative hairlines), `rule-strong` (tag outlines, which must reach 3:1 on paper; and the hairlines between the Contact rows on `day-sky-top`, where it is 2.52:1. Those hairlines are decorative separators, not a control's edge: each row is a link identified by its `text-title` ink label, 12.41:1, its hover and pressed states are a fill and its focus is the 2px ring, so they don't need 3:1 and have no `contrast-pairs` entry. If a Contact row ever relies on its outline to read as a control, add the pair and fix the colour first), `accent`, `accent-hover`, `accent-ink`, `focus`, `focus-on-dark`, `disabled-fill`, `disabled-ink`.
 - **Colour, hero scene** (2026-12-08): sky stops `night-sky-*` (0%), `deep-sky-*` (35%), `predawn-sky-*` (70%), `dawn-sky-*` (100%), each top, mid (0.55) and horizon; `night-ink`, `night-ink-2`; `moon`, `moon-glow`, `moon-glow-0`, `star`; `dawn-glow`, `dawn-glow-0`; `fog-night`, `fog-night-0`, `fog-dawn`, `fog-dawn-0`; pines `tree-1` (far) to `tree-3`, `tree-near`; `paper-0` for the fade to paper. The `*-0` tokens are the same hue at 0 alpha, so gradients fade without a grey band. `day-sky-top` stays as the Contact field colour; it is no longer in the hero.
@@ -103,7 +103,20 @@ Decided under the user's standing approval of design recommendations (2026-12-09
 - **Contrast on the mobile hero** (2026-12-09, measured on PNG exports of the four 390 frames with the text and nav hidden, grain smoothed with a 4px box mean, worst pixel under each block): 0% night-ink 14.65 to 17.13, night-ink-2 9.90 (lede), menu outline night-ink-2 10.73; 35% night-ink 10.99 to 16.05, night-ink-2 8.35; 70% ink 6.37 (wordmark on the pre-dawn sky) to 15.07, ink-2 7.86 (lede), menu outline ink-2 3.34 (3:1 for a UI part); 100% ink 10.61 to 15.07, ink-2 7.86, outline 5.59. Inside the tone switch, with the 35% ground under the mobile paper fade: at p 0.48 (fade 0.15, night tone) night-ink 7.02 to 10.47, night-ink-2 5.29; at p 0.52 (fade 0.8, day tone) ink 10.28 to 10.97, ink-2 5.51.
 - **Type sizes (px):** display 112, display-mobile 60, section 64, statement 36, title 36, lede 22, body 18, small 15.
 - **Space (px):** 2xs 4, xs 8, sm 12, md 16, lg 24, xl 32, 2xl 48, 3xl 64, 4xl 96, 5xl 128, 6xl 160; gutter 80 (1440), gutter-mobile 20.
-- **Radius (px):** tag 4, control 6, plate 12. **Layout:** container 1280, control height 48.
+- **Radius (px):** tag 4, control 6, plate 12, pill 9999 (fully rounded ends: the rail pill and its rod).
+- **Layout** (px unless shown; each becomes `--layout-<k>`, 2026-12-09 for everything after `control-height`, so the build can size these with token values only):
+  - `container` 1280, `control-height` 48;
+  - `nav-height` 72: the fixed nav bar, every section's `scroll-margin-top`, and the rail's trigger line;
+  - `touch-target` 44: the mobile menu and close buttons, the rail items, the footer back-to-top link;
+  - `rail-top` `42.4svh` (a string: CSS-only, not a pen.dev variable): the desktop rail's `top`, with `translate: 0 -50%`;
+  - `rail-pill-width` 10, `rail-pill-height` 32, `rail-pill-border` 1.5, `rail-pill-gap` 1.5: the pill track, its border, and its padding. The rod is the track's content box (4 x 26), so it has no size tokens of its own: give it the full width and height of the content box;
+  - `plate-width` 200, `plate-height` 128: the logo plate;
+  - `index-sticky-top` 120: the desktop Experience index's sticky `top`;
+  - `project-name-column` 560, `also-label` 120: the desktop project name column and the Skills "Also" label column;
+  - `skill-icon` 20, `menu-link-height` 56;
+  - `tick-width` 3, `tick-height` 16, `tick-height-active` 28: the Experience index, menu and mobile entry-head ticks.
+- **Placing the rail without more tokens:** the rail box sits at `right: space-md` (16) with `space-xs` padding, so the compact items end at viewport − 24. In the hero it carries `translateX(-distance.rail-fold)` (44px, a motion token), so its items end at viewport − 68; the fold animates that transform to 0.
+- **Number or string:** the build writes a number as px and passes a string through (`42.4svh`). Only numbers go into the pen.dev payload, since pen.dev variables are numbers there.
 - Motion tokens are in `tokens.json` under `motion` and listed in the Motion section below. They are not pen.dev variables; they reach the site as `--duration-*`, `--ease-*`, `--distance-*` and `--scroll-*` in `tokens.css` and as `app/src/styles/motion.ts`.
 
 ### CSS variable names (`app/src/styles/tokens.css`)
@@ -117,7 +130,7 @@ All on `:root`, unlayered. The name is the `tokens.json` group plus key; colour 
 | `text.<k>` | `--text-<k>`, `--text-<k>--line-height`, `--text-<k>--font-weight`, `--text-<k>--letter-spacing` | `--text-body: 18px`, `--text-body--line-height: 1.55` | `--text-*` (`text-body` sets all four) |
 | `space.<k>` | `--space-<k>` | `--space-md: 16px`, `--space-gutter: 80px` | map to `--spacing-<k>` (`p-md`, `gap-lg`) |
 | `radius.<k>` | `--radius-<k>` | `--radius-plate: 12px` | `--radius-*` (`rounded-plate`) |
-| `layout.<k>` | `--layout-<k>` | `--layout-container: 1280px`, `--layout-control-height: 48px` | map `container` to `--container-page` (`max-w-page`) if wanted |
+| `layout.<k>` | `--layout-<k>` | `--layout-container: 1280px`, `--layout-nav-height: 72px`, `--layout-rail-top: 42.4svh` | map `container` to `--container-page` (`max-w-page`) if wanted; the rest to the utilities they size (`h-*`, `w-*`, `top-*`, `scroll-mt-*`) in `main.css` |
 | `shadow.<k>` | `--shadow-<k>` | `--shadow-plate` | `--shadow-*` (`shadow-plate`) |
 | `motion.duration.<k>` | `--duration-<k>` | `--duration-base: 320ms` | none: `duration-(--duration-base)` |
 | `motion.easing.<k>` | `--ease-<k>` | `--ease-out`, `--ease-in-out`, `--ease-scrub` | `--ease-*` (`ease-out` now means the token, not Tailwind's default) |
@@ -240,6 +253,7 @@ Six acts, six device families, no family twice in a row, one peak.
 | `distance.moon-set-mobile` | 440px | the 390 hero: the same move (100px by p 0.35), ending behind the near pines' solid ground by p 0.6 |
 | `distance.parallax-far` / `parallax-near` | 16px / 48px | hero planes: pines 1, 2, 3 move 4, 8, 16px; the near group 48px |
 | `distance.fog-drift` / `owl-land` | 40px / 40px | hero stratus (mist bands half) / footer owl |
+| `distance.rail-fold` | 44px | the desktop rail's translate from its hero position to the compact rail past the hero |
 | `scroll.hero-track` | 260svh | hero section height |
 | `scroll.stagger` | 80ms | kinetic lines, list rows |
 
