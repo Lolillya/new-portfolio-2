@@ -3094,14 +3094,14 @@
                                   "name": "Rail Track",
                                   "width": 10,
                                   "height": 32,
-                                  "cornerRadius": 5,
+                                  "cornerRadius": "$radius-pill",
                                   "stroke": "$ink-2",
-                                  "strokeWidth": 1.5,
+                                  "strokeWidth": "$rail-pill-border",
                                   "layout": "none",
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 2,
+                                      "cornerRadius": "$radius-pill",
                                       "id": "gBEsx",
                                       "x": 3,
                                       "y": 3,
@@ -3149,14 +3149,14 @@
                                   "name": "Rail Track",
                                   "width": 10,
                                   "height": 32,
-                                  "cornerRadius": 5,
+                                  "cornerRadius": "$radius-pill",
                                   "stroke": "$ink-2",
-                                  "strokeWidth": 1.5,
+                                  "strokeWidth": "$rail-pill-border",
                                   "layout": "none",
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 2,
+                                      "cornerRadius": "$radius-pill",
                                       "id": "ftQCd",
                                       "x": 3,
                                       "y": 3,
@@ -3204,14 +3204,14 @@
                                   "name": "Rail Track",
                                   "width": 10,
                                   "height": 32,
-                                  "cornerRadius": 5,
+                                  "cornerRadius": "$radius-pill",
                                   "stroke": "$ink-2",
-                                  "strokeWidth": 1.5,
+                                  "strokeWidth": "$rail-pill-border",
                                   "layout": "none",
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 2,
+                                      "cornerRadius": "$radius-pill",
                                       "id": "lmxsz",
                                       "x": 3,
                                       "y": 3,
@@ -3261,14 +3261,14 @@
                                   "name": "Rail Track",
                                   "width": 10,
                                   "height": 32,
-                                  "cornerRadius": 5,
+                                  "cornerRadius": "$radius-pill",
                                   "stroke": "$ink-2",
-                                  "strokeWidth": 1.5,
+                                  "strokeWidth": "$rail-pill-border",
                                   "layout": "none",
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 2,
+                                      "cornerRadius": "$radius-pill",
                                       "id": "qZgBn",
                                       "x": 3,
                                       "y": 3,
@@ -3317,14 +3317,14 @@
                                   "name": "Rail Track",
                                   "width": 10,
                                   "height": 32,
-                                  "cornerRadius": 5,
+                                  "cornerRadius": "$radius-pill",
                                   "stroke": "$night-ink-2",
-                                  "strokeWidth": 1.5,
+                                  "strokeWidth": "$rail-pill-border",
                                   "layout": "none",
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 2,
+                                      "cornerRadius": "$radius-pill",
                                       "id": "ZCoD4",
                                       "x": 3,
                                       "y": 3,
@@ -3373,14 +3373,14 @@
                                   "name": "Rail Track",
                                   "width": 10,
                                   "height": 32,
-                                  "cornerRadius": 5,
+                                  "cornerRadius": "$radius-pill",
                                   "stroke": "$night-ink-2",
-                                  "strokeWidth": 1.5,
+                                  "strokeWidth": "$rail-pill-border",
                                   "layout": "none",
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 2,
+                                      "cornerRadius": "$radius-pill",
                                       "id": "PXzqQ",
                                       "x": 3,
                                       "y": 3,
@@ -3429,14 +3429,14 @@
                                   "name": "Rail Track",
                                   "width": 10,
                                   "height": 32,
-                                  "cornerRadius": 5,
+                                  "cornerRadius": "$radius-pill",
                                   "stroke": "$night-ink-2",
-                                  "strokeWidth": 1.5,
+                                  "strokeWidth": "$rail-pill-border",
                                   "layout": "none",
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 2,
+                                      "cornerRadius": "$radius-pill",
                                       "id": "MLdOf",
                                       "x": 3,
                                       "y": 3,
@@ -3487,14 +3487,14 @@
                                   "name": "Rail Track",
                                   "width": 10,
                                   "height": 32,
-                                  "cornerRadius": 5,
+                                  "cornerRadius": "$radius-pill",
                                   "stroke": "$night-ink-2",
-                                  "strokeWidth": 1.5,
+                                  "strokeWidth": "$rail-pill-border",
                                   "layout": "none",
                                   "children": [
                                     {
                                       "type": "rectangle",
-                                      "cornerRadius": 2,
+                                      "cornerRadius": "$radius-pill",
                                       "id": "g6wEu",
                                       "x": 3,
                                       "y": 3,
@@ -21198,6 +21198,74 @@
     "paper-0": {
       "type": "color",
       "value": "#F4F6F800"
+    },
+    "radius-pill": {
+      "type": "number",
+      "value": 9999
+    },
+    "nav-height": {
+      "type": "number",
+      "value": 72
+    },
+    "touch-target": {
+      "type": "number",
+      "value": 44
+    },
+    "rail-pill-width": {
+      "type": "number",
+      "value": 10
+    },
+    "rail-pill-height": {
+      "type": "number",
+      "value": 32
+    },
+    "rail-pill-border": {
+      "type": "number",
+      "value": 1.5
+    },
+    "rail-pill-gap": {
+      "type": "number",
+      "value": 1.5
+    },
+    "plate-width": {
+      "type": "number",
+      "value": 200
+    },
+    "plate-height": {
+      "type": "number",
+      "value": 128
+    },
+    "index-sticky-top": {
+      "type": "number",
+      "value": 120
+    },
+    "project-name-column": {
+      "type": "number",
+      "value": 560
+    },
+    "also-label": {
+      "type": "number",
+      "value": 120
+    },
+    "skill-icon": {
+      "type": "number",
+      "value": 20
+    },
+    "menu-link-height": {
+      "type": "number",
+      "value": 56
+    },
+    "tick-width": {
+      "type": "number",
+      "value": 3
+    },
+    "tick-height": {
+      "type": "number",
+      "value": 16
+    },
+    "tick-height-active": {
+      "type": "number",
+      "value": 28
     }
   },
   "fileToken": "c4ce95d3-21c4-45e6-a698-9823b2245eee"
