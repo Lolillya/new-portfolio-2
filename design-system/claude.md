@@ -70,7 +70,7 @@ Decided under the user's standing approval of design recommendations (2026-12-09
 
 | Project | Logo file (`design-system/assets/`) | `ProjectLogoKey` |
 | --- | --- | --- |
-| Chedx Website | `chedx.svg` | `chedx` |
+| CHEDx Website | `chedx.svg` | `chedx` |
 | Prison Coin | none saved | `null` |
 | Multimodal Banana Panama Disease Detection System | `infectino.png` (user, 2026-12-09: the live site's entry uses `../assets/infectino.png`) | `infectino` |
 | Prince Educational Supplies Inventory System | `prince.svg` | `prince` |
