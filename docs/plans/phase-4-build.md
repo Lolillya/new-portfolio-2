@@ -1,0 +1,259 @@
+# Phase 4: Build
+
+> Owned by **architect**. Written 2026-12-09. How the site is built is in `docs/architecture.md` (section numbers below, as "§"). What it looks like and how it moves is in `design-system/claude.md` and `docs/designs/`.
+
+## Rules for every task
+
+- **One task is one reviewable change.** Each task ends with code-reviewer's "OK to commit", and the lead commits it, split by concern. Agents don't commit.
+- **"Done when" means shown, not claimed.** Paste the command output or the screenshot path in the hand-off (`verification-before-completion`).
+- **Unit tests ship with the code they test** (Vitest + RTL). qa-tester owns the end-to-end suite and the manual checklist.
+- **No new dependency beyond the list in task 1** without asking architect. No paid service, no third-party script, no account signup.
+- **No invented content.** Copy comes from `docs/designs/COPY.md`; unknowns stay as the design's placeholders.
+- **Before investigating any tool problem,** grep `.claude/learnings.md` (#vitest #windows #pendev).
+
+## Prerequisites from ui-designer (one pen.dev session, no image generation)
+
+| # | Task | Files | Done when |
+| --- | --- | --- | --- |
+| P1 | Token build script | `design-system/scripts/build-tokens.mjs`, `src/styles/tokens.css`, `src/styles/motion.ts` | **Done** (2026-12-09), per the contract in `design-system/claude.md` |
+| P2 | Verbatim copy dump | `docs/designs/COPY.md` | every text node of `Page · Desktop`, `Home · 390` and `Menu · 390 · open`, grouped by section in page order, copied character for character (apostrophes, line breaks in the headline, placeholders), with the mobile-only differences marked |
+| P3 | Hero layout export | `design-system/assets/hero-layout.json` | for `desktop` (1440 x 900) and `mobile` (390 x 844): every named layer in the Motion table with its box (scene units), paint (token names and stop positions), CSS blur (pen.dev radius halved), plus the stars (x, y, size, opacity), moon, owl, owl rim, lids, and the hero text block's box; layer names match the Motion table exactly |
+| P4 | Design calls the build needs | `design-system/claude.md` | decided and written down: (a) the rail's behaviour past the hero, since at 1440 it overlaps the content column at x of about 1360; (b) whether the desktop nav takes the paper fill after the hero; (c) whether Contact joins the rail; (d) which project `infectino.png` belongs to, if known; (e) the "inline SVG paths" line updated to the mask approach (architecture §5.2) |
+
+## Build tasks
+
+| # | Owner | Depends on |
+| --- | --- | --- |
+| 1 | frontend-dev | none |
+| 2 | frontend-dev | 1 |
+| 3 | frontend-dev | 1, P1 |
+| 4 | frontend-dev | 1, P2 |
+| 5 | frontend-dev | 2, 3, 4, P4 |
+| 6a, 6b, 6c | frontend-dev | 5 |
+| 7 | frontend-dev | 5, P3 |
+| 8 | frontend-dev | 7 |
+| 9a, 9b, 9c | frontend-dev | 6a to 6c, 8 |
+| 10 | frontend-dev | 5 |
+| 11 | frontend-dev | 2, 10 |
+| 12 | qa-tester | 1 to 11 |
+| 13 | lead with the user, then qa-tester | 12 |
+| 14 | docs-writer | 13 |
+
+### 1. Scaffold
+
+- **Owner:** frontend-dev
+- **Files:**
+  - `package.json`, `package-lock.json`
+  - `vite.config.ts`, `tsconfig.json` (plus `tsconfig.node.json` if Vite's template needs it)
+  - `index.html`, `src/main.tsx`, `src/App.tsx`
+  - `scripts/test.mjs`, `src/test/setup.ts`
+  - `playwright.config.ts`
+  - `.gitignore`, `.gitattributes`
+- **Dependencies (current stable, all free and open source):**
+  - runtime: `react`, `react-dom`, `motion`, `@fontsource-variable/besley`, `@fontsource-variable/hanken-grotesk`;
+  - dev: `typescript`, `vite`, `@vitejs/plugin-react`, `tailwindcss`, `@tailwindcss/vite`, `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, `@playwright/test`, `@axe-core/playwright`, and optionally `@capsizecss/metrics` for the font fallback numbers.
+- **Done when:**
+  - `tsconfig` has `strict`, `noUncheckedIndexedAccess` and `resolveJsonModule`;
+  - `npm run dev` serves the page, and `npm run build` succeeds;
+  - `npm test` runs one passing smoke test through `scripts/test.mjs`, the drive-letter fix from learnings #vitest #windows;
+  - `.gitignore` lists `dist/`, `dist-ssr/`, `src/assets/hero/`, `test-results/`, `playwright-report/`, `.vercel/` and `.env*`;
+  - `.gitattributes` pins `src/styles/tokens.css` and `src/styles/motion.ts` to `eol=lf`.
+
+### 2. Prerender and the `.js` flag
+
+- **Owner:** frontend-dev
+- **Files:** `src/entry-server.tsx`, `src/main.tsx`, `scripts/prerender.mjs`, `index.html`, `package.json` (scripts), `src/csp.test.ts`, `vercel.json` (the CSP line only, with the hash)
+- **Done when:**
+  - `npm run build` leaves `dist/index.html` with the rendered app inside `#root`, and `prerender.mjs` exits 1 if `<!--app-html-->` is still there;
+  - `vite preview` with JS disabled shows the App's text;
+  - with JS on, the console has no hydration warning;
+  - `index.html` has the one inline `js` flag script, and `csp.test.ts` passes: it fails if the script changes without its SHA-256 in `vercel.json` (§10).
+
+### 3. Tokens and fonts wiring
+
+- **Owner:** frontend-dev
+- **Files:** `src/styles/main.css`, `src/styles/fonts.css`, `src/styles/tokens.test.ts`, `package.json` (`prebuild`: `build-tokens.mjs --check`)
+- **Done when:**
+  - `tokens.css` is imported unlayered; the defaults are cleared; every token is mapped in `@theme inline`, and the fonts carry their fallback stack in the mapping (§4.1);
+  - `tokens.test.ts` passes, and fails when a mapping line is removed;
+  - a build in which `bg-red-500` is used emits no rule for it;
+  - the built CSS contains `font-family: var(--font-display), "Besley Fallback", Georgia, serif` (or the equivalent);
+  - two latin `woff2` files are in `dist/assets`, both preloaded by `prerender.mjs`;
+  - `prebuild` fails on a hand-edited `tokens.css`.
+
+### 4. Content
+
+- **Owner:** frontend-dev
+- **Files:**
+  - `src/content/constants.json`, `src/content/types.ts`, `src/content/index.ts`
+  - `src/content/skill-icons.ts`, `src/content/project-logos.ts`, `src/content/content.test.ts`
+  - `src/assets/projects/*`: SVGs copied as they are; PNGs resized to at most 400 x 256 and 30 KB each
+- **Done when:**
+  - `constants.json` matches `docs/designs/COPY.md` word for word. Spot-check five strings, including the headline, one Experience description and one "Also" row;
+  - the shape is the `Content` type in §3.1, and `content` is assigned to that type, so `tsc` fails on a missing field;
+  - `content.test.ts` passes every check in §3.3, including the fixture check that a broken href is caught;
+  - the `LAUNCH=1` test fails, listing every placeholder;
+  - `skill-icons.ts` reads `design-system/assets/skills/*.svg` with `import.meta.glob` (`?raw`) and uses no `dangerouslySetInnerHTML`;
+  - `LICENSE-devicon` reaches the build: the Devicon notice is copied to `public/licenses/devicon.txt`;
+  - Prison Coin has `logo: null`, and so does any pairing P4 left unconfirmed.
+
+### 5. Layout shell
+
+- **Owner:** frontend-dev
+- **Files:** `src/App.tsx`, `src/components/{SkipLink,Nav,Rail,Button,IconButton,OwlMark,ContentLink}.tsx`, `src/hooks/{useActiveId,HeroProgress}.ts(x)`, `public/favicon.svg`, plus tests for `useActiveId` and `ContentLink`
+- **Done when:**
+  - the landmarks, the six section stubs with ids and `scroll-margin-top`, and the skip link to `#main` are in place (§1, §6);
+  - the nav has the home link labelled from `content.owner.homeLabel`, and the CV link goes through `ContentLink`, so the placeholder shows as text;
+  - the rail is visible at 1024 and up, with `aria-current` following the section in view, and it follows P4(a);
+  - the menu button is visible below 1024; it is a stub that opens nothing yet;
+  - the tone and fill classes are wired to `HeroProgress`, with `heroGone` from a sentinel (§5.4);
+  - the unit tests pass.
+
+### 6a. About and Skills
+
+- **Owner:** frontend-dev
+- **Files:** `src/sections/About.tsx`, `src/sections/Skills.tsx`, `src/components/SkillIcon.tsx`
+- **Done when:**
+  - the static layout matches `home-desktop-1440.png` and `home-mobile-390.png` side by side; attach screenshots at 390 and 1440;
+  - About has its visually hidden `h2`, and the statement is a `<p>`;
+  - the Skills columns are `<ul>`, and "Also" is a `<dl>`;
+  - the icons are monochrome `currentColor`, `aria-hidden`;
+  - there is no horizontal overflow at 390, 768, 1024 or 1440.
+
+### 6b. Experience
+
+- **Owner:** frontend-dev
+- **Files:** `src/sections/Experience.tsx`, `src/components/Tag.tsx`
+- **Done when:**
+  - desktop has the sticky index pane (`top: 120px`), `aria-hidden`, with its tick at the active entry (no travel yet); mobile has the sticky heads at `top: 72px` with four `aria-hidden` ticks;
+  - company names are `h3`, and the dates show `[Dates to confirm]` from the content;
+  - the screenshots match the PNGs at 390 and 1440.
+
+### 6c. Projects, Contact and footer
+
+- **Owner:** frontend-dev
+- **Files:** `src/sections/Projects.tsx`, `src/sections/Contact.tsx`, `src/sections/Footer.tsx`
+- **Done when:**
+  - project rows are not links and not focusable, with names as `h3` and the stack as one comma-joined line (there is no plate yet);
+  - Contact lists four profiles and "Download CV" through `ContentLink`, so placeholders render as text, with rows at least 61px tall on mobile;
+  - the footer has the copyright from the content and "Back to the night sky" as a working anchor or button to the top (there is no smooth scroll yet);
+  - the screenshots match the PNGs.
+
+### 7. Hero, static
+
+- **Owner:** frontend-dev
+- **Files:** `scripts/build-hero-masks.mjs`, `package.json` (`predev`, `prebuild`), `src/sections/hero/{Hero,Scene,SceneLayer,HeroText}.tsx`, `src/sections/hero/layers.ts`, `src/sections/hero/tracks.ts` (the p 0 values only, for now), `src/styles/main.css` (the grain, and the reduced-motion and no-JS rules)
+- **Done when:**
+  - the masks are generated from `hero-scene.json` (none committed); the layers come from `layers.ts` data, with no per-layer JSX (§5.2, §5.3);
+  - the scene box rules hold (§5.1);
+  - screenshots at 1440 x 900 and 390 x 844 match `hero-desktop-1440-scroll-000-night.png` and `hero-mobile-390-night.png` by eye. Send them, with 768 x 1024, 1024 x 768 and 1440 x 760, to ui-designer, who accepts the tablet and short-laptop crops or asks for changes;
+  - the `h1` is the night copy, and the day copy is `aria-hidden`;
+  - with JS off, the hero is 100svh, the night still;
+  - the mask SVGs are at most 60 KB gzip per breakpoint.
+
+### 8. Hero scrub
+
+- **Owner:** frontend-dev
+- **Files:** `src/sections/hero/tracks.ts`, `tracks.test.ts`, `SceneLayer.tsx`, `HeroText.tsx`, `src/hooks/HeroProgress.tsx`
+- **Done when:**
+  - every row of the Motion layer table, desktop and mobile, is in `tracks.ts`, including the extra stops (§5.3);
+  - `tracks.test.ts` pins the values at 0, 0.35, 0.7 and 1 and at the extra stops, and checks that the layer names match `hero-layout.json` both ways;
+  - screenshots at p 0.35, 0.7 and 1 match the keyframe PNGs at 390 and 1440 by eye;
+  - the tone switches at p 0.5, and the text crossfades over 0.48 to 0.52;
+  - under reduced motion, nothing moves (a constant progress value);
+  - a DevTools Performance trace of one full scrub at 1440 shows only composite work, with no layout or paint per frame; attach the screenshot of the summary.
+
+### 9a. Reveals and the entrance
+
+- **Owner:** frontend-dev
+- **Files:** `src/hooks/useReveal.ts`, `src/styles/main.css`, `About.tsx`, `Skills.tsx`, `Experience.tsx`, `HeroText.tsx`
+- **Done when:**
+  - the hero entrance is a CSS animation under `html.js`;
+  - the About lines and path line, the Skills rows (desktop column stagger, mobile group order) and the Experience entry fades and tick travel follow the scroll score (§5.5);
+  - nothing is hidden with JS off or before hydration;
+  - under reduced motion, everything shows whole and the tick jumps.
+
+### 9b. Projects logo plate
+
+- **Owner:** frontend-dev
+- **Files:** `src/sections/LogoPlate.tsx`, `src/sections/plate.ts`, `plate.test.ts`, `src/hooks/useFinePointer.ts`
+- **Done when:**
+  - the plate shows only with a fine pointer; it fades and scales in, follows with a lerp of 0.15, stays inside the clamp band, and is hidden when the band is narrower than the plate;
+  - the name nudges 8px, and the fill turns `paper-2`;
+  - `plate.test.ts` covers the clamp and the narrow-band case;
+  - under reduced motion, the plate is fixed with no follow, scale or nudge;
+  - at 390 or on touch, no logo request appears in the Network panel.
+
+### 9c. Footer owl and back to top
+
+- **Owner:** frontend-dev
+- **Files:** `src/sections/Footer.tsx`, `Contact.tsx`
+- **Done when:**
+  - the owl drops 40px with opacity over the last 30svh;
+  - it is perched with JS off and under reduced motion;
+  - "Back to the night sky" scrolls smoothly, or jumps under reduced motion, and the hero plays back to night.
+
+### 10. Menu sheet
+
+- **Owner:** frontend-dev
+- **Files:** `src/components/MenuSheet.tsx`, `Nav.tsx`, `src/styles/main.css`
+- **Done when:**
+  - the native `<dialog>` with `showModal()` has every behaviour in §6 "Menu sheet": the labels, `autoFocus` on the first link, Esc, focus returned to the menu button, the scroll lock, a link that closes the menu and then scrolls, and `aria-current`;
+  - the CSS fade (160ms) and link rise (8px, 40ms stagger) are instant under reduced motion;
+  - with JS off, the menu button is hidden.
+
+### 11. Accessibility, SEO and headers
+
+- **Owner:** frontend-dev
+- **Files:**
+  - `scripts/prerender.mjs` (the head tags, JSON-LD, and the sitemap only when `VERCEL_PROJECT_PRODUCTION_URL` is set)
+  - `public/robots.txt`, `public/og.png`, `vercel.json`
+  - `src/content/constants.json` (`meta`)
+- **Done when:**
+  - `<title>` and the description come from `content.meta`, and the description is the hero lede word for word (§8);
+  - a build with the variable set emits `canonical`, `og:url`, `og:image` and `sitemap.xml`; a build without it emits none of them;
+  - `og.png` is a Playwright screenshot of the built hero, 1200 x 630, under 150 KB;
+  - `vercel.json` matches §10 exactly;
+  - the `impeccable` `audit` and the `frontend-a11y` skill find no unresolved serious issue;
+  - Hallmark's `sloplint.mjs` has been run on the built page (with Playwright's Chromium, per learnings), and its findings are listed in the hand-off.
+
+### 12. Tests and verification
+
+- **Owner:** qa-tester
+- **Files:** `e2e/{page,hero,menu,a11y,reduced,no-js}.spec.ts`, `playwright.config.ts` (projects), `docs/testing.md`
+- **Done when:**
+  - the e2e matrix in §9 passes: `default` at 390x844, 768x1024, 1024x768 and 1440x900, and `reduced` and `no-js` at 390 and 1440;
+  - the hero screenshots at p 0, 0.35, 0.5, 0.7 and 1 are saved and compared with the PNGs, and differences are listed;
+  - `docs/testing.md` has the manual checklist, and it has been run once: Lighthouse mobile and desktop against the §7 budgets, with the numbers recorded; hero text contrast at the four keyframes; keyboard-only use; 1440 x 760;
+  - failures are filed back to frontend-dev as new tasks, not fixed by QA.
+
+### 13. Vercel preview
+
+- **Owner:** the lead, with the user; then qa-tester
+- **Files:** none in the repo, beyond any `vercel.json` fix that comes out of it
+- **Done when:**
+  - the user has connected the Git repo to a Vercel Hobby project (open question 4). This is the user's account action, so no agent signs up or logs in;
+  - a preview deploy builds green;
+  - qa-tester confirms with `curl -I` that the CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy` and `X-Frame-Options` headers are present and that `/assets/*` is immutable;
+  - the console has no CSP violations at 390 and 1440;
+  - an unknown path returns 404;
+  - Lighthouse on the preview URL meets §7.
+
+### 14. README
+
+- **Owner:** docs-writer
+- **Files:** `README.md`
+- **Done when:** a newcomer can find install, dev, test, e2e, build and deploy steps; where content lives (`src/content/constants.json`); how tokens are regenerated; and the placeholder launch gate (`LAUNCH=1 npm test`).
+
+## Out of Phase 4
+
+- Real-device checks, swapping the placeholders for real content, and the production domain belong to **Phase 5 (Launch)**.
+- A dark theme, project pages and screenshots are **not in the MVP** (user decisions, 2026-12-09).
+
+## Open questions for the user
+
+1. **Contact:** which channels should the site keep, and what are their URLs? A WhatsApp link publishes a phone number, so only include it if you're happy with that.
+2. **CV:** please send the PDF you want published. Before it ships, its file metadata (author, address and so on) should be checked and stripped.
+3. **Experience dates:** what dates should each of the four entries show?
+4. **Hosting:** should the redesign replace the current Vercel project (`plsss-no.vercel.app`, keeping its URL), or go to a new project? Is there a custom domain?
+5. **Logos and copy:** which project does `infectino.png` belong to? And is the copy that ui-designer proposed on 2026-12-04 approved as it now appears in the designs?
