@@ -116,7 +116,7 @@ Decided under the user's standing approval of design recommendations (2026-12-09
   - `skill-icon` 20, `menu-link-height` 56;
   - `tick-width` 3, `tick-height` 16, `tick-height-active` 28: the Experience index, menu and mobile entry-head ticks.
 - **Placing the rail without more tokens:** the rail box sits at `right: space-md` (16) with `space-xs` padding, so the compact items end at viewport − 24. In the hero it carries `translateX(-distance.rail-fold)` (44px, a motion token), so its items end at viewport − 68; the fold animates that transform to 0.
-- **Number or string:** the build writes a number as px and passes a string through (`42.4svh`). Only numbers go into the pen.dev payload, since pen.dev variables are numbers there.
+- **Number or string:** the build writes a number as px and passes a string through (`42.4svh`). Only numbers go into the pen.dev payload, since pen.dev variables are numbers there. The build rejects anything else and writes nothing: `text`, `space` and `radius` values (and `text` tracking) must be numbers, and a string `layout` value or a `motion.distance` value must be a plain length matching `^-?\d+(\.\d+)?(px|svh|dvh|lvh|vh|vw|rem|em|%)$` (no `calc()`, no comments, no bare numbers in quotes).
 - Motion tokens are in `tokens.json` under `motion` and listed in the Motion section below. They are not pen.dev variables; they reach the site as `--duration-*`, `--ease-*`, `--distance-*` and `--scroll-*` in `tokens.css` and as `app/src/styles/motion.ts`.
 
 ### CSS variable names (`app/src/styles/tokens.css`)
