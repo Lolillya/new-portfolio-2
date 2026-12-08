@@ -12,7 +12,7 @@ interface ButtonProps {
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--focus-ring)";
 const kinds = {
   primary: `inline-flex h-control-height items-center rounded-control bg-accent px-xl text-body text-accent-ink hover:bg-accent-hover ${focus}`,
-  link: `rounded-tag text-small ${focus}`,
+  link: `inline-flex h-control-height items-center gap-xs rounded-tag text-small ${focus}`,
 } as const;
 
 /** A link styled as a button. Primary is the accent fill; link takes the colour of the surrounding tone. */
