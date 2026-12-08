@@ -5555,7 +5555,7 @@
                       "fill": "$night-ink",
                       "content": "Jerald",
                       "fontFamily": "$font-display",
-                      "fontSize": 24,
+                      "fontSize": "$text-wordmark",
                       "fontWeight": "600",
                       "letterSpacing": -0.3
                     }
@@ -9217,7 +9217,7 @@
                               "fill": "$night-ink",
                               "content": "Jerald",
                               "fontFamily": "$font-display",
-                              "fontSize": 24,
+                              "fontSize": "$text-wordmark",
                               "fontWeight": "600",
                               "letterSpacing": -0.3
                             }
@@ -10360,7 +10360,7 @@
                               "fill": "$night-ink",
                               "content": "Jerald",
                               "fontFamily": "$font-display",
-                              "fontSize": 24,
+                              "fontSize": "$text-wordmark",
                               "fontWeight": "600",
                               "letterSpacing": -0.3
                             }
@@ -11535,7 +11535,7 @@
                               "fill": "$ink",
                               "content": "Jerald",
                               "fontFamily": "$font-display",
-                              "fontSize": 24,
+                              "fontSize": "$text-wordmark",
                               "fontWeight": "600",
                               "letterSpacing": -0.3
                             }
@@ -12770,7 +12770,7 @@
                               "fill": "$ink",
                               "content": "Jerald",
                               "fontFamily": "$font-display",
-                              "fontSize": 24,
+                              "fontSize": "$text-wordmark",
                               "fontWeight": "600",
                               "letterSpacing": -0.3
                             }
@@ -13888,7 +13888,7 @@
                                   "fill": "$night-ink",
                                   "content": "Jerald",
                                   "fontFamily": "$font-display",
-                                  "fontSize": 22,
+                                  "fontSize": "$text-wordmark-mobile",
                                   "fontWeight": "600",
                                   "letterSpacing": -0.3
                                 }
@@ -17377,7 +17377,7 @@
                               "fill": "$night-ink",
                               "content": "Jerald",
                               "fontFamily": "$font-display",
-                              "fontSize": 22,
+                              "fontSize": "$text-wordmark-mobile",
                               "fontWeight": "600",
                               "letterSpacing": -0.3
                             }
@@ -18342,7 +18342,7 @@
                               "fill": "$ink",
                               "content": "Jerald",
                               "fontFamily": "$font-display",
-                              "fontSize": 22,
+                              "fontSize": "$text-wordmark-mobile",
                               "fontWeight": "600",
                               "letterSpacing": -0.3
                             }
@@ -19376,7 +19376,7 @@
                               "fill": "$ink",
                               "content": "Jerald",
                               "fontFamily": "$font-display",
-                              "fontSize": 22,
+                              "fontSize": "$text-wordmark-mobile",
                               "fontWeight": "600",
                               "letterSpacing": -0.3
                             }
@@ -19523,7 +19523,7 @@
                               "fill": "$ink",
                               "content": "Jerald",
                               "fontFamily": "$font-display",
-                              "fontSize": 22,
+                              "fontSize": "$text-wordmark-mobile",
                               "fontWeight": "600",
                               "letterSpacing": -0.3
                             }
@@ -19748,7 +19748,7 @@
                           "fill": "$ink",
                           "content": "Jerald",
                           "fontFamily": "$font-display",
-                          "fontSize": 22,
+                          "fontSize": "$text-wordmark-mobile",
                           "fontWeight": "600",
                           "letterSpacing": -0.3
                         }
@@ -19821,7 +19821,7 @@
                       "fill": "$ink",
                       "content": "Jerald",
                       "fontFamily": "$font-display",
-                      "fontSize": 24,
+                      "fontSize": "$text-wordmark",
                       "fontWeight": "600",
                       "letterSpacing": -0.3
                     }
@@ -20207,7 +20207,7 @@
                           "fill": "$ink",
                           "content": "Jerald",
                           "fontFamily": "$font-display",
-                          "fontSize": 24,
+                          "fontSize": "$text-wordmark",
                           "fontWeight": "600",
                           "letterSpacing": -0.3
                         }
@@ -20744,7 +20744,7 @@
                           "fill": "$ink",
                           "content": "Jerald",
                           "fontFamily": "$font-display",
-                          "fontSize": 24,
+                          "fontSize": "$text-wordmark",
                           "fontWeight": "600",
                           "letterSpacing": -0.3
                         }
@@ -21266,6 +21266,26 @@
     "tick-height-active": {
       "type": "number",
       "value": 28
+    },
+    "text-wordmark": {
+      "type": "number",
+      "value": 24
+    },
+    "text-wordmark-mobile": {
+      "type": "number",
+      "value": 22
+    },
+    "nav-owl": {
+      "type": "number",
+      "value": 35
+    },
+    "nav-owl-mobile": {
+      "type": "number",
+      "value": 32
+    },
+    "icon-button-icon": {
+      "type": "number",
+      "value": 22
     }
   },
   "fileToken": "c4ce95d3-21c4-45e6-a698-9823b2245eee"
