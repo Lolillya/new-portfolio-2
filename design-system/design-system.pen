@@ -5286,7 +5286,7 @@
                   "type": "frame",
                   "id": "sDUcD",
                   "x": 1232,
-                  "y": 318,
+                  "y": 278,
                   "name": "Section Rail",
                   "width": 140,
                   "layout": "vertical",
@@ -5370,6 +5370,22 @@
                       "descendants": {
                         "hodnp": {
                           "content": "Projects"
+                        }
+                      }
+                    },
+                    {
+                      "id": "d44qC",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Contact",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "night",
+                        "state": "default"
+                      },
+                      "descendants": {
+                        "hodnp": {
+                          "content": "Contact"
                         }
                       }
                     }
@@ -8915,7 +8931,7 @@
                           "type": "frame",
                           "id": "AALqs",
                           "x": 1232,
-                          "y": 318,
+                          "y": 278,
                           "name": "Section Rail",
                           "width": 140,
                           "layout": "vertical",
@@ -8999,6 +9015,22 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Projects"
+                                }
+                              }
+                            },
+                            {
+                              "id": "Ekfth",
+                              "type": "ref",
+                              "ref": "MmB9F",
+                              "name": "Rail Contact",
+                              "fill": "#00000000",
+                              "variant": {
+                                "tone": "night",
+                                "state": "default"
+                              },
+                              "descendants": {
+                                "hodnp": {
+                                  "content": "Contact"
                                 }
                               }
                             }
@@ -9095,6 +9127,7 @@
                             "kind": "link",
                             "state": "default"
                           },
+                          "enabled": true,
                           "descendants": {
                             "y0f38G": {
                               "content": "CV",
@@ -10024,7 +10057,7 @@
                           "type": "frame",
                           "id": "DpBTV",
                           "x": 1232,
-                          "y": 318,
+                          "y": 278,
                           "name": "Section Rail",
                           "width": 140,
                           "layout": "vertical",
@@ -10108,6 +10141,22 @@
                               "descendants": {
                                 "hodnp": {
                                   "content": "Projects"
+                                }
+                              }
+                            },
+                            {
+                              "id": "kkc1D",
+                              "type": "ref",
+                              "ref": "MmB9F",
+                              "name": "Rail Contact",
+                              "fill": "#00000000",
+                              "variant": {
+                                "tone": "night",
+                                "state": "default"
+                              },
+                              "descendants": {
+                                "hodnp": {
+                                  "content": "Contact"
                                 }
                               }
                             }
@@ -10204,6 +10253,7 @@
                             "kind": "link",
                             "state": "default"
                           },
+                          "enabled": true,
                           "descendants": {
                             "y0f38G": {
                               "content": "CV",
@@ -11164,7 +11214,7 @@
                           "type": "frame",
                           "id": "qNZwv",
                           "x": 1232,
-                          "y": 318,
+                          "y": 278,
                           "name": "Section Rail",
                           "width": 140,
                           "layout": "vertical",
@@ -11248,6 +11298,22 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Projects"
+                                }
+                              }
+                            },
+                            {
+                              "id": "lLWtZ",
+                              "type": "ref",
+                              "ref": "MmB9F",
+                              "name": "Rail Contact",
+                              "fill": "#00000000",
+                              "variant": {
+                                "tone": "day",
+                                "state": "default"
+                              },
+                              "descendants": {
+                                "Lb58u": {
+                                  "content": "Contact"
                                 }
                               }
                             }
@@ -11344,6 +11410,7 @@
                             "kind": "link",
                             "state": "default"
                           },
+                          "enabled": true,
                           "descendants": {
                             "y0f38G": {
                               "content": "CV",
@@ -12364,7 +12431,7 @@
                           "type": "frame",
                           "id": "eEsmR",
                           "x": 1232,
-                          "y": 318,
+                          "y": 278,
                           "name": "Section Rail",
                           "width": 140,
                           "layout": "vertical",
@@ -12448,6 +12515,22 @@
                               "descendants": {
                                 "Lb58u": {
                                   "content": "Projects"
+                                }
+                              }
+                            },
+                            {
+                              "id": "b3Ho4E",
+                              "type": "ref",
+                              "ref": "MmB9F",
+                              "name": "Rail Contact",
+                              "fill": "#00000000",
+                              "variant": {
+                                "tone": "day",
+                                "state": "default"
+                              },
+                              "descendants": {
+                                "Lb58u": {
+                                  "content": "Contact"
                                 }
                               }
                             }
@@ -12544,6 +12627,7 @@
                             "kind": "link",
                             "state": "default"
                           },
+                          "enabled": true,
                           "descendants": {
                             "y0f38G": {
                               "content": "CV",
@@ -18612,6 +18696,76 @@
                       "fill": "$tree-near"
                     },
                     {
+                      "type": "frame",
+                      "id": "GURWh",
+                      "x": 246.99539170506912,
+                      "y": 178.40552995391704,
+                      "name": "Owl Lids",
+                      "width": 105,
+                      "height": 59,
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "yslGv",
+                          "x": 6.06267281105991,
+                          "y": 6.721658986175117,
+                          "name": "Lid",
+                          "fill": "$tree-near",
+                          "width": 46.12903225806452,
+                          "height": 46.12903225806452
+                        },
+                        {
+                          "type": "path",
+                          "id": "SIpEB",
+                          "x": 17.924423963133645,
+                          "y": 28.46820276497696,
+                          "name": "Lid Line",
+                          "geometry": "M1 1q16 11 32 0",
+                          "viewBox": [
+                            0,
+                            0,
+                            34,
+                            10
+                          ],
+                          "width": 22.405529953917053,
+                          "height": 6.589861751152074,
+                          "stroke": "$day-sky-top",
+                          "strokeWidth": 2,
+                          "strokeLinecap": "round"
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "D3ims",
+                          "x": 54.36635944700461,
+                          "y": 7.314746543778803,
+                          "name": "Lid",
+                          "fill": "$tree-near",
+                          "width": 43.49308755760369,
+                          "height": 43.49308755760369
+                        },
+                        {
+                          "type": "path",
+                          "id": "B73mC",
+                          "x": 64.91013824884793,
+                          "y": 27.743317972350233,
+                          "name": "Lid Line",
+                          "geometry": "M1 1q16 11 32 0",
+                          "viewBox": [
+                            0,
+                            0,
+                            34,
+                            10
+                          ],
+                          "width": 22.405529953917053,
+                          "height": 6.589861751152074,
+                          "stroke": "$day-sky-top",
+                          "strokeWidth": 2,
+                          "strokeLinecap": "round"
+                        }
+                      ]
+                    },
+                    {
                       "type": "path",
                       "id": "f9oES7",
                       "x": 0,
@@ -18951,76 +19105,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "GURWh",
-                      "x": 246.99539170506912,
-                      "y": 178.40552995391704,
-                      "name": "Owl Lids",
-                      "width": 105,
-                      "height": 59,
-                      "layout": "none",
-                      "children": [
-                        {
-                          "type": "ellipse",
-                          "id": "yslGv",
-                          "x": 6.06267281105991,
-                          "y": 6.721658986175117,
-                          "name": "Lid",
-                          "fill": "$tree-near",
-                          "width": 46.12903225806452,
-                          "height": 46.12903225806452
-                        },
-                        {
-                          "type": "path",
-                          "id": "SIpEB",
-                          "x": 17.924423963133645,
-                          "y": 28.46820276497696,
-                          "name": "Lid Line",
-                          "geometry": "M1 1q16 11 32 0",
-                          "viewBox": [
-                            0,
-                            0,
-                            34,
-                            10
-                          ],
-                          "width": 22.405529953917053,
-                          "height": 6.589861751152074,
-                          "stroke": "$day-sky-top",
-                          "strokeWidth": 2,
-                          "strokeLinecap": "round"
-                        },
-                        {
-                          "type": "ellipse",
-                          "id": "D3ims",
-                          "x": 54.36635944700461,
-                          "y": 7.314746543778803,
-                          "name": "Lid",
-                          "fill": "$tree-near",
-                          "width": 43.49308755760369,
-                          "height": 43.49308755760369
-                        },
-                        {
-                          "type": "path",
-                          "id": "B73mC",
-                          "x": 64.91013824884793,
-                          "y": 27.743317972350233,
-                          "name": "Lid Line",
-                          "geometry": "M1 1q16 11 32 0",
-                          "viewBox": [
-                            0,
-                            0,
-                            34,
-                            10
-                          ],
-                          "width": 22.405529953917053,
-                          "height": 6.589861751152074,
-                          "stroke": "$day-sky-top",
-                          "strokeWidth": 2,
-                          "strokeLinecap": "round"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -19311,6 +19395,1135 @@
                       "variant": {
                         "tone": "day",
                         "state": "default"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "iAymD",
+          "x": 1600,
+          "y": 6474,
+          "name": "Desktop · after the hero",
+          "layout": "vertical",
+          "gap": 80,
+          "children": [
+            {
+              "type": "frame",
+              "id": "FwrpA",
+              "name": "Nav · 1440 · over content",
+              "width": 1440,
+              "height": 72,
+              "fill": "$paper",
+              "stroke": "$rule",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "padding": [
+                "$space-sm",
+                "$space-gutter"
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cs1qj",
+                  "name": "Nav",
+                  "height": 48,
+                  "gap": "$space-sm",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "MCffy",
+                      "type": "ref",
+                      "ref": "Nt6CL",
+                      "name": "Nav Owl",
+                      "width": 20,
+                      "height": 35,
+                      "fill": "$ink"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dPEpp",
+                      "name": "Wordmark",
+                      "fill": "$ink",
+                      "content": "Jerald",
+                      "fontFamily": "$font-display",
+                      "fontSize": 24,
+                      "fontWeight": "600",
+                      "letterSpacing": -0.3
+                    }
+                  ]
+                },
+                {
+                  "id": "tPymm",
+                  "type": "ref",
+                  "ref": "WUfCS",
+                  "name": "Nav CV",
+                  "variant": {
+                    "kind": "link",
+                    "state": "default"
+                  },
+                  "descendants": {
+                    "y0f38G": {
+                      "content": "CV",
+                      "fill": "$ink"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "CAYQJ",
+              "name": "Rail · 1440 · over content",
+              "clip": true,
+              "width": 1440,
+              "height": 900,
+              "fill": "$paper",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oux5M",
+                  "x": 0,
+                  "y": -40,
+                  "name": "Projects (excerpt)",
+                  "width": 1440,
+                  "layout": "vertical",
+                  "gap": "$space-2xl",
+                  "padding": [
+                    "$space-6xl",
+                    "$space-gutter",
+                    "$space-5xl",
+                    "$space-gutter"
+                  ],
+                  "children": [
+                    {
+                      "id": "T0Dtn",
+                      "type": "ref",
+                      "ref": "DPWU5",
+                      "name": "Projects Heading"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OylEn",
+                      "name": "Project List",
+                      "width": "fill_container",
+                      "stroke": "$rule",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "id": "kgJdZ",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "name": "Row Chedx Website",
+                          "width": "fill_container",
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Chedx Website"
+                            },
+                            "UsLns": {
+                              "content": "Event website for CHEDx 2.0, CHED’s national IT education summit."
+                            },
+                            "MJEeH": {
+                              "content": "Vite React, Tailwind CSS, TypeScript, ShadCN, GSAP"
+                            }
+                          }
+                        },
+                        {
+                          "id": "aOGne",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row Prison Coin",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Prison Coin"
+                            },
+                            "UsLns": {
+                              "content": "A permissioned blockchain currency for correctional facilities: secure, accountable, transparent."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "OSRQb",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "B7KVAx",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Vite React, Tailwind CSS, TypeScript, .Net Core, C#, Ganache, Solidity, Hardhat, Docker",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "dCHs3",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row Multimodal Banana Panama Disease Detection System",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Multimodal Banana Panama Disease Detection System"
+                            },
+                            "UsLns": {
+                              "content": "Detects Panama disease in banana plants with IoT sensors and image classification."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "f5Lfg",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Y1WsQB",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Vite React, React Native, Tailwind CSS, Nativewind CSS, TypeScript, .Net Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "bX9Qr",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row Prince Educational Supplies Inventory System",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Prince Educational Supplies Inventory System"
+                            },
+                            "UsLns": {
+                              "content": "Replaced manual processes with invoice tracking, supplier stock levels and analytics."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "fHTMT",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "QUQMv",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "Rllwh",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row Closeout Connection",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Closeout Connection"
+                            },
+                            "UsLns": {
+                              "content": "Shopify Liquid store for a New York luxury homeware retailer."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "w4tW4w",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "H6nq4Q",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "gjBtu",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row PopStop E-Commerce Website",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "PopStop E-Commerce Website"
+                            },
+                            "UsLns": {
+                              "content": "Shopify Liquid store for a New Zealand pop culture collectibles shop."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "lAtio",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "H5zCV",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "suTaa",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row PeelHealth",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "PeelHealth"
+                            },
+                            "UsLns": {
+                              "content": "Flutter app that detects banana diseases with YOLO, built front to back."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "JquHl",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Ocd5d",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Flutter, Dart, SQLite, Yolo, Ultralitycs, Machine Learning",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "RaiN1",
+                      "type": "ref",
+                      "ref": "HV2ck",
+                      "enabled": false,
+                      "name": "Logo Plate (hover demo)",
+                      "x": 412,
+                      "y": 291,
+                      "layoutPosition": "absolute"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "fZiJe",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Nav (fixed, filled)",
+                  "width": 1440,
+                  "height": 72,
+                  "fill": "$paper",
+                  "stroke": "$rule",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    "$space-sm",
+                    "$space-gutter"
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aBlcV",
+                      "name": "Nav",
+                      "height": 48,
+                      "gap": "$space-sm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "KWuS6",
+                          "type": "ref",
+                          "ref": "Nt6CL",
+                          "name": "Nav Owl",
+                          "width": 20,
+                          "height": 35,
+                          "fill": "$ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "yqKcp",
+                          "name": "Wordmark",
+                          "fill": "$ink",
+                          "content": "Jerald",
+                          "fontFamily": "$font-display",
+                          "fontSize": 24,
+                          "fontWeight": "600",
+                          "letterSpacing": -0.3
+                        }
+                      ]
+                    },
+                    {
+                      "id": "h0at94",
+                      "type": "ref",
+                      "ref": "WUfCS",
+                      "name": "Nav CV",
+                      "variant": {
+                        "kind": "link",
+                        "state": "default"
+                      },
+                      "descendants": {
+                        "y0f38G": {
+                          "fill": "$ink",
+                          "content": "CV"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "oLK15",
+                  "x": 1364,
+                  "y": 270,
+                  "name": "Section Rail (compact)",
+                  "layout": "vertical",
+                  "gap": "$space-2xs",
+                  "padding": "$space-xs",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "id": "S5fe1I",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Hello",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "width": 44,
+                      "justifyContent": "end",
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "Hello",
+                          "enabled": false
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "cl7iV",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail About",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "width": 44,
+                      "justifyContent": "end",
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "About",
+                          "enabled": false
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "dXo6k",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Skills",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "width": 44,
+                      "justifyContent": "end",
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "Skills",
+                          "enabled": false
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "V6RAF",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Experience",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "width": 44,
+                      "justifyContent": "end",
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "Experience",
+                          "enabled": false
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "gCKLz",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Projects",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "active"
+                      },
+                      "width": 44,
+                      "justifyContent": "end",
+                      "descendants": {
+                        "rZ7ll": {
+                          "content": "Projects",
+                          "enabled": false
+                        },
+                        "YiZ75": {
+                          "fill": "$ink"
+                        }
+                      }
+                    },
+                    {
+                      "id": "yqs3v",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Contact",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "width": 44,
+                      "justifyContent": "end",
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "Contact",
+                          "enabled": false
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ELDNY",
+              "name": "Rail · 1440 · over content · expanded",
+              "clip": true,
+              "width": 1440,
+              "height": 900,
+              "fill": "$paper",
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "e1iMb",
+                  "x": 0,
+                  "y": -40,
+                  "name": "Projects (excerpt)",
+                  "width": 1440,
+                  "layout": "vertical",
+                  "gap": "$space-2xl",
+                  "padding": [
+                    "$space-6xl",
+                    "$space-gutter",
+                    "$space-5xl",
+                    "$space-gutter"
+                  ],
+                  "children": [
+                    {
+                      "id": "I25Pt",
+                      "type": "ref",
+                      "ref": "DPWU5",
+                      "name": "Projects Heading"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "H2vCtM",
+                      "name": "Project List",
+                      "width": "fill_container",
+                      "stroke": "$rule",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
+                      "layout": "vertical",
+                      "children": [
+                        {
+                          "id": "CUay7",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "name": "Row Chedx Website",
+                          "width": "fill_container",
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Chedx Website"
+                            },
+                            "UsLns": {
+                              "content": "Event website for CHEDx 2.0, CHED’s national IT education summit."
+                            },
+                            "MJEeH": {
+                              "content": "Vite React, Tailwind CSS, TypeScript, ShadCN, GSAP"
+                            }
+                          }
+                        },
+                        {
+                          "id": "c2xry",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row Prison Coin",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Prison Coin"
+                            },
+                            "UsLns": {
+                              "content": "A permissioned blockchain currency for correctional facilities: secure, accountable, transparent."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "t2Loq",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Rb9Hp",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Vite React, Tailwind CSS, TypeScript, .Net Core, C#, Ganache, Solidity, Hardhat, Docker",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "bKx2c",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row Multimodal Banana Panama Disease Detection System",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Multimodal Banana Panama Disease Detection System"
+                            },
+                            "UsLns": {
+                              "content": "Detects Panama disease in banana plants with IoT sensors and image classification."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "zPu14",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "I8yAkD",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Vite React, React Native, Tailwind CSS, Nativewind CSS, TypeScript, .Net Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "D5j6jc",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row Prince Educational Supplies Inventory System",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Prince Educational Supplies Inventory System"
+                            },
+                            "UsLns": {
+                              "content": "Replaced manual processes with invoice tracking, supplier stock levels and analytics."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "oQ6v2",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "tTfat",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "hyFuP",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row Closeout Connection",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "Closeout Connection"
+                            },
+                            "UsLns": {
+                              "content": "Shopify Liquid store for a New York luxury homeware retailer."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "vRGFl",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Bg7wQ",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "Tl9DL",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row PopStop E-Commerce Website",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "PopStop E-Commerce Website"
+                            },
+                            "UsLns": {
+                              "content": "Shopify Liquid store for a New Zealand pop culture collectibles shop."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "a6XIc",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "V40DXZ",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "id": "dhudC",
+                          "type": "ref",
+                          "ref": "r1993",
+                          "name": "Row PeelHealth",
+                          "width": "fill_container",
+                          "variant": {
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "nbAEN": {
+                              "content": "PeelHealth"
+                            },
+                            "UsLns": {
+                              "content": "Flutter app that detects banana diseases with YOLO, built front to back."
+                            },
+                            "EmiB7": {
+                              "type": "frame",
+                              "id": "E2yYll",
+                              "name": "Row Tags",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "tY6mR",
+                                  "name": "Project Stack",
+                                  "fill": "$muted",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Flutter, Dart, SQLite, Yolo, Ultralitycs, Machine Learning",
+                                  "lineHeight": 1.5,
+                                  "fontFamily": "$font-body",
+                                  "fontSize": "$text-small",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "hf95w",
+                      "type": "ref",
+                      "ref": "HV2ck",
+                      "enabled": false,
+                      "name": "Logo Plate (hover demo)",
+                      "x": 412,
+                      "y": 291,
+                      "layoutPosition": "absolute"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Ydbq9",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Nav (fixed, filled)",
+                  "width": 1440,
+                  "height": 72,
+                  "fill": "$paper",
+                  "stroke": "$rule",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    "$space-sm",
+                    "$space-gutter"
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "x5PkJw",
+                      "name": "Nav",
+                      "height": 48,
+                      "gap": "$space-sm",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "qj71G",
+                          "type": "ref",
+                          "ref": "Nt6CL",
+                          "name": "Nav Owl",
+                          "width": 20,
+                          "height": 35,
+                          "fill": "$ink"
+                        },
+                        {
+                          "type": "text",
+                          "id": "mrYVL",
+                          "name": "Wordmark",
+                          "fill": "$ink",
+                          "content": "Jerald",
+                          "fontFamily": "$font-display",
+                          "fontSize": 24,
+                          "fontWeight": "600",
+                          "letterSpacing": -0.3
+                        }
+                      ]
+                    },
+                    {
+                      "id": "WoXr3",
+                      "type": "ref",
+                      "ref": "WUfCS",
+                      "name": "Nav CV",
+                      "variant": {
+                        "kind": "link",
+                        "state": "default"
+                      },
+                      "descendants": {
+                        "y0f38G": {
+                          "fill": "$ink",
+                          "content": "CV"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iji17",
+                  "x": 1301,
+                  "y": 270,
+                  "name": "Section Rail (expanded)",
+                  "fill": "$paper",
+                  "cornerRadius": "$radius-control",
+                  "stroke": "$rule",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": "$space-2xs",
+                  "padding": "$space-xs",
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "id": "Q6eAS",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Hello",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "Hello"
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "CH36A",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail About",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "About"
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "esplD",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Skills",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "Skills"
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "PRU6P",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Experience",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "default"
+                      },
+                      "descendants": {
+                        "Lb58u": {
+                          "content": "Experience"
+                        },
+                        "mUqDs": {
+                          "fill": "$ink-2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "vwKpE",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Projects",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "active"
+                      },
+                      "descendants": {
+                        "rZ7ll": {
+                          "content": "Projects"
+                        },
+                        "YiZ75": {
+                          "fill": "$ink"
+                        }
+                      }
+                    },
+                    {
+                      "id": "VCFRw",
+                      "type": "ref",
+                      "ref": "MmB9F",
+                      "name": "Rail Contact",
+                      "fill": "#00000000",
+                      "variant": {
+                        "tone": "day",
+                        "state": "focus"
+                      },
+                      "descendants": {
+                        "t4Gjpp": {
+                          "content": "Contact"
+                        },
+                        "Av8Zf": {
+                          "fill": "$ink-2"
+                        }
                       }
                     }
                   ]
