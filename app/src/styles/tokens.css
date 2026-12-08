@@ -101,10 +101,28 @@
   --radius-tag: 4px;
   --radius-control: 6px;
   --radius-plate: 12px; /* The floating project logo plate. */
+  --radius-pill: 9999px; /* Fully rounded ends: the rail pill track and its fill rod. */
 
   /* Layout */
   --layout-container: 1280px; /* Max content width, centred; gutters grow past 1440. */
   --layout-control-height: 48px; /* Buttons and the mobile menu button (44px minimum touch target). */
+  --layout-nav-height: 72px; /* The fixed nav bar at every width. Also every section scroll-margin-top and the rail trigger line (72px below the viewport top). */
+  --layout-touch-target: 44px; /* Minimum hit area: the mobile menu and close buttons, the rail items (44 tall, 44 wide when compact), the footer back-to-top link. */
+  --layout-rail-top: 42.4svh; /* Desktop rail position: top of the rail box, with translate 0 -50%, so its six items centre at 42.4% of the viewport (y 250 to 514 in a 900 frame). */
+  --layout-rail-pill-width: 10px; /* Rail pill track width (outer, border included). */
+  --layout-rail-pill-height: 32px; /* Rail pill track height (outer, border included). */
+  --layout-rail-pill-border: 1.5px; /* Rail pill track border width (ink-2 or night-ink-2). */
+  --layout-rail-pill-gap: 1.5px; /* Ground between the pill border and the fill rod: the track padding. The rod fills the content box (4 x 26), so it never touches the border. */
+  --layout-plate-width: 200px; /* Project logo plate width. */
+  --layout-plate-height: 128px; /* Project logo plate height. */
+  --layout-index-sticky-top: 120px; /* Desktop Experience index pane: position sticky top. */
+  --layout-project-name-column: 560px; /* Desktop project row: width of the name column. */
+  --layout-also-label: 120px; /* Skills Also list: width of each row label column. */
+  --layout-skill-icon: 20px; /* Skill logo size (square), monochrome in ink-2. */
+  --layout-menu-link-height: 56px; /* Mobile menu sheet link row height. */
+  --layout-tick-width: 3px; /* Experience index and mobile menu and entry-head ticks: width. */
+  --layout-tick-height: 16px; /* Tick height, default. */
+  --layout-tick-height-active: 28px; /* Tick height, active or current (accent, beside an ink label). */
 
   /* Shadow */
   --shadow-plate: 0 16px 32px -12px rgba(15, 26, 43, 0.28); /* Logo plate only. Offset and blur, never a glow. */
@@ -125,6 +143,7 @@
   --distance-parallax-near: 48px; /* Near pines, branch and owl drift down across the hero scrub. */
   --distance-owl-land: 40px; /* Footer owl drops onto its perch as the close scrolls in. */
   --distance-fog-drift: 40px; /* Stratus bands drift sideways across the whole scrub (alternate directions); the mist bands between the pines drift half this. */
+  --distance-rail-fold: 44px; /* The desktop rail translates this far right when it folds past the hero (labelled at right 68px, compact at right 24px). */
   --scroll-hero-track: 260svh; /* Hero section height; the scene is sticky inside it, so the scrub runs over 160svh. */
   --scroll-stagger: 80ms; /* Delay between kinetic lines and between revealed list rows. */
 }

@@ -41,6 +41,8 @@ export const distance = {
   owlLand: 40,
   /** Stratus bands drift sideways across the whole scrub (alternate directions); the mist bands between the pines drift half this. */
   fogDrift: 40,
+  /** The desktop rail translates this far right when it folds past the hero (labelled at right 68px, compact at right 24px). */
+  railFold: 44,
 } as const;
 
 /** ms, or a CSS length where a unit is shown */

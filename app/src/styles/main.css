@@ -99,6 +99,7 @@
   --radius-tag: var(--radius-tag);
   --radius-control: var(--radius-control);
   --radius-plate: var(--radius-plate);
+  --radius-pill: var(--radius-pill);
 
   /* Shadow */
   --shadow-plate: var(--shadow-plate);
