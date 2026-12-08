@@ -2692,8 +2692,9 @@
                                   "name": "Button Label",
                                   "fill": "$accent-ink",
                                   "content": "See projects",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2724,8 +2725,9 @@
                                   "name": "Button Label",
                                   "fill": "$accent-ink",
                                   "content": "See projects",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2759,8 +2761,9 @@
                                   "name": "Button Label",
                                   "fill": "$accent-ink",
                                   "content": "See projects",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2801,8 +2804,9 @@
                                   "name": "Button Label",
                                   "fill": "$accent-ink",
                                   "content": "See projects",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2833,8 +2837,9 @@
                                   "name": "Button Label",
                                   "fill": "$disabled-ink",
                                   "content": "See projects",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2864,8 +2869,9 @@
                                   "name": "Button Label",
                                   "fill": "$ink-2",
                                   "content": "Get in touch",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2895,8 +2901,9 @@
                                   "name": "Button Label",
                                   "fill": "$ink",
                                   "content": "Get in touch",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2929,8 +2936,9 @@
                                   "name": "Button Label",
                                   "fill": "$ink-2",
                                   "content": "Get in touch",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2960,8 +2968,9 @@
                                   "name": "Button Label",
                                   "fill": "$ink",
                                   "content": "Get in touch",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -2991,8 +3000,9 @@
                                   "name": "Button Label",
                                   "fill": "$disabled-ink",
                                   "content": "Get in touch",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": 16,
+                                  "fontSize": "$text-button",
                                   "fontWeight": "600"
                                 }
                               ]
@@ -13989,7 +13999,7 @@
                               "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-body",
-                              "fontSize": "$text-body",
+                              "fontSize": "$text-lede-mobile",
                               "fontWeight": "normal"
                             },
                             {
@@ -17499,7 +17509,7 @@
                           "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                           "lineHeight": 1.5,
                           "fontFamily": "$font-body",
-                          "fontSize": "$text-body",
+                          "fontSize": "$text-lede-mobile",
                           "fontWeight": "normal"
                         },
                         {
@@ -18464,7 +18474,7 @@
                           "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                           "lineHeight": 1.5,
                           "fontFamily": "$font-body",
-                          "fontSize": "$text-body",
+                          "fontSize": "$text-lede-mobile",
                           "fontWeight": "normal"
                         },
                         {
@@ -19498,7 +19508,7 @@
                           "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                           "lineHeight": 1.5,
                           "fontFamily": "$font-body",
-                          "fontSize": "$text-body",
+                          "fontSize": "$text-lede-mobile",
                           "fontWeight": "normal"
                         },
                         {
@@ -21439,6 +21449,14 @@
     "text-contact-row-mobile": {
       "type": "number",
       "value": 22
+    },
+    "text-lede-mobile": {
+      "type": "number",
+      "value": 18
+    },
+    "text-button": {
+      "type": "number",
+      "value": 16
     }
   },
   "fileToken": "c4ce95d3-21c4-45e6-a698-9823b2245eee"
