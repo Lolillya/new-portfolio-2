@@ -51,6 +51,9 @@
   --font-display: "Besley"; /* Headings, the wordmark, project and company names. A Clarendon serif: its bracketed foot matches the serif 'l' that is the owl's body. */
   --font-body: "Hanken Grotesk"; /* Body, labels, tags, buttons, nav. */
 
+  /* Font weight */
+  --font-weight-strong: 600; /* One step above a text token's own weight: the current rail label (text-small is 500). The wordmark tokens carry 600 themselves. */
+
   /* Type: size, then Tailwind v4 --text-* sub-properties */
   --text-display: 112px; /* Hero headline, desktop. */
   --text-display--line-height: 0.98;
@@ -81,6 +84,14 @@
   --text-small: 15px; /* Tags, rail labels, captions, footer meta. */
   --text-small--line-height: 1.4;
   --text-small--font-weight: 500;
+  --text-wordmark: 24px; /* The nav wordmark ("Jerald" beside the owl), desktop. Line height 1.1, as title: the design sets none (Besley default) on its single centred line. */
+  --text-wordmark--line-height: 1.1;
+  --text-wordmark--font-weight: 600;
+  --text-wordmark--letter-spacing: -0.3px;
+  --text-wordmark-mobile: 22px; /* The nav and menu-sheet wordmark below 1024. */
+  --text-wordmark-mobile--line-height: 1.1;
+  --text-wordmark-mobile--font-weight: 600;
+  --text-wordmark-mobile--letter-spacing: -0.3px;
 
   /* Space */
   --space-2xs: 4px;
@@ -108,6 +119,9 @@
   --layout-control-height: 48px; /* Buttons and the mobile menu button (44px minimum touch target). */
   --layout-nav-height: 72px; /* The fixed nav bar at every width. Also every section scroll-margin-top and the rail trigger line (72px below the viewport top). */
   --layout-touch-target: 44px; /* Minimum hit area: the mobile menu and close buttons, the rail items (44 tall, 44 wide when compact), the footer back-to-top link. */
+  --layout-nav-owl: 35px; /* Nav owl mark height at 1024 and up (width follows the 408:715 viewBox, about 20). */
+  --layout-nav-owl-mobile: 32px; /* Nav and menu-sheet owl mark height below 1024 (about 18 wide). */
+  --layout-icon-button-icon: 22px; /* The Lucide icon inside the Icon button: the mobile menu and close icons (square). */
   --layout-rail-top: 42.4svh; /* Desktop rail position: top of the rail box, with translate 0 -50%, so its six items centre at 42.4% of the viewport (y 250 to 514 in a 900 frame). */
   --layout-rail-pill-width: 10px; /* Rail pill track width (outer, border included). */
   --layout-rail-pill-height: 32px; /* Rail pill track height (outer, border included). */

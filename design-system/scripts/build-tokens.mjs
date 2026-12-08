@@ -77,6 +77,8 @@ function css(t) {
   for (const [k, v] of Object.entries(t.color)) add(`color-${k}`, v.value, v.use);
   group("Font family");
   for (const [k, v] of Object.entries(t.font)) add(`font-${k}`, `"${v.value}"`, v.use);
+  group("Font weight");
+  for (const [k, v] of Object.entries(t["font-weight"])) add(`font-weight-${k}`, v.value, v.use);
   group("Type: size, then Tailwind v4 --text-* sub-properties");
   for (const [k, v] of Object.entries(t.text)) {
     add(`text-${k}`, px(v.value), v.use);
@@ -147,11 +149,11 @@ export function build(tokens) {
       else if (/[;{}"\\]/.test(String(v))) throw new Error(`${at}.${k}: "${v}" can't go into CSS (no ; { } " or backslash).`);
     }
   };
-  for (const group of ["font", "text", "space", "radius", "layout", "shadow", "motion"]) walk(tokens[group], group);
-  // text, space and radius become pen.dev number variables and px in CSS, so they must be numbers.
-  for (const group of ["text", "space", "radius"]) {
+  for (const group of ["font", "font-weight", "text", "space", "radius", "layout", "shadow", "motion"]) walk(tokens[group], group);
+  // text, space and radius become pen.dev number variables and px in CSS; font-weight is a bare CSS number. All must be numbers.
+  for (const group of ["text", "space", "radius", "font-weight"]) {
     for (const [k, v] of Object.entries(tokens[group])) {
-      if (!Number.isFinite(v.value)) throw new Error(`${group}.${k}: "${v.value}" must be a number (px).`);
+      if (!Number.isFinite(v.value)) throw new Error(`${group}.${k}: "${v.value}" must be a number${group === "font-weight" ? "" : " (px)"}.`);
       if (v.tracking !== undefined && !Number.isFinite(v.tracking)) throw new Error(`${group}.${k}.tracking: "${v.tracking}" must be a number (px).`);
     }
   }

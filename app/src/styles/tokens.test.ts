@@ -10,7 +10,7 @@ const mappingLine = (name: string, kind: string): string => {
 
 // One mapping line per color, text, space, layout, radius, shadow and ease token, plus the rail fold distance.
 function unmapped(tokens: string, main: string): string[] {
-  return [...tokens.matchAll(/^\s*(--(color|text|space|layout|radius|shadow|ease)-[\w-]+):/gm)]
+  return [...tokens.matchAll(/^\s*(--(color|text|space|layout|radius|shadow|ease|font-weight)-[\w-]+):/gm)]
     .map(([, name, kind]) => mappingLine(name!, kind!))
     .concat("--spacing-rail-fold: var(--distance-rail-fold);")
     .filter((line) => !main.includes(line));

@@ -72,9 +72,10 @@ test("motion.ts writes easings as plain arrays", () => {
   assert.match(build(tokens()).motion, /out: \[0\.16, 1, 0\.3, 1\],/);
 });
 
-test("pen.dev payload keeps 89 variables and the bare layout keys", () => {
+test("pen.dev payload keeps 94 variables and the bare layout keys", () => {
   const pen = JSON.parse(build(tokens()).pen);
-  assert.equal(Object.keys(pen).length, 89);
+  assert.equal(Object.keys(pen).length, 94);
+  assert.equal(pen["font-weight-strong"], undefined); // weights are CSS-only, like the text weights
   assert.deepEqual(pen["nav-height"], { type: "number", value: 72 });
   assert.equal(pen["rail-top"], undefined); // a svh length is CSS-only
   assert.deepEqual(pen.container, { type: "number", value: 1280 });
@@ -87,8 +88,12 @@ test("layout lengths: numbers get px, strings pass through", () => {
   assert.match(css, /--layout-rail-top: 42\.4svh;/);
 });
 
-test("text, space and radius values must be numbers", () => {
-  for (const [group, key] of [["space", "md"], ["text", "body"], ["radius", "tag"]]) {
+test("font-weight is a bare number in CSS", () => {
+  assert.match(build(tokens()).css, /--font-weight-strong: 600;/);
+});
+
+test("text, space, radius and font-weight values must be numbers", () => {
+  for (const [group, key] of [["space", "md"], ["text", "body"], ["radius", "tag"], ["font-weight", "strong"]]) {
     const t = tokens();
     t[group][key].value = "2rem";
     assert.throws(() => build(t), new RegExp(`${group}\.${key}: "2rem" must be a number`));

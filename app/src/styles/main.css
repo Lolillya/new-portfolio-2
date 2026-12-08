@@ -94,6 +94,17 @@
   --text-small: var(--text-small);
   --text-small--line-height: var(--text-small--line-height);
   --text-small--font-weight: var(--text-small--font-weight);
+  --text-wordmark: var(--text-wordmark);
+  --text-wordmark--line-height: var(--text-wordmark--line-height);
+  --text-wordmark--font-weight: var(--text-wordmark--font-weight);
+  --text-wordmark--letter-spacing: var(--text-wordmark--letter-spacing);
+  --text-wordmark-mobile: var(--text-wordmark-mobile);
+  --text-wordmark-mobile--line-height: var(--text-wordmark-mobile--line-height);
+  --text-wordmark-mobile--font-weight: var(--text-wordmark-mobile--font-weight);
+  --text-wordmark-mobile--letter-spacing: var(--text-wordmark-mobile--letter-spacing);
+
+  /* Font weight */
+  --font-weight-strong: var(--font-weight-strong);
 
   /* Radius */
   --radius-tag: var(--radius-tag);
@@ -146,6 +157,9 @@
   --spacing-tick-width: var(--layout-tick-width);
   --spacing-tick-height: var(--layout-tick-height);
   --spacing-tick-height-active: var(--layout-tick-height-active);
+  --spacing-nav-owl: var(--layout-nav-owl);
+  --spacing-nav-owl-mobile: var(--layout-nav-owl-mobile);
+  --spacing-icon-button-icon: var(--layout-icon-button-icon);
   --spacing-rail-fold: var(--distance-rail-fold);
   --container-page: var(--layout-container);
 
@@ -262,8 +276,7 @@
     color: var(--rail-strong);
   }
   .rail-item[aria-current="location"] {
-    /* One step above the label weight token (500 to 600): there is no weight token for the current label. */
-    font-weight: calc(var(--text-small--font-weight) + 100);
+    font-weight: var(--font-weight-strong);
   }
   /* Compact: labels are invisible but still name the links. */
   .rail-label {
