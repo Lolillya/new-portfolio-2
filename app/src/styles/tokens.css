@@ -84,6 +84,14 @@
   --text-title-mobile--line-height: 1.2;
   --text-title-mobile--font-weight: 500;
   --text-title-mobile--letter-spacing: -0.3px;
+  --text-contact-row: 36px; /* Contact row labels (GitHub, LinkedIn, Facebook, WhatsApp, Download CV) at 1024 and up, Besley. Line height 1.675 is Besley's default, which the design uses: a 60px line, so with space-lg above and below a row is 108 (plus its 1px rule in CSS). */
+  --text-contact-row--line-height: 1.675;
+  --text-contact-row--font-weight: 500;
+  --text-contact-row--letter-spacing: -0.5px;
+  --text-contact-row-mobile: 22px; /* Contact row labels below 1024, Besley: a 37px line, so with space-md above and below a row is 69 (plus its 1px rule in CSS). */
+  --text-contact-row-mobile--line-height: 1.675;
+  --text-contact-row-mobile--font-weight: 500;
+  --text-contact-row-mobile--letter-spacing: -0.3px;
   --text-lede: 22px; /* Hero sentence. */
   --text-lede--line-height: 1.45;
   --text-lede--font-weight: 400;

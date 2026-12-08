@@ -103,6 +103,14 @@
   --text-list: var(--text-list);
   --text-list--line-height: var(--text-list--line-height);
   --text-list--font-weight: var(--text-list--font-weight);
+  --text-contact-row: var(--text-contact-row);
+  --text-contact-row--line-height: var(--text-contact-row--line-height);
+  --text-contact-row--font-weight: var(--text-contact-row--font-weight);
+  --text-contact-row--letter-spacing: var(--text-contact-row--letter-spacing);
+  --text-contact-row-mobile: var(--text-contact-row-mobile);
+  --text-contact-row-mobile--line-height: var(--text-contact-row-mobile--line-height);
+  --text-contact-row-mobile--font-weight: var(--text-contact-row-mobile--font-weight);
+  --text-contact-row-mobile--letter-spacing: var(--text-contact-row-mobile--letter-spacing);
   --text-small-prose: var(--text-small-prose);
   --text-small-prose--line-height: var(--text-small-prose--line-height);
   --text-small-prose--font-weight: var(--text-small-prose--font-weight);
