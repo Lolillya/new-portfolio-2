@@ -167,5 +167,5 @@
     ]
   },
   "footer": { "copyright": "© 2026 ir1ya", "backToTop": "Back to the night sky" },
-  "a11y": { "menu": "Menu", "closeMenu": "Close menu", "sections": "Sections", "aboutHeading": "About", "skipLink": "Skip to content" }
+  "a11y": { "menu": "Menu", "closeMenu": "Close menu", "sections": "Sections", "aboutHeading": "About", "skipLink": "Skip to content", "pathConnector": "to" }
 }

@@ -39,5 +39,5 @@ export interface Content {
   // cvLabel is not in architecture §3.1: COPY.md draws "Download CV" in Contact but "CV" in the nav.
   contact: { heading: string; note: string; cvLabel: string; profiles: LinkItem[] };
   footer: { copyright: string; backToTop: string };
-  a11y: { menu: string; closeMenu: string; sections: string; aboutHeading: string; skipLink: string };
+  a11y: { menu: string; closeMenu: string; sections: string; aboutHeading: string; skipLink: string; pathConnector: string };
 }

@@ -8,6 +8,9 @@ test("About has a hidden h2, the statement as a paragraph and the path", () => {
   expect(screen.getByRole("heading", { level: 2, name: content.a11y.aboutHeading })).toHaveClass("sr-only");
   expect(screen.getByText(content.about.statement).tagName).toBe("P");
   for (const word of content.about.path) expect(screen.getByText(word)).toBeInTheDocument();
+  const [first, second] = content.about.path;
+  expect(document.body.textContent).toContain(`${first} ${content.a11y.pathConnector} ${second}`);
+  expect(screen.getByText(content.a11y.pathConnector)).toHaveClass("sr-only");
 });
 
 test("Skills columns are lists with an aria-hidden icon per item", () => {

@@ -2,7 +2,7 @@ import { Container } from "../components/Container";
 import { SkillIcon } from "../components/SkillIcon";
 import { content } from "../content";
 
-const groupTitle = "font-display text-lede text-ink";
+const groupTitle = "font-display text-group text-ink";
 
 export function Skills() {
   const { heading, columns, also } = content.skills;
@@ -18,7 +18,7 @@ export function Skills() {
               <h3 className={groupTitle}>{column.title}</h3>
               <ul className="columns-2 gap-x-md lg:columns-1">
                 {column.items.map((item, i) => (
-                  <li key={`${item.name}-${i}`} className="flex break-inside-avoid items-center gap-sm py-2xs text-body text-ink">
+                  <li key={`${item.name}-${i}`} className="flex break-inside-avoid items-center gap-sm py-xs text-list text-ink">
                     <span className="text-ink-2">
                       <SkillIcon name={item.logo} />
                     </span>
@@ -33,9 +33,9 @@ export function Skills() {
           <h3 className={groupTitle}>{also.title}</h3>
           <dl className="flex flex-col gap-lg lg:col-span-2 lg:gap-0">
             {also.rows.map((row) => (
-              <div key={row.label} className="lg:flex lg:items-baseline lg:gap-lg lg:py-2xs">
+              <div key={row.label} className="lg:flex lg:items-baseline lg:gap-lg lg:py-xs">
                 <dt className="text-small text-muted lg:w-also-label lg:shrink-0">{row.label}</dt>
-                <dd className="text-body text-ink">{row.names.join(", ")}</dd>
+                <dd className="text-body text-ink lg:text-list">{row.names.join(", ")}</dd>
               </div>
             ))}
           </dl>
