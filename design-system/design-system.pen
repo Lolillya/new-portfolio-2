@@ -3620,7 +3620,7 @@
                               "strokeAlignment": "inner",
                               "gap": "$space-3xl",
                               "padding": [
-                                "$space-4xl",
+                                "$space-2xl",
                                 "$space-lg"
                               ],
                               "children": [
@@ -3671,71 +3671,22 @@
                                       "type": "frame",
                                       "id": "EmiB7",
                                       "name": "Row Tags",
+                                      "width": "fill_container",
                                       "layout": "vertical",
                                       "gap": "$space-xs",
                                       "children": [
                                         {
-                                          "type": "frame",
-                                          "id": "j5QVqE",
-                                          "name": "Tag Line",
-                                          "gap": "$space-xs",
-                                          "children": [
-                                            {
-                                              "id": "kpvIT",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Next.js"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "KCse1",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Tailwind CSS"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "C2PJF",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "TypeScript"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "wGwZD",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "PostgreSQL"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "w9nFW",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Prisma ORM"
-                                                }
-                                              }
-                                            }
-                                          ]
+                                          "type": "text",
+                                          "id": "MJEeH",
+                                          "name": "Project Stack",
+                                          "fill": "$muted",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM",
+                                          "lineHeight": 1.5,
+                                          "fontFamily": "$font-body",
+                                          "fontSize": "$text-small",
+                                          "fontWeight": "normal"
                                         }
                                       ]
                                     }
@@ -3760,7 +3711,7 @@
                               "strokeAlignment": "inner",
                               "gap": "$space-3xl",
                               "padding": [
-                                "$space-4xl",
+                                "$space-2xl",
                                 "$space-lg"
                               ],
                               "children": [
@@ -3817,71 +3768,22 @@
                                       "type": "frame",
                                       "id": "tTrx9",
                                       "name": "Row Tags",
+                                      "width": "fill_container",
                                       "layout": "vertical",
                                       "gap": "$space-xs",
                                       "children": [
                                         {
-                                          "type": "frame",
-                                          "id": "lQmSm",
-                                          "name": "Tag Line",
-                                          "gap": "$space-xs",
-                                          "children": [
-                                            {
-                                              "id": "mVZwO",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Next.js"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "Ii1mq",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Tailwind CSS"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "yt3kq",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "TypeScript"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "D3Jxh",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "PostgreSQL"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "Zqodx",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Prisma ORM"
-                                                }
-                                              }
-                                            }
-                                          ]
+                                          "type": "text",
+                                          "id": "ZjyQE",
+                                          "name": "Project Stack",
+                                          "fill": "$muted",
+                                          "textGrowth": "fixed-width",
+                                          "width": "fill_container",
+                                          "content": "Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM",
+                                          "lineHeight": 1.5,
+                                          "fontFamily": "$font-body",
+                                          "fontSize": "$text-small",
+                                          "fontWeight": "normal"
                                         }
                                       ]
                                     }
@@ -6492,6 +6394,8 @@
               "gap": "$space-3xl",
               "padding": [
                 "$space-6xl",
+                "$space-gutter",
+                "$space-3xl",
                 "$space-gutter"
               ],
               "children": [
@@ -6751,6 +6655,7 @@
                   "name": "Experience Entries Pane",
                   "width": "fill_container",
                   "layout": "vertical",
+                  "gap": "$space-4xl",
                   "padding": [
                     "$space-sm",
                     0,
@@ -6763,7 +6668,6 @@
                       "id": "h8q4AU",
                       "name": "Entry CHED",
                       "width": "fill_container",
-                      "height": 560,
                       "layout": "vertical",
                       "gap": "$space-lg",
                       "children": [
@@ -6942,7 +6846,6 @@
                       "id": "m9Tpg",
                       "name": "Entry Contractual developer",
                       "width": "fill_container",
-                      "height": 560,
                       "layout": "vertical",
                       "gap": "$space-lg",
                       "children": [
@@ -7088,7 +6991,6 @@
                       "id": "G7rcW",
                       "name": "Entry Hafstaff",
                       "width": "fill_container",
-                      "height": 560,
                       "layout": "vertical",
                       "gap": "$space-lg",
                       "children": [
@@ -7449,73 +7351,23 @@
                         },
                         "tTrx9": {
                           "type": "frame",
-                          "id": "nstfx",
+                          "id": "hesGp",
                           "name": "Row Tags",
+                          "width": "fill_container",
                           "layout": "vertical",
-                          "gap": "$space-xs",
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "VWT8a",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "eYnKn",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Vite React",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Vite React"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "CFZJF",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Tailwind CSS",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Tailwind CSS"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "rnQLS",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag TypeScript",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "TypeScript"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "b3G6J",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag ShadCN",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "ShadCN"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "BpEvT",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag GSAP",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "GSAP"
-                                    }
-                                  }
-                                }
-                              ]
+                              "type": "text",
+                              "id": "VNyqf",
+                              "name": "Project Stack",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Vite React, Tailwind CSS, TypeScript, ShadCN, GSAP",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$text-small",
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -7539,125 +7391,23 @@
                         },
                         "EmiB7": {
                           "type": "frame",
-                          "id": "xhVbl",
+                          "id": "IP1sG",
                           "name": "Row Tags",
+                          "width": "fill_container",
                           "layout": "vertical",
-                          "gap": "$space-xs",
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "xsQhG",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "o0f4hs",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Vite React",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Vite React"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "hPUiW",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Tailwind CSS",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Tailwind CSS"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "F0JXE",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag TypeScript",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "TypeScript"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "apjFs",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag .Net Core",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": ".Net Core"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "NoGUb",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag C#",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "C#"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "R38Lg",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Ganache",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Ganache"
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "Q7jdm",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "L9dXWu",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Solidity",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Solidity"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "sjVKV",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Hardhat",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Hardhat"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "xK18m",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Docker",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Docker"
-                                    }
-                                  }
-                                }
-                              ]
+                              "type": "text",
+                              "id": "wDp88",
+                              "name": "Project Stack",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Vite React, Tailwind CSS, TypeScript, .Net Core, C#, Ganache, Solidity, Hardhat, Docker",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$text-small",
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -7681,147 +7431,23 @@
                         },
                         "EmiB7": {
                           "type": "frame",
-                          "id": "HwnWH",
+                          "id": "V7JpUl",
                           "name": "Row Tags",
+                          "width": "fill_container",
                           "layout": "vertical",
-                          "gap": "$space-xs",
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "n0V5o",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "R2IX9",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Vite React",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Vite React"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "KWE4u",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag React Native",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "React Native"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "zHTCp",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Tailwind CSS",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Tailwind CSS"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "XzBfG",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Nativewind CSS",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Nativewind CSS"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "CTXl6",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag TypeScript",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "TypeScript"
-                                    }
-                                  }
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "I4VgwX",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "KNLvB",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag .Net Core",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": ".Net Core"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "n397SO",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag C#",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "C#"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "NqIIK",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Google Maps API",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Google Maps API"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "nGMMY",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Python",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Python"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "lh1Za",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Docker",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Docker"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "beUuN",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Raspberry Pi 4",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Raspberry Pi 4"
-                                    }
-                                  }
-                                }
-                              ]
+                              "type": "text",
+                              "id": "x3BWD",
+                              "name": "Project Stack",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Vite React, React Native, Tailwind CSS, Nativewind CSS, TypeScript, .Net Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$text-small",
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -7845,73 +7471,23 @@
                         },
                         "EmiB7": {
                           "type": "frame",
-                          "id": "Xa7AT",
+                          "id": "MPK0O",
                           "name": "Row Tags",
+                          "width": "fill_container",
                           "layout": "vertical",
-                          "gap": "$space-xs",
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "Q2GLaf",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "IW1WV",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Next.js",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Next.js"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "b1EgZ2",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Tailwind CSS",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Tailwind CSS"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "G4odb4",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag TypeScript",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "TypeScript"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "QCvyr",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag PostgreSQL",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "PostgreSQL"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "u9EZaz",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Prisma ORM",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Prisma ORM"
-                                    }
-                                  }
-                                }
-                              ]
+                              "type": "text",
+                              "id": "R961L",
+                              "name": "Project Stack",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Next.js, Tailwind CSS, TypeScript, PostgreSQL, Prisma ORM",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$text-small",
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -7935,62 +7511,23 @@
                         },
                         "EmiB7": {
                           "type": "frame",
-                          "id": "qVLes",
+                          "id": "vS4EL",
                           "name": "Row Tags",
+                          "width": "fill_container",
                           "layout": "vertical",
-                          "gap": "$space-xs",
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "k9Ms1",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "nTOmG",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag HTML",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "HTML"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "WkW4V",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag CSS",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "CSS"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "YypIw",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Javascript",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Javascript"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "kaT58",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Liquid Shopify",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Liquid Shopify"
-                                    }
-                                  }
-                                }
-                              ]
+                              "type": "text",
+                              "id": "V7jIKO",
+                              "name": "Project Stack",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "HTML, CSS, Javascript, Liquid Shopify",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$text-small",
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -8014,62 +7551,23 @@
                         },
                         "EmiB7": {
                           "type": "frame",
-                          "id": "pZebI",
+                          "id": "tmVpu",
                           "name": "Row Tags",
+                          "width": "fill_container",
                           "layout": "vertical",
-                          "gap": "$space-xs",
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "VqcLN",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "FK15J",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag HTML",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "HTML"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "QMRN2",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag CSS",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "CSS"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "IyF3Y",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Javascript",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Javascript"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "cY2PH",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Liquid Shopify",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Liquid Shopify"
-                                    }
-                                  }
-                                }
-                              ]
+                              "type": "text",
+                              "id": "b0eV7",
+                              "name": "Project Stack",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "HTML, CSS, Javascript, Liquid Shopify",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$text-small",
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -8093,84 +7591,23 @@
                         },
                         "EmiB7": {
                           "type": "frame",
-                          "id": "rsrbB",
+                          "id": "pyzLE",
                           "name": "Row Tags",
+                          "width": "fill_container",
                           "layout": "vertical",
-                          "gap": "$space-xs",
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "h5Xw7E",
-                              "name": "Tag Line",
-                              "gap": "$space-xs",
-                              "children": [
-                                {
-                                  "id": "rHAp5",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Flutter",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Flutter"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "HkMIP",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Dart",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Dart"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "if1wH",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag SQLite",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "SQLite"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "OlOGo",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Yolo",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Yolo"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "UcoS2",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Ultralitycs",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Ultralitycs"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "KtlyN",
-                                  "type": "ref",
-                                  "ref": "dRxds",
-                                  "name": "Tag Machine Learning",
-                                  "descendants": {
-                                    "sZ9iX": {
-                                      "content": "Machine Learning"
-                                    }
-                                  }
-                                }
-                              ]
+                              "type": "text",
+                              "id": "ri7BN",
+                              "name": "Project Stack",
+                              "fill": "$muted",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Flutter, Dart, SQLite, Yolo, Ultralitycs, Machine Learning",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$font-body",
+                              "fontSize": "$text-small",
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -8184,8 +7621,8 @@
                   "ref": "HV2ck",
                   "name": "Logo Plate (hover demo)",
                   "layoutPosition": "absolute",
-                  "x": 404,
-                  "y": 340
+                  "x": 412,
+                  "y": 291
                 }
               ]
             },
