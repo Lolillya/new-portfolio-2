@@ -3,7 +3,7 @@
 /* Unlayered on purpose: the self-mappings below only resolve because this :root wins the cascade. */
 @import "./tokens.css";
 
-/* Clear Tailwind's defaults so an off-palette utility such as bg-red-500 does not exist. */
+/* Clear Tailwind's defaults so an off-token utility (bg-red-500, p-4, font-bold, leading-tight) does not exist. */
 @theme {
   --color-*: initial;
   --font-*: initial;
@@ -11,6 +11,10 @@
   --radius-*: initial;
   --shadow-*: initial;
   --ease-*: initial;
+  --spacing: initial;
+  --font-weight-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
 }
 
 @theme inline {
@@ -119,6 +123,9 @@
   --spacing-gutter: var(--space-gutter);
   --spacing-gutter-mobile: var(--space-gutter-mobile);
 
+  /* Zero, so p-0, m-0, inset-0 and top-0 compile with the numeric --spacing scale cleared. */
+  --spacing-0: 0px;
+
   /* Layout */
   --container-page: var(--layout-container);
 
@@ -129,8 +136,7 @@
 
 @layer base {
   body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-body), "Hanken Grotesk Fallback", Arial, sans-serif;
+    /* font-body carries the one fallback stack. */
+    @apply bg-paper font-body text-ink;
   }
 }
