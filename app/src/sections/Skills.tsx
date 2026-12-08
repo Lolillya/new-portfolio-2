@@ -9,7 +9,7 @@ export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-heading" className="scroll-mt-nav-height bg-paper-2 py-3xl lg:py-5xl">
       <Container className="flex flex-col gap-2xl lg:gap-3xl">
-        <h2 id="skills-heading" className="font-display text-title text-ink lg:text-section">
+        <h2 id="skills-heading" className="font-display text-section-mobile text-ink lg:text-section">
           {heading}
         </h2>
         <div className="flex flex-col gap-2xl lg:grid lg:grid-cols-3 lg:gap-2xl">

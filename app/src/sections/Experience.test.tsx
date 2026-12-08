@@ -29,6 +29,9 @@ test("the desktop index pane and the mobile ticks are aria-hidden", () => {
   expect(index?.querySelectorAll("li")).toHaveLength(entries.length);
   const ticks = [...container.querySelectorAll("article > div > span[aria-hidden]")];
   expect(ticks).toHaveLength(entries.length);
-  for (const t of ticks) expect(t.children).toHaveLength(entries.length);
+  ticks.forEach((tick, i) => {
+    expect(tick.children).toHaveLength(entries.length);
+    [...tick.children].forEach((child, j) => expect(child.classList.contains("bg-accent"), `entry ${i} tick ${j}`).toBe(i === j));
+  });
   expect(index?.querySelector("li")).toHaveAttribute("data-active");
 });
