@@ -6781,7 +6781,7 @@
                                   "name": "Tag Javascript",
                                   "descendants": {
                                     "sZ9iX": {
-                                      "content": "Javascript"
+                                      "content": "JavaScript"
                                     }
                                   }
                                 },
@@ -6847,7 +6847,7 @@
                                   "name": "Tag ShadCN",
                                   "descendants": {
                                     "sZ9iX": {
-                                      "content": "ShadCN"
+                                      "content": "shadcn/ui"
                                     }
                                   }
                                 }
@@ -7126,7 +7126,7 @@
                                   "name": "Tag Javascript",
                                   "descendants": {
                                     "sZ9iX": {
-                                      "content": "Javascript"
+                                      "content": "JavaScript"
                                     }
                                   }
                                 },
@@ -7238,7 +7238,7 @@
                                   "name": "Tag Nest.js",
                                   "descendants": {
                                     "sZ9iX": {
-                                      "content": "Nest.js"
+                                      "content": "NestJS"
                                     }
                                   }
                                 },
@@ -7360,7 +7360,7 @@
                       "width": "fill_container",
                       "descendants": {
                         "OEuiS": {
-                          "content": "Chedx Website"
+                          "content": "CHEDx Website"
                         },
                         "r4ZIi": {
                           "content": "Event website for CHEDx 2.0, CHED’s national IT education summit."
@@ -7379,7 +7379,7 @@
                               "fill": "$muted",
                               "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "content": "Vite React, Tailwind CSS, TypeScript, ShadCN, GSAP",
+                              "content": "Vite React, Tailwind CSS, TypeScript, shadcn/ui, GSAP",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-small",
@@ -7419,7 +7419,7 @@
                               "fill": "$muted",
                               "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "content": "Vite React, Tailwind CSS, TypeScript, .Net Core, C#, Ganache, Solidity, Hardhat, Docker",
+                              "content": "Vite React, Tailwind CSS, TypeScript, .NET Core, C#, Ganache, Solidity, Hardhat, Docker",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-small",
@@ -7459,7 +7459,7 @@
                               "fill": "$muted",
                               "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "content": "Vite React, React Native, Tailwind CSS, Nativewind CSS, TypeScript, .Net Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
+                              "content": "Vite React, React Native, Tailwind CSS, NativeWind, TypeScript, .NET Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-small",
@@ -7539,7 +7539,7 @@
                               "fill": "$muted",
                               "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "content": "HTML, CSS, Javascript, Liquid Shopify",
+                              "content": "HTML, CSS, JavaScript, Liquid Shopify",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-small",
@@ -7579,7 +7579,7 @@
                               "fill": "$muted",
                               "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "content": "HTML, CSS, Javascript, Liquid Shopify",
+                              "content": "HTML, CSS, JavaScript, Liquid Shopify",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-small",
@@ -7619,7 +7619,7 @@
                               "fill": "$muted",
                               "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "content": "Flutter, Dart, SQLite, Yolo, Ultralitycs, Machine Learning",
+                              "content": "Flutter, Dart, SQLite, YOLO, Ultralytics, Machine Learning",
                               "lineHeight": 1.5,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-small",
@@ -14737,7 +14737,7 @@
                                           "name": "Tag Javascript",
                                           "descendants": {
                                             "sZ9iX": {
-                                              "content": "Javascript"
+                                              "content": "JavaScript"
                                             }
                                           }
                                         },
@@ -14819,7 +14819,7 @@
                                           "name": "Tag ShadCN",
                                           "descendants": {
                                             "sZ9iX": {
-                                              "content": "ShadCN"
+                                              "content": "shadcn/ui"
                                             }
                                           }
                                         }
@@ -15228,7 +15228,7 @@
                                           "name": "Tag Javascript",
                                           "descendants": {
                                             "sZ9iX": {
-                                              "content": "Javascript"
+                                              "content": "JavaScript"
                                             }
                                           }
                                         }
@@ -15413,7 +15413,7 @@
                                           "name": "Tag Nest.js",
                                           "descendants": {
                                             "sZ9iX": {
-                                              "content": "Nest.js"
+                                              "content": "NestJS"
                                             }
                                           }
                                         },
@@ -15547,7 +15547,7 @@
                               "width": "fill_container",
                               "descendants": {
                                 "sZ3Nm": {
-                                  "content": "Chedx Website"
+                                  "content": "CHEDx Website"
                                 },
                                 "A5wUtG": {
                                   "content": "Event website for CHEDx 2.0, CHED’s national IT education summit."
@@ -15566,7 +15566,7 @@
                                       "fill": "$muted",
                                       "textGrowth": "fixed-width",
                                       "width": "fill_container",
-                                      "content": "Vite React, Tailwind CSS, TypeScript, ShadCN, GSAP",
+                                      "content": "Vite React, Tailwind CSS, TypeScript, shadcn/ui, GSAP",
                                       "lineHeight": 1.5,
                                       "fontFamily": "$font-body",
                                       "fontSize": "$text-small",
@@ -15607,7 +15607,7 @@
                                       "fill": "$muted",
                                       "textGrowth": "fixed-width",
                                       "width": "fill_container",
-                                      "content": "Vite React, Tailwind CSS, TypeScript, .Net Core, C#, Ganache, Solidity, Hardhat, Docker",
+                                      "content": "Vite React, Tailwind CSS, TypeScript, .NET Core, C#, Ganache, Solidity, Hardhat, Docker",
                                       "lineHeight": 1.5,
                                       "fontFamily": "$font-body",
                                       "fontSize": "$text-small",
@@ -15648,7 +15648,7 @@
                                       "fill": "$muted",
                                       "textGrowth": "fixed-width",
                                       "width": "fill_container",
-                                      "content": "Vite React, React Native, Tailwind CSS, Nativewind CSS, TypeScript, .Net Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
+                                      "content": "Vite React, React Native, Tailwind CSS, NativeWind, TypeScript, .NET Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
                                       "lineHeight": 1.5,
                                       "fontFamily": "$font-body",
                                       "fontSize": "$text-small",
@@ -15730,7 +15730,7 @@
                                       "fill": "$muted",
                                       "textGrowth": "fixed-width",
                                       "width": "fill_container",
-                                      "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                      "content": "HTML, CSS, JavaScript, Liquid Shopify",
                                       "lineHeight": 1.5,
                                       "fontFamily": "$font-body",
                                       "fontSize": "$text-small",
@@ -15771,7 +15771,7 @@
                                       "fill": "$muted",
                                       "textGrowth": "fixed-width",
                                       "width": "fill_container",
-                                      "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                      "content": "HTML, CSS, JavaScript, Liquid Shopify",
                                       "lineHeight": 1.5,
                                       "fontFamily": "$font-body",
                                       "fontSize": "$text-small",
@@ -15812,7 +15812,7 @@
                                       "fill": "$muted",
                                       "textGrowth": "fixed-width",
                                       "width": "fill_container",
-                                      "content": "Flutter, Dart, SQLite, Yolo, Ultralitycs, Machine Learning",
+                                      "content": "Flutter, Dart, SQLite, YOLO, Ultralytics, Machine Learning",
                                       "lineHeight": 1.5,
                                       "fontFamily": "$font-body",
                                       "fontSize": "$text-small",
@@ -19532,13 +19532,13 @@
                           "width": "fill_container",
                           "descendants": {
                             "nbAEN": {
-                              "content": "Chedx Website"
+                              "content": "CHEDx Website"
                             },
                             "UsLns": {
                               "content": "Event website for CHEDx 2.0, CHED’s national IT education summit."
                             },
                             "MJEeH": {
-                              "content": "Vite React, Tailwind CSS, TypeScript, ShadCN, GSAP"
+                              "content": "Vite React, Tailwind CSS, TypeScript, shadcn/ui, GSAP"
                             }
                           }
                         },
@@ -19572,7 +19572,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "Vite React, Tailwind CSS, TypeScript, .Net Core, C#, Ganache, Solidity, Hardhat, Docker",
+                                  "content": "Vite React, Tailwind CSS, TypeScript, .NET Core, C#, Ganache, Solidity, Hardhat, Docker",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -19612,7 +19612,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "Vite React, React Native, Tailwind CSS, Nativewind CSS, TypeScript, .Net Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
+                                  "content": "Vite React, React Native, Tailwind CSS, NativeWind, TypeScript, .NET Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -19692,7 +19692,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                  "content": "HTML, CSS, JavaScript, Liquid Shopify",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -19732,7 +19732,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                  "content": "HTML, CSS, JavaScript, Liquid Shopify",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -19772,7 +19772,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "Flutter, Dart, SQLite, Yolo, Ultralitycs, Machine Learning",
+                                  "content": "Flutter, Dart, SQLite, YOLO, Ultralytics, Machine Learning",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -20065,13 +20065,13 @@
                           "width": "fill_container",
                           "descendants": {
                             "nbAEN": {
-                              "content": "Chedx Website"
+                              "content": "CHEDx Website"
                             },
                             "UsLns": {
                               "content": "Event website for CHEDx 2.0, CHED’s national IT education summit."
                             },
                             "MJEeH": {
-                              "content": "Vite React, Tailwind CSS, TypeScript, ShadCN, GSAP"
+                              "content": "Vite React, Tailwind CSS, TypeScript, shadcn/ui, GSAP"
                             }
                           }
                         },
@@ -20105,7 +20105,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "Vite React, Tailwind CSS, TypeScript, .Net Core, C#, Ganache, Solidity, Hardhat, Docker",
+                                  "content": "Vite React, Tailwind CSS, TypeScript, .NET Core, C#, Ganache, Solidity, Hardhat, Docker",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -20145,7 +20145,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "Vite React, React Native, Tailwind CSS, Nativewind CSS, TypeScript, .Net Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
+                                  "content": "Vite React, React Native, Tailwind CSS, NativeWind, TypeScript, .NET Core, C#, Google Maps API, Python, Docker, Raspberry Pi 4",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -20225,7 +20225,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                  "content": "HTML, CSS, JavaScript, Liquid Shopify",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -20265,7 +20265,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "HTML, CSS, Javascript, Liquid Shopify",
+                                  "content": "HTML, CSS, JavaScript, Liquid Shopify",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
@@ -20305,7 +20305,7 @@
                                   "fill": "$muted",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "Flutter, Dart, SQLite, Yolo, Ultralitycs, Machine Learning",
+                                  "content": "Flutter, Dart, SQLite, YOLO, Ultralytics, Machine Learning",
                                   "lineHeight": 1.5,
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-small",
