@@ -3,7 +3,7 @@
 > This file holds the portfolio's design system: design decisions, tokens, color roles, type, components and page notes. Keep it up to date when design decisions change.
 > The general project guide is `.claude/CLAUDE.md`. Every learning, including pen.dev gotchas, goes in `.claude/learnings.md` with its template, not here.
 
-Status: **initial design 2026-12-04; hero restyled to an atmospheric forest 2026-12-08 (user decision), approved 2026-12-09.** Light theme, desktop page at 1440, hero keyframes, and the whole mobile page at 390 with its own hero keyframes and the open menu (mobile pass B, 2026-12-09, awaiting the user's review). No dark theme in the MVP (user decision, 2026-12-09); colours stay in variables so one can be added later. Tablet is not drawn: the build adapts it from desktop and mobile.
+Status: **initial design 2026-12-04; hero restyled to an atmospheric forest 2026-12-08 (user decision), approved 2026-12-09.** Light theme, desktop page at 1440, hero keyframes, and the whole mobile page at 390 with its own hero keyframes and the open menu (mobile pass B, 2026-12-09, awaiting the user's review). No dark theme in the MVP (user decision, 2026-12-09); colours stay in variables so one can be added later. Tablet is not drawn: the build adapts it from desktop and mobile. Build prep (P2 to P4, 2026-12-09): `docs/designs/COPY.md`, `assets/hero-layout.json`, and the rail, nav and logo calls under "Build calls (P4)".
 
 ## Design decisions
 
@@ -16,7 +16,7 @@ Status: **initial design 2026-12-04; hero restyled to an atmospheric forest 2026
 - **The scene keeps clear of every control.** Tree tips stay below y 664 under the hero text and buttons, below 540 under the rail, and the two edge giants stay 17px or more from the buttons and 38px from the rail labels. Stars sit only in the upper sky, never within 24px of the nav, rail or text. Stratus bands end before the headline and the rail. Only the fog and glow gradients pass behind the text, and the contrast checks include them.
 - **Layout breaks the old site's habits.** No centred section stacks, no cards, no logo-left/text-right rows. Each section has its own composition: a side-annotated statement (About), a heading over three typeset lists and an "Also" index of grouped names (Skills), a sticky index beside the entries (Experience), a full-width index of rows with a pointer-following logo plate (Projects), a two-column close on a flat sky-blue field (Contact).
 - **Logos appear for projects (only on hover with a fine pointer) and in Skills.** Skills shows a small monochrome tool logo beside each name in the Frontend, Backend and Tools columns (user decision, 2026-12-09); the "Also" rows stay text-only (user decision, 2026-12-08). Skill logos are never brand-coloured and never sit on a tile, badge or circle. Experience has no logos (the old site used a React logo as a stand-in for two companies).
-- **The section rail stays** (it was the old site's navigation), reworked: right edge, label then tick, sentence case. Desktop only.
+- **The section rail stays** (it was the old site's navigation), reworked: right edge, label then tick, sentence case, six items (Contact joined in P4). Desktop only (1024 and up). Over the hero it is labelled; past the hero it folds to ticks in the right gutter and opens on hover or focus (P4, below).
 - **Mobile is its own composition, not the desktop shrunk** (2026-12-09). The rail becomes a 44px menu button that opens a full-height paper sheet. Section headings drop to `text-title` (36, the same ratio to `display-mobile` as 64 is to 112 on desktop); company and project names drop to `text-lede` (22); the About statement drops to `text-lede` too, because a statement over 24px on a phone reads as a long headline (taste-skill house rule). Sections are `space-3xl` (64) top and bottom, so the gap between them is 128.
 - **Experience on mobile: pinned heads, not a pinned index.** The desktop sticky index has no room at 390. Each entry's head (company, role, dates) is sticky under the nav bar and hands over to the next entry's head, and four small ticks at the head's right, the rail's language, show which of the four entries it is (the active one is the accent tick, 28 tall). It keeps the pin device's intent (you always know where you are among the four) without a second column. The ticks are decorative (`aria-hidden`); the `h3` carries the name.
 - **Projects at both widths: the stack as one plain line** (desktop since pass C, 2026-12-09). Each project's tools are one comma-separated `text-small` `muted` line under its description, not outlined `Tag`s, so Projects doesn't read as a second Experience; Experience keeps its `Tag`s. Desktop rows have `space-2xl` above and below (was `space-4xl`), so a one-line row is 163 tall and still holds the 128px logo plate with room above and below.
@@ -26,14 +26,72 @@ Status: **initial design 2026-12-04; hero restyled to an atmospheric forest 2026
 - **Contact is unresolved.** The close lists the four profiles from the old site (GitHub, LinkedIn, Facebook, WhatsApp) with URL placeholders until the user decides how visitors should reach them, and a "Download CV" entry beside them (the owner has a CV; its link is a placeholder for now). The desktop nav also carries a quiet "CV" link at the right (user decision, 2026-12-09).
 - **Skill priority when skills disagree:** the user's direction, then Hallmark's Floor, then the rest. On record: the hero gradient and the drawn scene are the user's direction (taste-skill bans gradients; Hallmark 80 flags drawn scenes); hairlines between project, index and contact rows stay (Hallmark allows them; taste-skill bans them); the logo plate keeps its shadow because it floats.
 
+## Build calls (P4, 2026-12-09)
+
+Decided under the user's standing approval of design recommendations (2026-12-09), for plan task P4. Frames: `Desktop · after the hero` (`iAymD`), below `Page · Desktop`. Exports: `nav-desktop-1440-scrolled.png`, `rail-desktop-1440-over-content.png`, `rail-desktop-1440-over-content-expanded.png`.
+
+**(a) The rail past the hero: it folds to ticks in the gutter, and opens on hover or focus.**
+- **Why:** at 1440 the labelled rail spans x 1232 to 1372, but the content column ends at 1360, where the Projects descriptions, Experience tags and Contact URLs end. Narrowing the column would reflow three sections and cost 160px on every row. Hiding the rail would drop desktop section navigation, which is the rail's job. The ticks alone fit in the 80px gutter. They keep the "where am I" signal, and the labels are one hover or one Tab away.
+- **In the hero** (until `heroGone`): the labelled rail, as drawn in the hero frames. The items' right edge is 68px from the viewport's right edge. The rail's top is 278 in a 900 frame, so its centre sits at 44% of the viewport height (`top: 44svh; translate: 0 -50%`).
+- **Past the hero** (`heroGone`), **and always when JS is off:** the compact rail (`Section Rail (compact)`).
+  - **Labels:** opacity 0. They stay in the accessibility tree: no `display: none`, no `visibility: hidden`.
+  - **Position:** the rail moves 44px right, so the items' right edge is 24px from the viewport's right edge and the ticks sit at viewport − 35 to − 32. That is 45px clear of the content column at 1440.
+  - **Items:** each is a 44 x 36 link, right-aligned, with the tick 8px in from its right edge.
+  - **Ticks:** default `ink-2`, 3 x 16; active `ink`, 3 x 28. They replace `rule-strong` and `accent`, because over content the tick is the only visible part of the control and needs 3:1 on `paper`, `paper-2` and Contact's `day-sky-top`: `rule-strong` is 2.52:1 on `day-sky-top`, and `accent` is about 1.7:1 on `paper`. `ink-2` and `ink` pass on all three; their `contrast-pairs` already exist. The active state is carried by length and colour together.
+- **Expanded** (`Section Rail (expanded)`), on `:hover` of the rail or `:focus-within`:
+  - **Panel:** the rail gets a `paper` fill, a 1px `rule` border, `radius-control` and `space-xs` padding.
+  - **Labels:** they come back at full opacity, in the `Rail item` day states: default `ink-2`, active `ink` at 600, hover `ink`, and focus as the 2px `focus` ring. The drawing shows Projects active and Contact focused.
+  - **Ticks:** they don't move. The panel grows to the left over the content.
+  - **No shadow:** the logo plate keeps the page's only shadow.
+- **Motion:**
+  - **Fold at `heroGone`:** the labels fade out (`duration.fast`), and the rail translates 44px (`duration.base`, `easing.out`). The tick colours change over `duration.fast`.
+  - **Expand and collapse:** the panel fill and labels fade in and out over `duration.fast`.
+  - **Reduced motion:** every change is instant.
+- **Hero contrast with the six items** (rail at y 278, measured on exports with the text hidden, 4px box mean, worst pixel):
+  - 0%: night-ink 15.22, night-ink-2 9.51;
+  - 35%: 13.63 and 7.46;
+  - 70%: ink 8.57, ink-2 4.64;
+  - 100%: 11.50 and 6.06.
+  - The new Contact item takes the old Projects slot (y 478 to 514), so tree and edge-giant clearances are unchanged.
+
+**(b) The desktop nav takes the paper fill past the hero, as on mobile, in a 72px bar** (`Nav · 1440 · over content`, `FwrpA`).
+- **The bar:** fixed and 72 tall at every width, so `scroll-margin-top: 72px` holds everywhere.
+- **In the hero:** transparent. The brand and the CV link sit at y 28 as drawn, which is a `translateY(16px)` inside the bar.
+- **When `heroGone`:**
+  - the bar takes `paper` and a 1px bottom `rule` (`duration.fast`);
+  - the content translates to y 12, so it is vertically centred, over `duration.fast` with `easing.out`;
+  - the brand is `ink`, and the CV link is the day-tone `link` Button, right-aligned at the gutter (x 1360).
+- **Reduced motion:** no transition.
+- **Why:** past the hero, the wordmark and CV link would otherwise sit straight on the content as it scrolls under them. The same rule at both widths is one less special case. The rail never meets the bar: its top is at about 44% of the viewport height.
+
+**(c) Contact joins the rail.** It now has six items, as the menu does: Hello, About, Skills, Experience, Projects, Contact. It is drawn in all five desktop hero frames, and the rail moved up 40px (y 318 to 278) to make room. It fits with the same clearances (above).
+
+**(d) Project logos** (the hover plate on desktop; there are no logos on mobile):
+
+| Project | Logo file (`design-system/assets/`) | `ProjectLogoKey` |
+| --- | --- | --- |
+| Chedx Website | `chedx.svg` | `chedx` |
+| Prison Coin | none saved | `null` |
+| Multimodal Banana Panama Disease Detection System | `infectino.png` (user, 2026-12-09: the live site's entry uses `../assets/infectino.png`) | `infectino` |
+| Prince Educational Supplies Inventory System | `prince.svg` | `prince` |
+| Closeout Connection | `closeout-connection.svg` | `closeout-connection` |
+| PopStop E-Commerce Website | `popstop.svg` | `popstop` |
+| PeelHealth | `peelhealth.png` | `peelhealth` |
+
+- **No logo was wired wrong:** the design draws only one hover plate, a demo on the Chedx row (`u3URG`).
+- **Crop `infectino.png` before resizing it.** The file is 1280 x 1280, but the mark and its wordmark sit in the alpha box (368, 231) to (916, 977). The rest is transparent. Uncropped, the logo would fill about a third of the 200 x 128 plate.
+- `shopify.png` and `ched.svg` aren't used: Experience has no logos.
+
+**(e) The hero pines and branch are CSS masks.** See "Building fog and grain in CSS" in the Motion section, which no longer says "inline SVG paths".
+
 ## Tokens
 
 - Source of truth: `design-system/tokens.json`. Every colour has a `use` note.
-- Build (2026-12-09): `node design-system/scripts/build-tokens.mjs` reads `tokens.json` and writes three GENERATED files, LF, trailing newline, in `tokens.json` key order: `src/styles/tokens.css`, `src/styles/motion.ts` and `design-system/scripts/pen-variables.json` (72 variables, the payload for `SetVariables(payload, true)`; diff it against `GetVariables()` before and after the push). Add `--check` in CI: it writes nothing and exits 1 if any of the three differs from a fresh build. Both modes first check the 32 AA pairs in `tokens.json` under `contrast-pairs` (`fg`, `bg`, `min`: 4.5 for text, 3 for UI parts and focus rings) and exit 1, writing nothing, if any falls short. Self-check: `node --test design-system/scripts/build-tokens.test.mjs`. Plain Node, no dependencies.
+- Build (2026-12-09): `node design-system/scripts/build-tokens.mjs` reads `tokens.json` and writes three GENERATED files, LF, trailing newline, in `tokens.json` key order: `src/styles/tokens.css`, `src/styles/motion.ts` and `design-system/scripts/pen-variables.json` (72 variables, the payload for `SetVariables(payload, true)`; diff it against `GetVariables()` before and after the push). Add `--check` in CI: it writes nothing and exits 1 if any of the three differs from a fresh build. Both modes first check the 33 AA pairs in `tokens.json` under `contrast-pairs` (`fg`, `bg`, `min`: 4.5 for text, 3 for UI parts and focus rings) and exit 1, writing nothing, if any falls short. Self-check: `node --test design-system/scripts/build-tokens.test.mjs`. Plain Node, no dependencies.
 - **A new colour pairing** (text or a control's edge on a new ground) gets a `contrast-pairs` entry in the same change. Pairs take opaque colours only; the `*-0` and `moon-glow` tokens can't be checked this way. Contrast over the drawn hero scene is measured on exports (figures below), not by the build.
 - **Colour, light theme:** `paper`, `paper-2` (wells, hover), `ink`, `ink-2` (secondary text), `muted` (captions, tags; 4.5:1 on paper and paper-2, but only 4.39:1 on `day-sky-top`, so it never sets text in the Contact close, where `ink-2` is used instead, 6.49:1), `rule` (decorative hairlines), `rule-strong` (tag outlines, which must reach 3:1 on paper; and the hairlines between the Contact rows on `day-sky-top`, where it is 2.52:1. Those hairlines are decorative separators, not a control's edge: each row is a link identified by its `text-title` ink label, 12.41:1, its hover and pressed states are a fill and its focus is the 2px ring, so they don't need 3:1 and have no `contrast-pairs` entry. If a Contact row ever relies on its outline to read as a control, add the pair and fix the colour first), `accent`, `accent-hover`, `accent-ink`, `focus`, `focus-on-dark`, `disabled-fill`, `disabled-ink`.
 - **Colour, hero scene** (2026-12-08): sky stops `night-sky-*` (0%), `deep-sky-*` (35%), `predawn-sky-*` (70%), `dawn-sky-*` (100%), each top, mid (0.55) and horizon; `night-ink`, `night-ink-2`; `moon`, `moon-glow`, `moon-glow-0`, `star`; `dawn-glow`, `dawn-glow-0`; `fog-night`, `fog-night-0`, `fog-dawn`, `fog-dawn-0`; pines `tree-1` (far) to `tree-3`, `tree-near`; `paper-0` for the fade to paper. The `*-0` tokens are the same hue at 0 alpha, so gradients fade without a grey band. `day-sky-top` stays as the Contact field colour; it is no longer in the hero.
-- **Contrast per keyframe** (worst case over each text block, sky gradient sampled every 4px): 0% night-ink 14.95 to 17.76, night-ink-2 10.16 (lede), 10.39 (rail); 35% night-ink 11.45 to 16.19, night-ink-2 8.17; 70% ink 6.72 (nav) to 10.72, ink-2 5.45 (lede), 4.68 (rail); 100% ink 11.06 to 13.23, ink-2 5.78 to 6.80 (re-checked 2026-12-09 after the warmer dawn: the low ends are ink and ink-2 on solid `dawn-glow` `#F4C68C`, the darkest thing the glow can put behind the lede; on solid `fog-dawn` `#D8D5CF` they are 11.92 and 6.23). Except at 100%, these figures are for the sky alone. The night fog is lighter than the night sky, so where it reaches the buttons it lowers contrast a little, but night-ink on solid `fog-night` is still 9.87:1. At 70% and 100% the fog and the dawn glow only lighten the sky, which raises ink contrast. Grain shifts pixels by about 6% at most.
+- **Contrast per keyframe** (worst case over each text block, sky gradient sampled every 4px): 0% night-ink 14.95 to 17.76, night-ink-2 10.16 (lede), 10.39 (rail; the six-item rail at y 278 is re-measured under P4 (a)); 35% night-ink 11.45 to 16.19, night-ink-2 8.17; 70% ink 6.72 (nav) to 10.72, ink-2 5.45 (lede), 4.68 (rail); 100% ink 11.06 to 13.23, ink-2 5.78 to 6.80 (re-checked 2026-12-09 after the warmer dawn: the low ends are ink and ink-2 on solid `dawn-glow` `#F4C68C`, the darkest thing the glow can put behind the lede; on solid `fog-dawn` `#D8D5CF` they are 11.92 and 6.23). Except at 100%, these figures are for the sky alone. The night fog is lighter than the night sky, so where it reaches the buttons it lowers contrast a little, but night-ink on solid `fog-night` is still 9.87:1. At 70% and 100% the fog and the dawn glow only lighten the sky, which raises ink contrast. Grain shifts pixels by about 6% at most.
 - **Contrast on the mobile hero** (2026-12-09, measured on PNG exports of the four 390 frames with the text and nav hidden, grain smoothed with a 4px box mean, worst pixel under each block): 0% night-ink 14.65 to 17.13, night-ink-2 9.90 (lede), menu outline night-ink-2 10.73; 35% night-ink 10.99 to 16.05, night-ink-2 8.35; 70% ink 6.37 (wordmark on the pre-dawn sky) to 15.07, ink-2 7.86 (lede), menu outline ink-2 3.34 (3:1 for a UI part); 100% ink 10.61 to 15.07, ink-2 7.86, outline 5.59. Inside the tone switch, with the 35% ground under the mobile paper fade: at p 0.48 (fade 0.15, night tone) night-ink 7.02 to 10.47, night-ink-2 5.29; at p 0.52 (fade 0.8, day tone) ink 10.28 to 10.97, ink-2 5.51.
 - **Type sizes (px):** display 112, display-mobile 60, section 64, statement 36, title 36, lede 22, body 18, small 15.
 - **Space (px):** 2xs 4, xs 8, sm 12, md 16, lg 24, xl 32, 2xl 48, 3xl 64, 4xl 96, 5xl 128, 6xl 160; gutter 80 (1440), gutter-mobile 20.
@@ -72,45 +130,46 @@ Built with `motion/react`. Only `transform` and `opacity` animate; the sky, fog 
 
 The hero section is a 260svh track; the scene inside it is `position: sticky; top: 0; height: 100svh`. Progress `p` is `useScroll({ target: track, offset: ["start start", "end end"] }).scrollYProgress`, so the scrub runs over 160svh of scroll. Every track below is `useTransform(p, [...], [...])` with linear mapping (easing detaches the page from the thumb). Stills: `docs/designs/light/hero-desktop-1440-scroll-{000,035,070,100}-*.png` (frames `Hero · 0% night`, `Hero · 35% fog`, `Hero · 70% pre-dawn`, `Hero · 100% misty dawn`).
 
-Layers, back to front, with their value at p 0 / 0.35 / 0.7 / 1 (linear between). "Op" is opacity, "Y" and "X" are translate in px.
+Layers, back to front, with their value at p 0 / 0.35 / 0.7 / 1 (linear between). "Op" is opacity, "Y" and "X" are translate in px. **Layer names in backticks are exact:** they are the pen.dev node names and the `name` keys in `design-system/assets/hero-layout.json` (geometry, paint and blur per breakpoint), and `tracks.test.ts` joins on them. Rename a layer in all three places at once.
 
 | Layer | Fill | 0 | 0.35 | 0.7 | 1 |
 | --- | --- | --- | --- | --- | --- |
-| Sky, night (base) | linear `night-sky-*` | op 1 | 1 | 1 | 1 |
-| Sky, deep | linear `deep-sky-*` | 0 | 1 | 1 | 1 |
-| Sky, pre-dawn | linear `predawn-sky-*` | 0 | 0 | 1 | 1 |
-| Sky, dawn | linear `dawn-sky-*` | 0 | 0 | 0 | 1 |
-| Stars (12 desktop, 7 mobile, 1 to 2.4px, each at its own op 0.35 to 0.9) | `star` | op 1 | 0.35 | 0 by 0.6 | 0 |
-| Dawn glow (ellipse 1500 x 560, centre low behind the pines) | radial `dawn-glow` to `dawn-glow-0` | 0 | 0 | 0.55 | 1 |
-| Moon halo (560), moon glow (300), moon disc (240, blur 0.8) | radial `moon-glow` to `moon-glow-0`; `moon` | Y 0; halo op 0.55, glow 0.9 | Y 140; 0.4, 0.6 | Y 620 (set, hidden) by 0.6; 0, 0 | same |
-| Stratus high, moon, low (blurred ellipses) | radial `fog-night` (0 to 0.5) or `fog-dawn` (0.5 to 1) to its `-0` | op 0.35 / 0.55 / 0; X 0 | 0.7 / 1 / 0.8 | 0.45 / 0.5 / 0.45 | 0.35 / 0.4 / 0.3; X ±40 (alternate directions) |
-| Mist horizon, then pines 1, mist 1, pines 2, mist 2, pines 3, mist 3 | mist: vertical `fog-*-0`, `fog-*`, `fog-*-0`, blur; pines: `tree-1` to `tree-3` | mists op 0.55, 0.45, 0.4, 0.35; pines op 1, 1, 1 | mists 0.95, 0.9, 0.85, 0.8; pines 0.6, 0.75, 0.9 | 0.7, 0.65, 0.6, 0.55; pines 0.35, 0.55, 0.8 | 0.85, 0.8, 0.75, 0.7; pines 0.22, 0.4, 0.65 |
-| Branch rim | `moon` | op 0.3 | 0.2 | 0 | 0 |
-| Owl rim (a copy of the owl about 2% larger, behind it, blur 3 in pen.dev, so 1.5px in CSS) | `moon` | op 0.45 | 0.3 | 0 (gone with the moon by 0.6) | 0 |
-| Branch, owl, owl lids | `tree-near` | lids op 0 | 0 | 0 | lids 0 to 1 over 0.82 to 0.9 |
-| Branch, dawn copy (the same path, its fill a horizontal gradient: `tree-near` to 0.85 of the frame width, 0.87 on mobile, then to `fog-dawn-0` at the right edge, so the branch dissolves into the edge fog instead of ending in a dark band) | `tree-near` to `fog-dawn-0` | op 0 | 0 | 1 (crossfades with the plain branch over 0.45 to 0.6, with the fog colour) | 1 |
-| Pines near (with the two edge giants) | `tree-near` | op 1 | 1 | 1 | 1 |
-| Edge fog, left and right (over the edge giants; 240 x 650 desktop, 150 wide on mobile, horizontal gradient: solid `fog-dawn` at the outer edge to `fog-dawn-0` inward, blur 24 in pen.dev, so 12px in CSS) | `fog-dawn` to `fog-dawn-0` | op 0 | 0 (starts at 0.45) | 0.55 | 0.8 |
-| Low mist (night) | vertical `fog-night-0` to `fog-night` | op 0.4 | 0.75 | 0 | 0 |
-| Front fog (dawn) | vertical `fog-dawn-0` to `fog-dawn` | 0 | 0 | 0.3 | 0.6 |
-| Fade to paper (desktop: bottom 260px) | vertical `paper-0` to `paper` | 0 | 0 | 0.25 | 1 |
-| Fade to paper (mobile: y 410 to the bottom, `paper-0` at 0 to `paper` at 0.28, so it is solid paper from y 531, above the headline) | vertical `paper-0` to `paper` | 0 | 0 (then 0.15 at 0.48, 0.8 at 0.52) | 1 | 1 |
-| Grain | noise, about 6% | constant | | | |
+| `Sky Night` (base) | linear `night-sky-*` | op 1 | 1 | 1 | 1 |
+| `Sky Deep` | linear `deep-sky-*` | 0 | 1 | 1 | 1 |
+| `Sky Pre-dawn` | linear `predawn-sky-*` | 0 | 0 | 1 | 1 |
+| `Sky Dawn` | linear `dawn-sky-*` | 0 | 0 | 0 | 1 |
+| `Stars` (12 desktop, 7 mobile, 1 to 2.4px, each at its own op 0.35 to 0.9) | `star` | op 1 | 0.35 | 0 by 0.6 | 0 |
+| `Dawn Glow` (ellipse 1500 x 560, centre low behind the pines) | radial `dawn-glow` to `dawn-glow-0` | 0 | 0 | 0.55 | 1 |
+| `Moon Halo` (560), `Moon Glow` (300), `Moon` (the disc, 240, blur 0.8) | radial `moon-glow` to `moon-glow-0`; `moon` | Y 0; halo op 0.55, glow 0.9 | Y 140; 0.4, 0.6 | Y 620 (set, hidden) by 0.6; 0, 0 | same |
+| `Stratus High`, `Stratus Moon`, `Stratus Low` (blurred ellipses) | radial `fog-night` (0 to 0.5) or `fog-dawn` (0.5 to 1) to its `-0` | op 0.35 / 0.55 / 0; X 0 | 0.7 / 1 / 0.8 | 0.45 / 0.5 / 0.45 | 0.35 / 0.4 / 0.3; X ±40 (alternate directions) |
+| `Mist Horizon`, then `Pines 1`, `Mist 1`, `Pines 2`, `Mist 2`, `Pines 3`, `Mist 3` | mist: vertical `fog-*-0`, `fog-*`, `fog-*-0`, blur; pines: `tree-1` to `tree-3` | mists op 0.55, 0.45, 0.4, 0.35; pines op 1, 1, 1 | mists 0.95, 0.9, 0.85, 0.8; pines 0.6, 0.75, 0.9 | 0.7, 0.65, 0.6, 0.55; pines 0.35, 0.55, 0.8 | 0.85, 0.8, 0.75, 0.7; pines 0.22, 0.4, 0.65 |
+| `Branch Rim` | `moon` | op 0.3 | 0.2 | 0 | 0 |
+| `Owl Rim` (a copy of the owl about 2% larger, behind it, blur 3 in pen.dev, so 1.5px in CSS) | `moon` | op 0.45 | 0.3 | 0 (gone with the moon by 0.6) | 0 |
+| `Branch`, `Owl`, `Owl Lids` | `tree-near` | lids op 0 | 0 | 0 | lids 0 to 1 over 0.82 to 0.9 |
+| `Branch Dawn` (the same path, its fill a horizontal gradient: `tree-near` to 0.85 of the frame width, 0.87 on mobile, then to `fog-dawn-0` at the right edge, so the branch dissolves into the edge fog instead of ending in a dark band) | `tree-near` to `fog-dawn-0` | op 0 | 0 | 1 (crossfades with the plain branch over 0.45 to 0.6, with the fog colour) | 1 |
+| `Pines Near` (with the two edge giants) | `tree-near` | op 1 | 1 | 1 | 1 |
+| `Edge Fog L`, `Edge Fog R` (over the edge giants; 240 x 650 desktop, 150 wide on mobile, horizontal gradient: solid `fog-dawn` at the outer edge to `fog-dawn-0` inward, blur 24 in pen.dev, so 12px in CSS) | `fog-dawn` to `fog-dawn-0` | op 0 | 0 (starts at 0.45) | 0.55 | 0.8 |
+| `Low Mist` (night) | vertical `fog-night-0` to `fog-night` | op 0.4 | 0.75 | 0 | 0 |
+| `Front Fog` (dawn) | vertical `fog-dawn-0` to `fog-dawn` | 0 | 0 | 0.3 | 0.6 |
+| `Paper Fade` (desktop: bottom 260px) | vertical `paper-0` to `paper` | 0 | 0 | 0.25 | 1 |
+| `Paper Fade` (mobile: y 410 to the bottom, `paper-0` at 0 to `paper` at 0.28, so it is solid paper from y 531, above the headline) | vertical `paper-0` to `paper` | 0 | 0 (then 0.15 at 0.48, 0.8 at 0.52) | 1 | 1 |
+| `Grain` | noise, about 6% | constant | | | |
 | Nav, rail, hero text | | night tone | night tone | day tone | day tone |
 
-Parallax and drift, across the whole scrub (0 to 1): pines 1, 2, 3 translateY 4, 8 and 16px; the near group (near pines, branch, owl) 48px; stratus bands translateX ±40px (`fog-drift`); mist bands ±20px in alternating directions. The sky, glow and fade layers do not move.
+Parallax and drift, across the whole scrub (0 to 1): pines 1, 2, 3 translateY 4, 8 and 16px; the near group 48px (the layers with `"group": "near"` in `hero-layout.json`: `Branch Rim`, `Branch`, `Branch Dawn`, `Owl Rim`, `Owl`, `Owl Lids`, `Pines Near`, which are adjacent in z-order, so one wrapper carries them); stratus bands translateX ±40px (`fog-drift`); mist bands ±20px in alternating directions. The sky, glow and fade layers do not move.
 
 - **Fog and mist colour:** each band has a night copy (`fog-night`) and a dawn copy (`fog-dawn`), cross-faded over p 0.45 to 0.6, while the band's own opacity follows the table.
 - **The moon sets before the light comes:** the moon is behind the far pines by p 0.6, and its halo is gone with it; the dawn glow only starts at p 0.6. There is no sun disc.
 - **The fade to paper:** at p 1 the bottom of the scene is `paper`, the same colour as About, so the pin releases with no band: About comes up out of the fog onto paper.
 - **Text tone switch:** the sky passes through a band where neither tone reaches 4.5:1, so the pre-dawn sky layer is steepened around the switch: its opacity is 0 at p 0.35, 0.38 at 0.48, 0.8 at 0.52 and 1 at 0.7. The hero text crossfades (night-ink copy out, ink copy in, the ink copy `aria-hidden`) over p 0.48 to 0.52; nav and rail switch tone at p 0.5 (class toggle, 160ms). Outside that 4% window every text block passes AA (figures in Tokens). Inside it, contrast dips for about 6svh of scroll while the text is mid-crossfade. The user accepted this dip (2026-12-09).
 - **The text never moves;** only its colour copy crossfades. The primary button does not change.
-- **Mobile** (`Hero · 390 · night 0%`, `· fog 35%`, `· pre-dawn 70%`, `· misty dawn 100%`) uses the same named layers and the same per-keyframe values as desktop on its own portrait composition, with four differences:
+- **Mobile** (`Hero · 390 · night 0%`, `· fog 35%`, `· pre-dawn 70%`, `· misty dawn 100%`) uses the same named layers and the same per-keyframe values as desktop on its own portrait composition, with five differences:
   - **The text sits on the forest floor, not the sky,** so the sky can't carry the tone switch. The mobile fade to paper does instead (its own track in the table): 0.15 at p 0.48, 0.8 at 0.52, solid from 0.7. The hero text crossfades from night to day tone over the same p 0.48 to 0.52 as desktop, and the nav, the wordmark and the menu button switch at p 0.5. From 0.7 on, the text sits on paper, which is where the pin releases into About.
   - **The moon sets a shorter way:** Y +100 at p 0.35 and +440 by 0.6 (`distance.moon-set` is 620 on desktop), so it ends behind the near pines' solid ground.
   - **Edge Fog R sits at x 350** (150 wide), clear of the owl's right side, which ends at x 361; at x 320 it greyed the owl. There is only one edge giant on mobile (left).
   - **The owl lids** are the desktop lids scaled to the mobile owl (143 / 217), stroke 2.
-- **Building fog and grain in CSS:** fog and stratus bands are absolutely placed `div`s with `linear-gradient` or `radial-gradient` backgrounds and a static `filter: blur()`. pen.dev's blur radius maps to about half that in CSS: the export wrote radius 8 as `blur(4px)`, 12 as `blur(6px)`, 16 as `blur(8px)`, 2.5 as `blur(1.25px)`. Never animate the filter; animate the layer's opacity and transform, and give blurred layers `will-change: transform, opacity` only while the hero is on screen. The pine and branch layers are inline SVG paths from `design-system/assets/hero-scene.json` (viewBox 0 0 1440 900 desktop, 0 0 390 844 mobile, `preserveAspectRatio="xMidYMax slice"`). Grain: one fixed overlay over the scene (under the text), either a tiny tiled noise texture made at build time from a canvas, or an inline SVG `feTurbulence` filter rendered once into a pattern; about 6% strength, static (never re-rendered on scroll). The pen.dev grain is `design-system/assets/grain.glsl`, which the html-css export flattens into a 2.9MB WebP, so don't ship the export's grain.
+  - **`Low Mist` starts lower:** op 0.3 at p 0 on mobile (0.4 on desktop), then the same 0.75, 0, 0. (Found while exporting `hero-layout.json`, 2026-12-09; the design has always had it.)
+- **Building fog and grain in CSS:** fog and stratus bands are absolutely placed `div`s with `linear-gradient` or `radial-gradient` backgrounds and a static `filter: blur()`. pen.dev's blur radius maps to about half that in CSS: the export wrote radius 8 as `blur(4px)`, 12 as `blur(6px)`, 16 as `blur(8px)`, 2.5 as `blur(1.25px)`. Never animate the filter; animate the layer's opacity and transform, and give blurred layers `will-change: transform, opacity` only while the hero is on screen. The pine and branch layers (`Pines 1` to `Pines 3`, `Pines Near`, `Branch`, `Branch Dawn`, `Branch Rim`) are CSS masks, not inline SVG (architect's call, accepted 2026-12-09; architecture §5.2): `scripts/build-hero-masks.mjs` writes each path in `design-system/assets/hero-scene.json` to its own SVG (viewBox 0 0 1440 900 desktop, 0 0 390 844 mobile), and each layer is a `div` with that SVG as `mask-image` at `mask-size: 100% 100%`, its background the layer's token colour (or `Branch Dawn`'s gradient). Blur goes on a wrapper, because a mask clips its own element's filter. The scene box is anchored bottom centre and covers the viewport, the CSS form of `xMidYMax slice`. Every other layer's box, paint and CSS blur are in `design-system/assets/hero-layout.json`. The owl, its rim and lids stay inline SVG. Grain: one fixed overlay over the scene (under the text), either a tiny tiled noise texture made at build time from a canvas, or an inline SVG `feTurbulence` filter rendered once into a pattern; about 6% strength, static (never re-rendered on scroll). The pen.dev grain is `design-system/assets/grain.glsl`, which the html-css export flattens into a 2.9MB WebP, so don't ship the export's grain.
 
 ### Scroll score
 
@@ -194,13 +253,15 @@ All in the `Design system` frame (`KnaWC`) of `design-system.pen`.
 | `Owl mark` | `Nt6CL` | one; fill overridden per use (`ink`, `night-ink`, `tree-near`) | traced path, evenodd, viewBox 0 0 408 715; same geometry as `assets/owl-mark.svg` |
 | `Tag` | `dRxds` | one | not interactive; body face 15/500 `muted` text, 1px `rule-strong` outline, radius 4 |
 | `Button` | `WUfCS` | kind `primary`, `link` x state `default`, `hover`, `focus`, `active`, `disabled` | 48px tall; primary is the accent fill with ink; link is underlined text (`night-ink` on the hero), also used for the nav "CV" link (night or day tone to match the hero); focus is a 2px ring, offset 2px, instant (drawn as an outer stroke); disabled uses fill, ink, `not-allowed` cursor and the native attribute |
-| `Rail item` | `MmB9F` | tone `day`, `night` x state `default`, `active`, `hover`, `focus` | label then a 3px tick; active tick is accent and taller; desktop only |
+| `Rail item` | `MmB9F` | tone `day`, `night` x state `default`, `active`, `hover`, `focus` | label then a 3px tick; active tick is accent and taller; desktop only. Past the hero, the compact rail uses the day variants with the label at opacity 0, the item at 44 wide, and the ticks overridden to `ink-2` (default) and `ink` (active) (P4) |
 | `Section heading` | `DPWU5` | one | Besley 500 at `text-section`, ink, tracking -1.2 |
 | `Logo plate` | `HV2ck` | one | 200 x 128, paper, 1px rule, radius 12, the one shadow on the page; image contained |
 | `Project row` | `r1993` | state `default`, `hover` x size `desktop`, `mobile` (only `default` + `mobile` exists, `Row mobile`) | desktop: name column 560, description and the stack line (`Row Tags` holds one `Project Stack` text, `text-small` `muted`) beside it, padding `space-2xl` top and bottom, `space-lg` at the sides; static content, not a link and not focusable (user decision, 2026-12-09); hover (fine pointer only) fills `paper-2`, nudges the name and shows the logo plate. Mobile: name (`text-lede`), description, then the stack as one comma-separated `text-small` `muted` line in `Row Tags`; 1px `rule` on top, `space-lg` above and below; no hover, no logo |
 | `Menu link` | `Nrx27` | state `default`, `current`, `pressed`, `focus` | mobile menu sheet only; 56 tall, a 3px tick then the label in Besley 500 at `text-title`, line height 1.1; default label `ink-2` with a 16px `rule-strong` tick; current (`aria-current="true"`, the section in view) label `ink` with the 28px accent tick, so the state isn't carried by the accent alone; pressed fills `paper-2` (also the hover look with a fine pointer); focus is a 2px `focus` ring, instant |
 | `Icon button` | `vhyS8` | tone `night`, `day` x state `default`, `pressed`, `focus` | 44 x 44, 1px outline (`night-ink-2` / `ink-2`), radius control, a 22px Lucide icon (`menu`, or `x` for close); pressed fills `fog-night` / `paper-2`; focus is a 2px ring in `focus-on-dark` / `focus`; day default is transparent. Used for the mobile menu button in all four hero frames and the nav bar, and for the close button |
 | `Skill item` | `tly9l` | one; per use, override `Skill Icon` (geometry, viewBox, fillRule) and `Skill Name` (content) | not interactive; a 20 x 20 logo path in `ink-2`, then the name in the body face at `text-body`, `ink`; gap `space-sm`, padding `space-xs` top and bottom, centred vertically (row 39px, the same as the text-only row it replaced); logos come from `design-system/assets/skills/` (sources in its `SOURCE.md`) |
+
+`Desktop · after the hero` (`iAymD`) holds `Nav · 1440 · over content` (`FwrpA`), `Rail · 1440 · over content` (`CAYQJ`, compact) and `Rail · 1440 · over content · expanded` (`ELDNY`), each over an excerpt of Projects (see P4).
 
 Logo images in pen.dev use PNG copies in `design-system/assets/raster/` (pen.dev does not render SVG image fills). The site should use the original SVGs.
 
