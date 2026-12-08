@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "lang": "en",
+    "title": "Jerald · Software engineer",
+    "description": "Software engineer building web and native apps with React, Flutter, Node.js and .NET."
+  },
+  "owner": { "name": "Jerald", "homeLabel": "Jerald, home" },
+  "sections": [
+    { "id": "hello", "label": "Hello" },
+    { "id": "about", "label": "About" },
+    { "id": "skills", "label": "Skills" },
+    { "id": "experience", "label": "Experience" },
+    { "id": "projects", "label": "Projects" },
+    { "id": "contact", "label": "Contact" }
+  ],
+  "cv": { "label": "CV", "href": "[CV link to confirm]" },
+  "hero": {
+    "headline": ["Hello.", "I’m Jerald."],
+    "lede": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
+    "actions": {
+      "primary": { "label": "See projects", "href": "#projects" },
+      "secondary": { "label": "Get in touch", "href": "#contact" }
+    }
+  },
+  "about": {
+    "statement": "I build web applications end to end, from design to deployment: React on the front, Node.js and .NET (C#) behind it, REST APIs between.",
+    "path": ["Web developer", "Software engineer"]
+  },
+  "skills": {
+    "heading": "What I build with",
+    "columns": [
+      {
+        "title": "Frontend",
+        "items": [
+          { "name": "React", "logo": "react" },
+          { "name": "React Native", "logo": "react" },
+          { "name": "Flutter", "logo": "flutter" },
+          { "name": "TypeScript", "logo": "typescript" },
+          { "name": "Tailwind CSS", "logo": "tailwindcss" }
+        ]
+      },
+      {
+        "title": "Backend",
+        "items": [
+          { "name": ".NET Core", "logo": "dotnetcore" },
+          { "name": "TypeScript", "logo": "typescript" },
+          { "name": "MySQL", "logo": "mysql" },
+          { "name": "PostgreSQL", "logo": "postgresql" },
+          { "name": "GraphQL", "logo": "graphql" },
+          { "name": "Node.js", "logo": "nodedotjs" }
+        ]
+      },
+      {
+        "title": "Tools",
+        "items": [
+          { "name": "Docker", "logo": "docker" },
+          { "name": "VS Code", "logo": "vscode" },
+          { "name": "Neovim", "logo": "neovim" },
+          { "name": "Postman", "logo": "postman" },
+          { "name": "Git", "logo": "git" },
+          { "name": "MS Azure", "logo": "azure" }
+        ]
+      }
+    ],
+    "also": {
+      "title": "Also",
+      "rows": [
+        { "label": "Web", "names": ["HTML", "CSS", "Next.js", "Vite", "Redux", "React Query", "tRPC", "shadcn/ui", "Lucide"] },
+        { "label": "Languages", "names": ["JavaScript", "C#", "Bash"] },
+        { "label": "Mobile", "names": ["Expo"] },
+        { "label": "Data", "names": ["SQLite", "MSSQL"] },
+        { "label": "Workflow", "names": ["GitHub", "npm", "Swagger", "Figma"] },
+        { "label": "Platforms", "names": ["Windows", "Ubuntu"] },
+        { "label": "Blockchain", "names": ["Solidity", "Hardhat", "MetaMask", "Ethereum"] }
+      ]
+    }
+  },
+  "experience": {
+    "heading": "Experience",
+    "entries": [
+      {
+        "company": "CHED",
+        "role": "Frontend developer",
+        "dates": "[Dates to confirm]",
+        "description": "Built a responsive event website in React (Vite), Tailwind CSS and GSAP from Figma mockups, serving hundreds of concurrent users.",
+        "tags": ["Vite React", "JavaScript", "TypeScript", "HTML", "CSS", "Tailwind CSS", "GSAP", "shadcn/ui"]
+      },
+      {
+        "company": "Contractual developer",
+        "role": "Software engineer",
+        "dates": "[Dates to confirm]",
+        "description": "Shipped a full-stack inventory platform with role-based access that replaced a client’s manual tracking, with REST APIs for products, users and transactions.",
+        "tags": ["React", ".NET", "C#", "MySQL", "Docker"]
+      },
+      {
+        "company": "Hafstaff",
+        "role": "Shopify developer",
+        "dates": "[Dates to confirm]",
+        "description": "Extended Shopify storefronts with Liquid, GraphQL and Shopify CLI to improve page loads and checkout, and built reusable components from Figma.",
+        "tags": ["Liquid Shopify", "HTML", "CSS", "JavaScript", "TypeScript"]
+      },
+      {
+        "company": "Cloudnode",
+        "role": "Backend game developer",
+        "dates": "[Dates to confirm]",
+        "description": "Built Node.js and TypeScript services and REST APIs for gameplay loops and Ethereum smart-contract interactions, and fixed game-state bottlenecks.",
+        "tags": ["NestJS", "TypeScript", "Prisma ORM", "Postman", "Docker", "PostgreSQL", "Vitest"]
+      }
+    ]
+  },
+  "projects": {
+    "heading": "Projects",
+    "items": [
+      {
+        "name": "CHEDx Website",
+        "description": "Event website for CHEDx 2.0, CHED’s national IT education summit.",
+        "stack": ["Vite React", "Tailwind CSS", "TypeScript", "shadcn/ui", "GSAP"],
+        "logo": "chedx"
+      },
+      {
+        "name": "Prison Coin",
+        "description": "A permissioned blockchain currency for correctional facilities: secure, accountable, transparent.",
+        "stack": ["Vite React", "Tailwind CSS", "TypeScript", ".NET Core", "C#", "Ganache", "Solidity", "Hardhat", "Docker"],
+        "logo": null
+      },
+      {
+        "name": "Multimodal Banana Panama Disease Detection System",
+        "description": "Detects Panama disease in banana plants with IoT sensors and image classification.",
+        "stack": ["Vite React", "React Native", "Tailwind CSS", "NativeWind", "TypeScript", ".NET Core", "C#", "Google Maps API", "Python", "Docker", "Raspberry Pi 4"],
+        "logo": "infectino"
+      },
+      {
+        "name": "Prince Educational Supplies Inventory System",
+        "description": "Replaced manual processes with invoice tracking, supplier stock levels and analytics.",
+        "stack": ["Next.js", "Tailwind CSS", "TypeScript", "PostgreSQL", "Prisma ORM"],
+        "logo": "prince"
+      },
+      {
+        "name": "Closeout Connection",
+        "description": "Shopify Liquid store for a New York luxury homeware retailer.",
+        "stack": ["HTML", "CSS", "JavaScript", "Liquid Shopify"],
+        "logo": "closeout-connection"
+      },
+      {
+        "name": "PopStop E-Commerce Website",
+        "description": "Shopify Liquid store for a New Zealand pop culture collectibles shop.",
+        "stack": ["HTML", "CSS", "JavaScript", "Liquid Shopify"],
+        "logo": "popstop"
+      },
+      {
+        "name": "PeelHealth",
+        "description": "Flutter app that detects banana diseases with YOLO, built front to back.",
+        "stack": ["Flutter", "Dart", "SQLite", "YOLO", "Ultralytics", "Machine Learning"],
+        "logo": "peelhealth"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Get in touch",
+    "note": "[Placeholder] How visitors should reach you is still to confirm. Until then, these are the profiles linked from the current site.",
+    "cvLabel": "Download CV",
+    "profiles": [
+      { "label": "GitHub", "href": "[URL to confirm]" },
+      { "label": "LinkedIn", "href": "[URL to confirm]" },
+      { "label": "Facebook", "href": "[URL to confirm]" },
+      { "label": "WhatsApp", "href": "[URL to confirm]" }
+    ]
+  },
+  "footer": { "copyright": "© 2026 ir1ya", "backToTop": "Back to the night sky" },
+  "a11y": { "menu": "Menu", "closeMenu": "Close menu", "sections": "Sections", "aboutHeading": "About" }
+}
