@@ -115,11 +115,13 @@ app/src/
     │   └── Contact.tsx         ← plus Footer.tsx
     └── assets/
         ├── hero/               ← GENERATED mask SVGs (gitignored)
-        └── projects/           ← project logos, copied from design-system/assets/ (SVGs as-is, PNGs resized)
+        └── projects/           ← project plate images, raster (PNG or WebP, about 400px wide), made from design-system/assets/
 ```
 
 - **Design assets are imported from `design-system/assets/`, not copied:** `hero-layout.json`, the skill SVGs and `owl-mark.svg`. This means no drift. `hero-scene.json` is read only by `app/scripts/build-hero-masks.mjs` (Node), never by the bundle.
-- **Project logos are copied** into `app/src/assets/projects/`, because the PNGs need resizing for the web. That is a one-off step in the content task.
+- **Project plate images are raster files** in `app/src/assets/projects/`: PNG or WebP, about 400px wide (2x the 200 x 128 plate). They are made once, in the content task.
+  - They are raster even where the source is an SVG, because `chedx.svg` and `popstop.svg` turned out to be heavy PNGs wrapped in SVG; both are being converted.
+  - They are lazy-loaded and never preloaded (§7).
 
 ### 2.1 Living in `app/`: what reaches outside it
 
@@ -147,8 +149,19 @@ The app's root is `app/`, but it reads `design-system/` one level up. Each place
 ### 3.1 Where it lives and how it is typed
 
 - `app/src/content/constants.json` holds every word and link on the page (user decision, 2026-12-09). No component hard-codes copy, URLs or dates.
-- `app/src/content/types.ts` declares `Content`. `app/src/content/index.ts` does `import raw from "./constants.json"` and `export const content: Content = raw;`. With `resolveJsonModule`, `tsc` then fails the build on a missing field or a wrong type.
-- **TypeScript can't catch every mistake.** JSON strings widen to `string`, so a mistyped logo key or a malformed URL still compiles. `content.test.ts` catches those (section 3.3).
+- `app/src/content/types.ts` declares `Content`. `app/src/content/index.ts` imports the JSON and checks it in two layers:
+
+  ```ts
+  import raw from "./constants.json";
+  // JSON imports widen literal unions to string and tuples to arrays, so `const c: Content = raw` can't compile.
+  // Widen<Content> turns every literal union into string and every tuple into an array, and keeps the object shape,
+  // so tsc still fails on a missing or misspelt field, or a wrong type.
+  const checked: Widen<Content> = raw;
+  export const content = checked as Content;   // the narrowing is justified only by validateContent() below
+  ```
+
+  - **Compile time (`tsc`):** shape only. That means missing or misspelt fields, and a string where an array belongs.
+  - **Run time (`validateContent`, run by `content.test.ts`):** everything the widening lets through. That means the literal values (`SkillLogoKey`, `ProjectLogoKey`, `SectionId`, `meta.lang`), the tuple lengths (`about.path` has exactly 2 entries), and the hrefs (section 3.3). A typo in a logo key compiles but fails the test.
 - **Build `constants.json` from `docs/designs/COPY.md`.** ui-designer wrote it on 2026-12-09 (P2): every text node in `design-system.pen`, copied character for character. Don't transcribe from the PNG exports. Copy it exactly as written there, including the typographic apostrophe in "I’m" and the headline line break.
 - **Copy is final as COPY.md has it.** The user settled the spellings on 2026-12-09 (official tool names, `CHEDx Website`, `© 2026 ir1ya`), and COPY.md already uses them. The build copies the text exactly.
 
@@ -189,7 +202,11 @@ export interface Content {
     heading: string;
     items: { name: string; description: string; stack: string[]; logo: ProjectLogoKey | null }[];
   };
-  contact: { heading: string; note: string; profiles: LinkItem[] };  // GitHub, LinkedIn, Facebook, WhatsApp
+  contact: {
+    heading: string; note: string;
+    profiles: LinkItem[];                                      // GitHub, LinkedIn, Facebook, WhatsApp
+    cvLabel: string;                                           // "Download CV" in Contact; the href is cv.href, and the nav and menu use cv.label "CV"
+  };
   footer: { copyright: string; backToTop: string };
   a11y: { menu: string; closeMenu: string; sections: string; aboutHeading: string };  // §6 labels
 }
@@ -225,6 +242,7 @@ These fail on a typo in the JSON:
 - every `href` is a placeholder, an absolute `https://` URL, `mailto:`, a path starting with `/`, or `#` plus a known `SectionId`;
 - every `SkillLogoKey` used exists in `skill-icons.ts`, and every icon parses to at least one path;
 - every `ProjectLogoKey` used exists in `project-logos.ts`;
+- the other literals and tuples that `Widen<Content>` lets through: every section `id` is a `SectionId`, `meta.lang` is `"en"`, and `about.path` has exactly 2 entries;
 - there are no empty strings and no leading or trailing spaces;
 - `sections` lists the six ids in page order, with no duplicates;
 - there are exactly 4 experience entries and 7 projects. These counts match the design; update the test when the user changes the content;
@@ -525,7 +543,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | HTML, gzip | ≤ 30 KB | the size of `app/dist/index.html` |
 | Fonts | 2 `woff2` files (latin, variable), ≤ 120 KB together, preloaded | `app/dist/assets` |
 | Hero mask SVGs | ≤ 60 KB gzip per breakpoint | `app/dist/assets` |
-| Project logos | ≤ 30 KB each; 400 x 256 at most for PNGs (2x the plate); `loading="lazy"`, not shown below 1024 or without a fine pointer, so phones never fetch them | `app/dist/assets` |
+| Project plate images | raster only (PNG or WebP), about 400px wide, at most 400 x 256 (2x the plate), ≤ 30 KB each; `loading="lazy"`, **never preloaded**; not shown below 1024 or without a fine pointer, so phones never fetch them. No SVG-wrapped rasters (`chedx` and `popstop` are being converted) | `app/dist/assets` |
 | First load at 390 | ≤ 300 KB transferred | DevTools Network |
 
 - **The LCP element should be the `h1` text.** There are no raster images in the first viewport.
@@ -680,7 +698,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | The frontend in `app/` (Vite root, npm root, Vercel Root Directory); `design-system/` and `docs/` at the root; no root `package.json`; design assets through the `@design` alias (user decision, 2026-12-09) | keeps the app separate from design and docs; one alias and one `fs.allow` entry are the only crossings, so the boundary is easy to see |
 | Prerender with Vite SSR and a 40-line `prerender.mjs`, then hydrate | content must be visible without JS (design spec), and SEO needs real HTML; this needs no new dependency or framework |
 | No client router, no rewrites | one page, hash anchors; honest 404s |
-| Content in one `constants.json`, typed by assignment, with a plain validator test | user decision 2026-12-09; type safety without a schema library |
+| Content in one `constants.json`, shape-checked by `tsc` through `Widen<Content>`, literals and tuples checked by a plain validator test | user decision 2026-12-09; type safety without a schema library |
 | Placeholder hrefs render as text | no broken links, no fake URLs |
 | `tokens.css` (unlayered, generated) mapped by a hand-written `@theme inline` in `main.css`, defaults cleared, fonts given their fallback stack in the mapping | tokens are the only theme values; a dark theme can be added later with no rebuild; follows ui-designer's script contract |
 | `motion.ts` generated from the same `tokens.json`, `prebuild` runs `--check` | one source for CSS and JS motion values; a stale file fails the build |

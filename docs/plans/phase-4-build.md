@@ -94,13 +94,13 @@
 - **Files:**
   - `src/content/constants.json`, `src/content/types.ts`, `src/content/index.ts`
   - `src/content/skill-icons.ts`, `src/content/project-logos.ts`, `src/content/content.test.ts`
-  - `src/assets/projects/*`: SVGs copied as they are; PNGs resized to at most 400 x 256 and 30 KB each. Crop `infectino.png` to (368, 231)–(916, 977) of its 1280² canvas **before** resizing (architecture §3.1)
+  - `src/assets/projects/*`: raster only, PNG or WebP, about 400px wide, at most 400 x 256 and 30 KB each; `chedx` and `popstop` are converted from their SVG-wrapped PNGs. Crop `infectino.png` to (368, 231)–(916, 977) of its 1280² canvas **before** resizing (architecture §3.1)
 - **Done when:**
   - `constants.json` matches `docs/designs/COPY.md` word for word. Spot-check five strings, including the headline, one Experience description and one "Also" row;
   - copy every string exactly as `docs/designs/COPY.md` has it; the spellings and the footer were settled by the user on 2026-12-09;
   - the logo keys follow the table in architecture §3.1: Multimodal Banana Panama Disease Detection System is `infectino`, and Prison Coin is `null`;
   - `a11y` holds "Menu", "Close menu", "Sections" and "About", from COPY.md's labels table;
-  - the shape is the `Content` type in §3.1, and `content` is assigned to that type, so `tsc` fails on a missing field;
+  - the shape is the `Content` type in §3.1, including `contact.cvLabel`; `content` goes through the `Widen<Content>` check, so `tsc` fails on a missing field, and `validateContent` checks the literals and tuples;
   - `content.test.ts` passes every check in §3.3, including the fixture check that a broken href is caught;
   - the `LAUNCH=1` test fails, listing every placeholder;
   - `skill-icons.ts` reads `design-system/assets/skills/*.svg` with `import.meta.glob("@design/skills/*.svg", { query: "?raw", import: "default", eager: true })` and uses no `dangerouslySetInnerHTML`;
