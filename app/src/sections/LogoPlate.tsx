@@ -12,6 +12,7 @@ export function LogoPlate({ logo }: { logo: ProjectLogoKey }) {
       aria-hidden="true"
       className="pointer-events-none absolute top-1/2 left-[calc(var(--space-lg)+var(--layout-project-name-column)-var(--layout-plate-width))] hidden h-plate-height w-plate-width -translate-y-1/2 rounded-plate border border-rule bg-paper opacity-0 shadow-plate lg:pointer-fine:block"
     >
+      {/* width and height are intrinsic-size hints only; the box comes from the plate tokens. */}
       <img src={projectLogos[logo]} alt="" width={200} height={128} loading="lazy" decoding="async" className="size-full object-contain p-md" />
     </div>
   );

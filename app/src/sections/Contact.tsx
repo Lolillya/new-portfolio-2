@@ -6,7 +6,7 @@ const { heading, note, cvLabel, profiles } = content.contact;
 const rows = [...profiles, { label: cvLabel, href: content.cv.href }];
 
 const row =
-  "flex items-center justify-between gap-md py-md font-display text-group text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--focus-ring) active:bg-paper lg:py-xl lg:text-title";
+  "flex items-center justify-between gap-md py-md font-display text-contact-row-mobile text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--focus-ring) active:bg-paper lg:py-lg lg:text-contact-row";
 
 // muted is 4.39:1 on the sky field, so the placeholders take ink-2.
 export function Contact() {
