@@ -1,12 +1,16 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element in index.html");
 
-createRoot(root).render(
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+// Prerendered pages have element children; `vite dev` has only the placeholder comment.
+if (root.firstElementChild) hydrateRoot(root, app);
+else createRoot(root).render(app);

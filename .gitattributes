@@ -9,5 +9,8 @@ app/src/styles/tokens.css text eol=lf
 app/src/styles/motion.ts text eol=lf
 design-system/scripts/pen-variables.json text eol=lf
 
+# The CSP pins a SHA-256 of the inline script in this file, so it needs LF on every OS.
+app/index.html text eol=lf
+
 # web-design-guidelines pins a SHA-256 of this file with LF endings.
 .claude/skills/web-design-guidelines/references/command.md text eol=lf

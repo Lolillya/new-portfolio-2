@@ -4,7 +4,7 @@
     "target": "ES2023",
     "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
-    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
+    "types": ["vite/client"],
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -20,5 +20,6 @@
     "noFallthroughCasesInSwitch": true,
     "paths": { "@design/*": ["../design-system/assets/*"] }
   },
-  "include": ["src", "../design-system/assets/*.json"]
+  "include": ["src", "../design-system/assets/*.json"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test"]
 }
