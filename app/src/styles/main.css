@@ -94,6 +94,12 @@
   --text-small: var(--text-small);
   --text-small--line-height: var(--text-small--line-height);
   --text-small--font-weight: var(--text-small--font-weight);
+  --text-group: var(--text-group);
+  --text-group--line-height: var(--text-group--line-height);
+  --text-group--font-weight: var(--text-group--font-weight);
+  --text-list: var(--text-list);
+  --text-list--line-height: var(--text-list--line-height);
+  --text-list--font-weight: var(--text-list--font-weight);
   --text-wordmark: var(--text-wordmark);
   --text-wordmark--line-height: var(--text-wordmark--line-height);
   --text-wordmark--font-weight: var(--text-wordmark--font-weight);
@@ -157,6 +163,9 @@
   --spacing-tick-width: var(--layout-tick-width);
   --spacing-tick-height: var(--layout-tick-height);
   --spacing-tick-height-active: var(--layout-tick-height-active);
+  --spacing-about-aside: var(--layout-about-aside);
+  --spacing-about-path-line: var(--layout-about-path-line);
+  --spacing-about-path-stroke: var(--layout-about-path-stroke);
   --spacing-nav-owl: var(--layout-nav-owl);
   --spacing-nav-owl-mobile: var(--layout-nav-owl-mobile);
   --spacing-icon-button-icon: var(--layout-icon-button-icon);

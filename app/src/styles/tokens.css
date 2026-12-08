@@ -84,6 +84,12 @@
   --text-small: 15px; /* Tags, rail labels, captions, footer meta. */
   --text-small--line-height: 1.4;
   --text-small--font-weight: 500;
+  --text-group: 22px; /* Skills group titles (Frontend, Backend, Tools, Also), Besley, at both widths. Line height 1.675 is Besley's own default (line-height: normal), which the design uses: a 37px line. No tracking. */
+  --text-group--line-height: 1.675;
+  --text-group--font-weight: 500;
+  --text-list: 18px; /* Skill list items and the desktop Also names: one line per row. Line height 1.3 is Hanken Grotesk's default, which the design uses (a 23px line); with space-xs above and below, a row is 39px. */
+  --text-list--line-height: 1.3;
+  --text-list--font-weight: 400;
   --text-wordmark: 24px; /* The nav wordmark ("Jerald" beside the owl), desktop. Line height 1.1, as title: the design sets none (Besley default) on its single centred line. */
   --text-wordmark--line-height: 1.1;
   --text-wordmark--font-weight: 600;
@@ -132,6 +138,9 @@
   --layout-index-sticky-top: 120px; /* Desktop Experience index pane: position sticky top. */
   --layout-project-name-column: 560px; /* Desktop project row: width of the name column. */
   --layout-also-label: 120px; /* Skills Also list: width of each row label column. */
+  --layout-about-aside: 232px; /* Desktop About: fixed width of the path column (Web developer, the line, Software engineer). The statement starts space-3xl (64) after it, at x 376 in a 1440 frame. A fixed width, not a grid ratio. */
+  --layout-about-path-line: 40px; /* About path line length: its height on desktop, where it is vertical. On mobile it is horizontal and 32 long (space-xl). */
+  --layout-about-path-stroke: 2px; /* About path line thickness, rule-strong, at both widths. */
   --layout-skill-icon: 20px; /* Skill logo size (square), monochrome in ink-2. */
   --layout-menu-link-height: 56px; /* Mobile menu sheet link row height. */
   --layout-tick-width: 3px; /* Experience index and mobile menu and entry-head ticks: width. */
