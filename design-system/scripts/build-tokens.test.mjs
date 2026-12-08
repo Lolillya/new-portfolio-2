@@ -72,9 +72,17 @@ test("motion.ts writes easings as plain arrays", () => {
   assert.match(build(tokens()).motion, /out: \[0\.16, 1, 0\.3, 1\],/);
 });
 
-test("pen.dev payload keeps 72 variables and the bare layout keys", () => {
+test("pen.dev payload keeps 89 variables and the bare layout keys", () => {
   const pen = JSON.parse(build(tokens()).pen);
-  assert.equal(Object.keys(pen).length, 72);
+  assert.equal(Object.keys(pen).length, 89);
+  assert.deepEqual(pen["nav-height"], { type: "number", value: 72 });
+  assert.equal(pen["rail-top"], undefined); // a svh length is CSS-only
   assert.deepEqual(pen.container, { type: "number", value: 1280 });
   assert.deepEqual(pen["text-body"], { type: "number", value: 18 });
+});
+
+test("layout lengths: numbers get px, strings pass through", () => {
+  const { css } = build(tokens());
+  assert.match(css, /--layout-rail-pill-border: 1\.5px;/);
+  assert.match(css, /--layout-rail-top: 42\.4svh;/);
 });

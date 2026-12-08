@@ -25,7 +25,8 @@ const HEX = /^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/;
 const safe = (s) => s.replaceAll("*/", "* /");
 const comment = (s) => (s ? ` /* ${safe(s)} */` : "");
 const camel = (k) => k.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
-const px = (n) => `${n}px`;
+// Numbers are px; a string (a layout length such as "42.4svh") passes through as written.
+const px = (n) => (typeof n === "number" ? `${n}px` : n);
 
 // WCAG 2.x relative luminance and contrast ratio, opaque #RRGGBB only.
 const luminance = (hex) => {
@@ -128,7 +129,8 @@ function penVariables(t) {
   for (const [k, x] of Object.entries(t.text)) v[`text-${k}`] = { type: "number", value: x.value };
   for (const [k, x] of Object.entries(t.space)) v[`space-${k}`] = { type: "number", value: x.value };
   for (const [k, x] of Object.entries(t.radius)) v[`radius-${k}`] = { type: "number", value: x.value };
-  for (const [k, x] of Object.entries(t.layout)) v[k] = { type: "number", value: x.value };
+  // pen.dev variables are numbers: a layout length in another unit stays CSS-only.
+  for (const [k, x] of Object.entries(t.layout)) if (typeof x.value === "number") v[k] = { type: "number", value: x.value };
   return JSON.stringify(v) + "\n";
 }
 
