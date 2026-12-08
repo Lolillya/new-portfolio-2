@@ -95,6 +95,9 @@
   --text-lede: 22px; /* Hero sentence. */
   --text-lede--line-height: 1.45;
   --text-lede--font-weight: 400;
+  --text-lede-mobile: 18px; /* Hero sentence below 1024 (night-ink-2 over the forest floor, then ink on paper). */
+  --text-lede-mobile--line-height: 1.5;
+  --text-lede-mobile--font-weight: 400;
   --text-body: 18px; /* Descriptions. */
   --text-body--line-height: 1.55;
   --text-body--font-weight: 400;
@@ -104,6 +107,9 @@
   --text-small-prose: 15px; /* Small text that wraps: the project stack line and the Contact note. text-small's size at 400 with an open line height, as the design sets them. */
   --text-small-prose--line-height: 1.5;
   --text-small-prose--font-weight: 400;
+  --text-button: 16px; /* Button labels: the primary and link Buttons, the hero actions and the nav CV link. Line height 1.3 is Hanken Grotesk's default; the button height comes from control-height (48). */
+  --text-button--line-height: 1.3;
+  --text-button--font-weight: 600;
   --text-group: 22px; /* Skills group titles (Frontend, Backend, Tools, Also), Besley, at both widths. Line height 1.675 is Besley's own default (line-height: normal), which the design uses: a 37px line. No tracking. */
   --text-group--line-height: 1.675;
   --text-group--font-weight: 500;

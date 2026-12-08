@@ -111,6 +111,12 @@
   --text-contact-row-mobile--line-height: var(--text-contact-row-mobile--line-height);
   --text-contact-row-mobile--font-weight: var(--text-contact-row-mobile--font-weight);
   --text-contact-row-mobile--letter-spacing: var(--text-contact-row-mobile--letter-spacing);
+  --text-button: var(--text-button);
+  --text-button--line-height: var(--text-button--line-height);
+  --text-button--font-weight: var(--text-button--font-weight);
+  --text-lede-mobile: var(--text-lede-mobile);
+  --text-lede-mobile--line-height: var(--text-lede-mobile--line-height);
+  --text-lede-mobile--font-weight: var(--text-lede-mobile--font-weight);
   --text-small-prose: var(--text-small-prose);
   --text-small-prose--line-height: var(--text-small-prose--line-height);
   --text-small-prose--font-weight: var(--text-small-prose--font-weight);

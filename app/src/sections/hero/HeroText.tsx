@@ -29,7 +29,7 @@ export function HeroText() {
             {lines}
           </div>
         </div>
-        <div className="grid text-body lg:max-w-hero-lede lg:text-lede">
+        <div className="grid text-lede-mobile lg:max-w-hero-lede lg:text-lede">
           <p className="col-start-1 row-start-1 text-night-ink-2">{lede}</p>
           <p aria-hidden="true" data-copy="day" className="col-start-1 row-start-1 text-ink-2 opacity-0">
             {lede}

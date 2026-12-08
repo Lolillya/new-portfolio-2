@@ -11,8 +11,8 @@ interface ButtonProps {
 // The ring colour is --focus-ring, set by the nearest data-tone.
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--focus-ring)";
 const kinds = {
-  primary: `inline-flex h-control-height items-center rounded-control bg-accent px-lg text-small text-accent-ink hover:bg-accent-hover ${focus}`,
-  link: `inline-flex h-control-height items-center gap-xs rounded-tag text-small ${focus}`,
+  primary: `inline-flex h-control-height items-center rounded-control bg-accent px-lg text-button text-accent-ink hover:bg-accent-hover ${focus}`,
+  link: `inline-flex h-control-height items-center gap-xs rounded-tag px-2xs text-button ${focus}`,
 } as const;
 
 /** A link styled as a button. Primary is the accent fill; link takes the colour of the surrounding tone. */
