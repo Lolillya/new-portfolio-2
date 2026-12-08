@@ -1,0 +1,80 @@
+// Self-check for build-tokens.mjs. Run: node --test design-system/scripts/build-tokens.test.mjs
+// Never writes the real generated files, so the --check run below sees what is on disk.
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { build, checkContrast, contrastRatio, staleOutputs } from "./build-tokens.mjs";
+
+const script = fileURLToPath(new URL("./build-tokens.mjs", import.meta.url));
+const tokensPath = path.resolve(path.dirname(script), "../tokens.json");
+const tokens = () => JSON.parse(fs.readFileSync(tokensPath, "utf8"));
+
+test("the build is deterministic, LF only, with a trailing newline", () => {
+  const first = build(tokens());
+  assert.deepEqual(build(tokens()), first);
+  for (const [k, text] of Object.entries(first)) {
+    assert.ok(!text.includes("\r"), `${k} has CR`);
+    assert.ok(text.endsWith("\n"), `${k} lacks a trailing newline`);
+  }
+});
+
+test("--check passes on the files on disk (they are fresh)", () => {
+  const run = spawnSync(process.execPath, [script, "--check"], { encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
+});
+
+test("drift detection flags changed and missing files", () => {
+  const out = build(tokens());
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "build-tokens-"));
+  try {
+    const paths = Object.fromEntries(Object.keys(out).map((k) => [k, path.join(dir, k)]));
+    for (const k of Object.keys(out)) fs.writeFileSync(paths[k], out[k]);
+    assert.deepEqual(staleOutputs(out, paths), []);
+    fs.appendFileSync(paths.css, "/* drift */\n");
+    fs.rmSync(paths.motion);
+    assert.deepEqual(staleOutputs(out, paths), ["css", "motion"]);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("contrast maths matches WCAG reference values", () => {
+  assert.equal(contrastRatio("#000000", "#FFFFFF").toFixed(2), "21.00");
+  assert.equal(contrastRatio("#777777", "#FFFFFF").toFixed(2), "4.48");
+});
+
+test("all contrast pairs pass, and a broken colour is caught", () => {
+  const t = tokens();
+  assert.equal(t["contrast-pairs"].length, 32);
+  assert.deepEqual(checkContrast(t).filter((r) => !r.ok), []);
+  t.color.muted.value = "#9AA3AF";
+  const failed = checkContrast(t).filter((r) => !r.ok).map((r) => `${r.fg} on ${r.bg}`);
+  assert.deepEqual(failed, ["muted on paper", "muted on paper-2"]);
+});
+
+test("bad values are rejected", () => {
+  const bezier = tokens();
+  bezier.motion.easing.out.value = "cubic-bezier(0.16, 1, 0.3)";
+  assert.throws(() => build(bezier), /cubic-bezier\(\) with 4 numbers/);
+  const css = tokens();
+  css.shadow.plate.value = "0 0 1px red; } body { color: red";
+  assert.throws(() => build(css), /shadow\.plate\.value/);
+  const hex = tokens();
+  hex.color.ink.value = "navy";
+  assert.throws(() => build(hex), /color\.ink/);
+});
+
+test("motion.ts writes easings as plain arrays", () => {
+  assert.match(build(tokens()).motion, /out: \[0\.16, 1, 0\.3, 1\],/);
+});
+
+test("pen.dev payload keeps 72 variables and the bare layout keys", () => {
+  const pen = JSON.parse(build(tokens()).pen);
+  assert.equal(Object.keys(pen).length, 72);
+  assert.deepEqual(pen.container, { type: "number", value: 1280 });
+  assert.deepEqual(pen["text-body"], { type: "number", value: 18 });
+});
