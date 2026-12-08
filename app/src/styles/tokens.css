@@ -4,12 +4,12 @@
   /* Colour */
   --color-paper: #F4F6F8; /* Page ground in the light theme. Cool, never cream. */
   --color-paper-2: #E8EDF2; /* Wells and hover fills: project row hover, logo plate, the skills 'others' well. */
-  --color-ink: #0F1A2B; /* Headings, body text, focus ring on light, the tree and owl silhouettes by day. The night sky survives into the day as ink. */
-  --color-ink-2: #3D495B; /* Secondary text: roles, descriptions, inactive rail labels. */
+  --color-ink: #0F1A2B; /* Headings, body text, focus ring on light, the tree and owl silhouettes by day, and the section rail progress fill in day tone. The night sky survives into the day as ink. */
+  --color-ink-2: #3D495B; /* Secondary text: roles, descriptions, inactive rail labels, and the rail pill outline in day tone. */
   --color-muted: #566275; /* Captions, placeholders, tag text. 4.5:1 on paper and paper-2. */
   --color-rule: #CDD5DF; /* Hairlines between rows and sections. Decorative only, never a control's edge. */
   --color-rule-strong: #7D899A; /* Edges that must read: tag outline, secondary button outline (3:1 on paper). */
-  --color-accent: #F2B53A; /* Primary button fill (ink text on it), and the active rail and Experience index ticks in the hero. Never text on paper, and never the only mark of a control on paper (about 1.7:1). */
+  --color-accent: #F2B53A; /* Primary button fill (ink text on it), and the active tick beside an ink label in the Experience index and the mobile menu. Never text on paper, and never the only mark of a control on paper (about 1.7:1), so the section rail does not use it. */
   --color-accent-hover: #E3A322; /* Primary button hover and active fill. */
   --color-accent-ink: #0F1A2B; /* Text and icons on the accent fill. */
   --color-focus: #0F1A2B; /* Focus ring on light surfaces: 2px, 2px offset, instant. */
@@ -20,8 +20,8 @@
   --color-night-sky-top: #04070C; /* Hero sky at 0%, zenith. */
   --color-night-sky-mid: #0B1420; /* Hero sky at 0%, middle (gradient stop 0.55). */
   --color-night-sky-horizon: #223142; /* Hero sky at 0%, the misty glow at the tree line. */
-  --color-night-ink: #EEF2F8; /* Hero text and the nav on the night and 35% sky. */
-  --color-night-ink-2: #B9C4D6; /* Hero secondary text and inactive rail labels on the night and 35% sky. */
+  --color-night-ink: #EEF2F8; /* Hero text and the nav on the night and 35% sky, and the section rail progress fill in night tone. */
+  --color-night-ink-2: #B9C4D6; /* Hero secondary text, inactive rail labels and the rail pill outline on the night and 35% sky. */
   --color-moon: #EDE6D3; /* The moon disc and the moonlit rim on the branch. Shows through the owl's eye rings. */
   --color-moon-glow: #EDE6D366; /* Centre of the moon's halo (radial gradient, 40% alpha). */
   --color-moon-glow-0: #EDE6D300; /* Edge of the moon's halo (same hue, 0 alpha, so the fade has no grey band). */
