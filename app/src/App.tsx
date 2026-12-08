@@ -6,6 +6,7 @@ import type { SectionId } from "./content/types";
 import { HeroProgressProvider, useHeroProgress } from "./hooks/HeroProgress";
 import { SectionProgressProvider } from "./hooks/SectionProgress";
 import { About } from "./sections/About";
+import { Experience } from "./sections/Experience";
 import { Skills } from "./sections/Skills";
 
 // Section stubs: the real sections replace them in tasks 6a to 6c and 7. Each has its id,
@@ -42,8 +43,9 @@ export function App() {
           <Hero />
           <About />
           <Skills />
+          <Experience />
           {content.sections
-            .filter((s) => !["hello", "about", "skills"].includes(s.id))
+            .filter((s) => !["hello", "about", "skills", "experience"].includes(s.id))
             .map(({ id }) => (
               <section key={id} id={id} aria-labelledby={`${id}-heading`} className="min-h-svh scroll-mt-nav-height">
                 <h2 id={`${id}-heading`} className="text-section">
