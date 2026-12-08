@@ -2574,8 +2574,9 @@
                               "name": "Skill Name",
                               "fill": "$ink",
                               "content": "React",
+                              "lineHeight": 1.3,
                               "fontFamily": "$font-body",
-                              "fontSize": "$text-body",
+                              "fontSize": "$text-list",
                               "fontWeight": "normal"
                             }
                           ]
@@ -5919,8 +5920,9 @@
                               "name": "Group Title",
                               "fill": "$ink",
                               "content": "Frontend",
+                              "lineHeight": 1.675,
                               "fontFamily": "$font-display",
-                              "fontSize": "$text-lede",
+                              "fontSize": "$text-group",
                               "fontWeight": "500"
                             },
                             {
@@ -6063,8 +6065,9 @@
                               "name": "Group Title",
                               "fill": "$ink",
                               "content": "Backend",
+                              "lineHeight": 1.675,
                               "fontFamily": "$font-display",
-                              "fontSize": "$text-lede",
+                              "fontSize": "$text-group",
                               "fontWeight": "500"
                             },
                             {
@@ -6229,8 +6232,9 @@
                               "name": "Group Title",
                               "fill": "$ink",
                               "content": "Tools",
+                              "lineHeight": 1.675,
                               "fontFamily": "$font-display",
-                              "fontSize": "$text-lede",
+                              "fontSize": "$text-group",
                               "fontWeight": "500"
                             },
                             {
@@ -6404,8 +6408,9 @@
                               "name": "Group Title",
                               "fill": "$ink",
                               "content": "Also",
+                              "lineHeight": 1.675,
                               "fontFamily": "$font-display",
-                              "fontSize": "$text-lede",
+                              "fontSize": "$text-group",
                               "fontWeight": "500"
                             }
                           ]
@@ -6450,8 +6455,9 @@
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
                                   "content": "HTML, CSS, Next.js, Vite, Redux, React Query, tRPC, shadcn/ui, Lucide",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": "$text-body",
+                                  "fontSize": "$text-list",
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -6489,8 +6495,9 @@
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
                                   "content": "JavaScript, C#, Bash",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": "$text-body",
+                                  "fontSize": "$text-list",
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -6528,8 +6535,9 @@
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
                                   "content": "Expo",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": "$text-body",
+                                  "fontSize": "$text-list",
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -6567,8 +6575,9 @@
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
                                   "content": "SQLite, MSSQL",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": "$text-body",
+                                  "fontSize": "$text-list",
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -6606,8 +6615,9 @@
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
                                   "content": "GitHub, npm, Swagger, Figma",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": "$text-body",
+                                  "fontSize": "$text-list",
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -6645,8 +6655,9 @@
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
                                   "content": "Windows, Ubuntu",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": "$text-body",
+                                  "fontSize": "$text-list",
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -6684,8 +6695,9 @@
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
                                   "content": "Solidity, Hardhat, MetaMask, Ethereum",
+                                  "lineHeight": 1.3,
                                   "fontFamily": "$font-body",
-                                  "fontSize": "$text-body",
+                                  "fontSize": "$text-list",
                                   "fontWeight": "normal"
                                 }
                               ]
@@ -14097,8 +14109,9 @@
                                   "name": "Group Title",
                                   "fill": "$ink",
                                   "content": "Frontend",
+                                  "lineHeight": 1.675,
                                   "fontFamily": "$font-display",
-                                  "fontSize": "$text-lede",
+                                  "fontSize": "$text-group",
                                   "fontWeight": "500"
                                 },
                                 {
@@ -14259,8 +14272,9 @@
                                   "name": "Group Title",
                                   "fill": "$ink",
                                   "content": "Backend",
+                                  "lineHeight": 1.675,
                                   "fontFamily": "$font-display",
-                                  "fontSize": "$text-lede",
+                                  "fontSize": "$text-group",
                                   "fontWeight": "500"
                                 },
                                 {
@@ -14443,8 +14457,9 @@
                                   "name": "Group Title",
                                   "fill": "$ink",
                                   "content": "Tools",
+                                  "lineHeight": 1.675,
                                   "fontFamily": "$font-display",
-                                  "fontSize": "$text-lede",
+                                  "fontSize": "$text-group",
                                   "fontWeight": "500"
                                 },
                                 {
@@ -14630,8 +14645,9 @@
                               "name": "Group Title",
                               "fill": "$ink",
                               "content": "Also",
+                              "lineHeight": 1.675,
                               "fontFamily": "$font-display",
-                              "fontSize": "$text-lede",
+                              "fontSize": "$text-group",
                               "fontWeight": "500"
                             },
                             {
@@ -21286,6 +21302,26 @@
     "icon-button-icon": {
       "type": "number",
       "value": 22
+    },
+    "text-group": {
+      "type": "number",
+      "value": 22
+    },
+    "text-list": {
+      "type": "number",
+      "value": 18
+    },
+    "about-aside": {
+      "type": "number",
+      "value": 232
+    },
+    "about-path-line": {
+      "type": "number",
+      "value": 40
+    },
+    "about-path-stroke": {
+      "type": "number",
+      "value": 2
     }
   },
   "fileToken": "c4ce95d3-21c4-45e6-a698-9823b2245eee"
