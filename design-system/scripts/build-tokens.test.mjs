@@ -86,3 +86,27 @@ test("layout lengths: numbers get px, strings pass through", () => {
   assert.match(css, /--layout-rail-pill-border: 1\.5px;/);
   assert.match(css, /--layout-rail-top: 42\.4svh;/);
 });
+
+test("text, space and radius values must be numbers", () => {
+  for (const [group, key] of [["space", "md"], ["text", "body"], ["radius", "tag"]]) {
+    const t = tokens();
+    t[group][key].value = "2rem";
+    assert.throws(() => build(t), new RegExp(`${group}\.${key}: "2rem" must be a number`));
+  }
+});
+
+test("layout and motion distance strings must be plain CSS lengths", () => {
+  for (const bad of ["1px /*", "calc(1px", "44", "1px 2px", ""]) {
+    const t = tokens();
+    t.layout["rail-top"].value = bad;
+    assert.throws(() => build(t), /layout\.rail-top: .* is not a number or a CSS length/, `layout accepted "${bad}"`);
+    const m = tokens();
+    m.motion.distance.rise.value = bad;
+    assert.throws(() => build(m), /motion\.distance\.rise: .* is not a CSS length/, `distance accepted "${bad}"`);
+  }
+  const ok = tokens();
+  ok.layout["rail-top"].value = "50dvh";
+  ok.motion.distance.rise.value = "-1.5rem";
+  assert.doesNotThrow(() => build(ok));
+});
+
