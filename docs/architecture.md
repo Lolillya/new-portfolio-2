@@ -11,7 +11,7 @@
 - **No project pages.** Project rows are static content: not links, not focusable.
 - **Navigation** (ui-designer's P4 build calls, 2026-12-09, in `design-system/claude.md`):
   - **The nav bar:** fixed and 72px tall at every width, with the home link (owl and wordmark) and a "CV" link. It is transparent over the hero; past the hero it takes `paper` and a bottom `rule` hairline (§5.4).
-  - **The section rail:** on the right at 1024px and wider, with six items like the menu. Its centre sits at `top: 44svh; translate: 0 -50%`. Over the hero it is labelled. Past the hero it folds to ticks in the gutter and opens as a paper panel on hover or focus (§5.4).
+  - **The section rail:** on the right at 1024px and wider, with six items like the menu. It is **a clickable scroll-progress bar** (user decision, 2026-12-09): each item is a label and a pill that fills with ink as you read that section. Its centre sits at `top: 42.4svh; translate: 0 -50%`. Over the hero it is labelled. Past the hero it folds to its pills in the gutter and opens as a paper panel on hover or focus (§5.4).
   - **The menu:** a menu button below 1024px opens a full-height menu sheet (a modal dialog).
 
 ### Section ids and anchors
@@ -84,7 +84,7 @@ app/src/
     ├── components/             ← shared, presentational
     │   ├── SkipLink.tsx
     │   ├── Nav.tsx             ← home link, CV link, menu button (mobile)
-    │   ├── Rail.tsx            ← desktop section rail
+    │   ├── Rail.tsx            ← desktop section rail: six RailItems (label, pill, fill)
     │   ├── MenuSheet.tsx       ← native <dialog> (section 6)
     │   ├── Button.tsx          ← kinds primary | link
     │   ├── IconButton.tsx
@@ -93,7 +93,9 @@ app/src/
     │   ├── SkillIcon.tsx       ← inline SVG, fill="currentColor", aria-hidden
     │   └── ContentLink.tsx     ← renders a real <a> or, for a placeholder, plain text (section 3.2)
     ├── hooks/
-    │   ├── useActiveId.ts      ← one IntersectionObserver: active section (rail, menu) and active entry (Experience)
+    │   ├── SectionProgress.tsx ← context: section metrics as MotionValues, the shared scrollY, the current section (rail, menu)
+    │   ├── sectionProgress.ts  ← pure maths: sectionRange(), progressAt(), currentSectionAt() (unit-tested)
+    │   ├── useActiveId.ts      ← one IntersectionObserver: the active Experience entry only
     │   ├── useReveal.ts        ← adds data-revealed once an element is 30% visible
     │   ├── useFinePointer.ts   ← matchMedia("(hover: hover) and (pointer: fine)")
     │   └── HeroProgress.tsx    ← context: the hero's scroll progress p, plus heroGone (a sentinel)
@@ -380,16 +382,46 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - under reduced motion there are no transitions.
 
   Drawn as `Nav · 1440 · over content` and `Nav · 390 · over content`.
-- **The rail** (P4 (a) and (c)): one `<nav aria-label="Sections">` with six `<a>` items. Its centre is at `top: 44svh; translate: 0 -50%`, so it never meets the bar. Three states, all CSS: a class driven by `heroGone`, plus `:hover` and `:focus-within`.
+- **The rail** (P4 (a) and (c), and "The rail fills" in `design-system/claude.md`): one `<nav aria-label="Sections">` with six `<a href="#…">` items. Its centre is at `top: 42.4svh; translate: 0 -50%`, so it never meets the bar.
+  - **Each item** is a 44-tall link: the label, then a pill. The pill is a `span` track, 10 x 32, with a 1.5px border and radius 5px. Inside it sits the rod, an `m.span` 4 x 26 placed 3px in, radius 2, with `origin-top` and `style={{ scaleY }}`.
+  - **Colours:** day tone is track `ink-2` and rod `ink`; night tone is `night-ink-2` and `night-ink`. The tone switches at p 0.5 by class.
+  - **The pill is `aria-hidden`;** the label names the link.
+  - **Three layout states, all CSS:** a class driven by `heroGone`, plus `:hover` and `:focus-within`.
 
   | State | When | Look |
   | --- | --- | --- |
-  | Labelled | in the hero, until `heroGone` | as drawn in the hero frames; items' right edge 68px from the viewport edge; night or day tone from `tone` |
-  | Compact | `heroGone`, **and always without JS** | translated 44px right (items' right edge 24px from the viewport edge, 45px clear of the content column at 1440); labels at `opacity: 0`, still in the accessibility tree (never `display: none` or `visibility: hidden`); each item a 44 x 36 link with its tick 8px in from the right; ticks `ink-2` 3 x 16, active `ink` 3 x 28 (not `rule-strong` or `accent`, which fail 3:1 over content) |
-  | Expanded | compact plus `:hover` or `:focus-within` | a `paper` panel with a 1px `rule` border, `rounded-control` and `p-xs`; labels at full opacity in the `Rail item` day states (active `ink` at weight 600); the ticks don't move, the panel grows left over the content; no shadow |
+  | Labelled | in the hero, until `heroGone` | as drawn in the hero frames; items' right edge 68px from the viewport edge (pills at viewport − 86 to − 76); night or day tone from `tone` |
+  | Compact | `heroGone`, **and always without JS** | translated 44px right, no vertical move (items' right edge 24px from the viewport edge, pills at viewport − 42 to − 32, 38px clear of the content column at 1440); labels at `opacity: 0`, still in the accessibility tree (never `display: none` or `visibility: hidden`); each item a 44 x 44 link with its pill 8px in from the right; day tone |
+  | Expanded | compact plus `:hover` or `:focus-within` | a `paper` panel with a 1px `rule` border, `rounded-control` and `p-xs`, its right edge at viewport − 16; labels at full opacity in the day states (current `ink` at 600); the pills don't move, the panel grows left over the content; no shadow |
 
-  - **Motion:** the fold fades the labels over `duration.fast` and translates over `duration.base` with `ease-out`; the tick colours change over `duration.fast`; expanding and collapsing fade over `duration.fast`. All of it is instant under reduced motion.
-  - **The active item** has `aria-current="true"` from `useActiveId`. It is marked by tick length and colour together.
+  - **Layout motion:** the fold fades the labels over `duration.fast` and translates over `duration.base` with `ease-out`; expanding and collapsing fade over `duration.fast`. These are CSS transitions, instant under reduced motion. The fills are a separate system (next bullet), and they still run under reduced motion.
+
+- **Section progress: the rail fills and the current section** (`SectionProgress` context and `sectionProgress.ts`).
+  - **One shared scroll source.** `SectionProgress` calls Motion's `useScroll()` once (window, no target) and shares its `scrollY`. Nothing else reads `window.scrollY`.
+  - **Metrics are measured, never read per frame.** `measure()` does the only layout reads. For each section element it records the document `top = rect.top + scrollY` and `bottom = rect.bottom + scrollY`, plus `max = scrollHeight − innerHeight`, then writes `[a, b] = sectionRange(top, bottom, max)` into two `MotionValue`s per section. `measure()` runs:
+    - in a `useLayoutEffect` on mount;
+    - from one `ResizeObserver` on `<main>`, which catches content height changes from fonts, images and width changes;
+    - on window `resize`, because a viewport height change moves `max` without resizing `<main>`;
+    - after `document.fonts.ready`;
+    - on window `load`.
+
+    These are 12 reads in all, batched into one function, run only on those events, and never inside a scroll handler.
+  - **The pure maths** live in `sectionProgress.ts`, with no DOM, so they are unit-tested:
+    - `sectionRange(top, bottom, max)` returns `a = clamp(top − 72, 0, max)` and `b = clamp(bottom − 72, 0, max)`. The 72 is the nav height, the trigger line;
+    - `progressAt(y, a, b)` is 0 while `y ≤ a`, 1 once `y ≥ b`, and linear in between. When `a = b`, it is 0 below `b` and 1 at `b`. This guard is why the build doesn't use `useTransform`'s range form, which would divide by zero;
+    - `currentSectionAt(y, ranges)` is the last section whose `a ≤ y` (Hello by default).
+  - **Fills without re-renders.** Each pill's `scaleY` is `useTransform([scrollY, aMV, bMV], ([y, a, b]) => progressAt(y, a, b))`. It recomputes when the scroll moves or when a re-measure changes `a` or `b`. Motion writes the transform straight to the element, so a scroll frame triggers no React render and no layout read.
+  - **Hello's pill** reads the hero's `p` from `HeroProgress` instead (`scaleY = p`), because it fills over the 160svh scrub and is full at dawn. Under reduced motion there is no scrub, `Hero` provides a constant 0, and Hello's pill falls back to the general rule with its own measured range.
+  - **The current section** is computed from the same metrics in `useMotionValueEvent(scrollY, "change", …)` and in `measure()`. It goes into React state **only when the id changes,** which is at most six renders across the whole page. It drives:
+    - the rail's `aria-current="location"` and the current label style;
+    - the menu sheet's current link (§6).
+
+    This replaces the IntersectionObserver for sections. `useActiveId` stays only for the Experience entry, whose rule (an entry's middle crossing the viewport's middle) is a different one.
+  - **Clicks are native anchors.** Every section has `scroll-margin-top: 72px`, and `html { scroll-behavior: smooth }` is set only inside `@media (prefers-reduced-motion: no-preference)`. A jump lands the section's top on the trigger line. The fills follow `scrollY` all the way there, so they end full through the clicked section, which shows empty and current. There is no click handler and no JS scroll call.
+    - Hello's link is `#hello`, so it scrolls to the top.
+    - Contact may not reach the line; the jump stops at `max`, where every pill is full because of the clamp.
+  - **Without JS:** the server render runs with `scrollY` and `p` at 0, so every rod is in the HTML as `scaleY(0)`, the empty pills. The links still jump.
+  - **At every width:** the rail is in the HTML at every width and hidden by CSS below 1024. That keeps server and client markup identical. Its six fills cost six transform writes per scroll frame even while hidden, which is negligible. The mobile menu takes its current link from the same context.
 - **`will-change`:** blurred layers get `will-change: transform, opacity` only while the hero is on screen (a class driven by `heroGone`).
 
 ### 5.5 Other sections
@@ -398,7 +430,8 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | --- | --- | --- |
 | Hero page-load entrance | CSS `@keyframes` under `html.js`, `animation-delay: calc(var(--i) * 80ms)`, `fill-mode: both` | runs before hydration, so there's no flash, and it ends visible even if React fails |
 | About kinetic lines, Skills reveal, Experience entry fade | `useReveal`, in an effect after hydration, arms only the elements that are below the fold (`data-reveal-armed`), which CSS hides; it sets `data-revealed` once one is 30% visible, and a CSS transition plays the motion, with `--i` per line or row for the stagger. Elements already on screen at load are never armed. The line and row masks are `overflow: clip` wrappers | no motion/react code; the prerendered HTML is the finished state; if hydration fails, nothing is ever hidden |
-| Experience active entry and tick | `useActiveId(entries, "-50% 0px -50% 0px")`; the tick is a CSS `transform` transition (320ms `ease-out`); company colour by class | the same hook drives the rail and menu `aria-current` |
+| Experience active entry and tick | `useActiveId(entries, "-50% 0px -50% 0px")`; the tick is a CSS `transform` transition (320ms `ease-out`); company colour by class | the entry rule (its middle at the viewport middle) differs from the sections' 72px trigger line, so it keeps its own hook |
+| Rail fills | `SectionProgress` (§5.4): metrics measured on resize and load, fills as `useTransform` over the shared `scrollY` (Hello over `p`) | scroll-linked and linear; no per-frame layout read or React render; still runs under reduced motion, because it shows state |
 | Experience sticky index (desktop) and sticky heads (mobile) | `position: sticky` only | layout, not motion, so it stays under reduced motion |
 | Projects logo plate | `useFinePointer` gates it; fade and scale by CSS; horizontal follow is a motion value updated in `useAnimationFrame` with a lerp of 0.15; the band clamp is a pure function in `plate.ts` (unit-tested), measured from the name's `Range.getClientRects()` | the only pointer-driven effect; it does nothing on touch or keyboard, as specified |
 | Footer owl landing | `useScroll({ target: contact, offset: ["end end", …] })` over the last 30svh, with `useTransform` to y and opacity | scroll-linked, like the hero |
@@ -423,7 +456,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 - **Under reduced motion with JS,** `Hero` passes a constant `motionValue(0)` instead of the scroll progress, so no layer moves, and tone comes from `heroGone`. The menu sheet appears at once, the Experience tick jumps, the plate appears fixed with no follow, scale or nudge, and "Back to the night sky" jumps.
 - **Without JS:**
   - the nav is `position: absolute`, so it scrolls away with the hero instead of sitting in night tone on paper;
-  - the rail shows in its compact state (P4 (a)). Its links are plain anchors, and its expand is pure CSS (`:hover`, `:focus-within`), so it works without JS; only `aria-current` needs JS;
+  - the rail shows in its compact state, with empty pills (P4 (a)). Its links are plain anchors, and its expand is pure CSS (`:hover`, `:focus-within`), so it works without JS; only the fills and `aria-current` need JS;
   - the menu button is hidden, because the dialog needs JS;
   - the hero actions and every section stay plain HTML with working anchors;
   - every word of content is present and visible.
@@ -466,8 +499,14 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - on close, focus goes back to the menu button, explicitly, not left to the browser;
   - page scroll is locked with `html:has(dialog[open]) { overflow: hidden }`;
   - a link closes the dialog first, then scrolls to its section;
-  - the current section's link has `aria-current="true"` and is marked by its label colour and tick height, not by the accent alone.
-- **Rail:** links with `aria-current="true"` on the active section, from `useActiveId`. When compact, the labels are transparent but still name the links. Focusing a link expands the panel (`:focus-within`), so a keyboard user sees the label they're on. Each target is 44 x 36.
+  - the current section's link has `aria-current="location"`, the same value as the rail, from `SectionProgress`. It is marked by its label colour and tick height, not by the accent alone. The `Menu link` component spec says `"true"`; the build uses `"location"` for both, because both mark where the reader is on the page.
+- **Rail:**
+  - **Links:** six native `<a href="#…">`, with `aria-current="location"` on the current section, from `SectionProgress` (§5.4).
+  - **Pills:** `aria-hidden`, because the progress is a visual aid. The current section is what assistive tech gets; no `role="progressbar"` per pill, which would add six live widgets to every scroll.
+  - **Compact state:** the labels are transparent but still name the links.
+  - **Focus:** focusing a link expands the panel (`:focus-within`), so a keyboard user sees the label they're on. The focus ring wraps the whole 44-tall item, with radius `radius-tag`.
+  - **Targets:** 44 x 44 when compact.
+  - **Forced colours:** the pill gets `forced-color-adjust: none`, so its rod and track keep their token colours instead of being flattened to the canvas colour.
 - **Focus:** a 2px ring with a 2px offset, instant. It uses `focus` on light surfaces and `focus-on-dark` on the night hero, following the tone class. Use `:focus-visible`.
 - **Targets:** the menu and close buttons are 44 x 44; buttons are 48 tall; contact rows are at least 61 tall on mobile.
 - **Contrast:** the token pairs are checked by the build script. The hero's 4% tone-switch dip is accepted by the user (2026-12-09). QA re-measures the built hero at the four keyframes (plan task 12).
@@ -516,7 +555,13 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 - `content.test.ts`: section 3.3;
 - `tracks.test.ts`: section 5.3;
 - `plate.test.ts`: the plate clamp band, including the "too narrow, don't show" case;
-- `useActiveId`: with a mocked IntersectionObserver, the right id wins;
+- `useActiveId`: with a mocked IntersectionObserver, the right Experience entry wins;
+- `sectionProgress.test.ts` (the rail maths, no DOM):
+  - `sectionRange` clamps to 0 and to `max`;
+  - `progressAt` gives 0 at and below `a`, 1 at and above `b`, 0.5 at the midpoint, and handles `a = b` (0 below, 1 at);
+  - **a fixture page whose last two sections can't reach the trigger line** (Contact, and Projects too, shorter than the viewport minus 72) has every section at progress 1 when `y = max`;
+  - a page that ends exactly on a boundary has no section stuck at 0.99;
+  - `currentSectionAt` gives Hello at `y = 0`, the clicked section when `y = a` exactly, and Contact at `y = max`;
 - `ContentLink`: a placeholder renders no `<a>`; a real URL renders `<a>` with `rel="noopener noreferrer"` when it opens a new tab;
 - `csp.test.ts`: the SHA-256 of the inline script in `app/index.html` appears in the CSP in `app/vercel.json`;
 - `App` render: exactly one `h1`, six sections with the expected ids, and no text missing from `constants.json`;
@@ -533,11 +578,12 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Spec | Checks |
 | --- | --- |
 | `page.spec.ts` | no console errors or warnings (hydration mismatches included); one `h1`; landmarks present; every `#anchor` resolves to an id; no horizontal overflow at any width; placeholders render as text, not links |
-| `hero.spec.ts` | scrolls the track to p 0, 0.35, 0.5, 0.7 and 1 (`scrollTo(trackTop + p * (trackHeight - innerHeight))`, then waits two animation frames); saves screenshots to compare by eye with `docs/designs/light/hero-*.png`. No pixel diff against pen.dev exports, which won't match a browser render. Also checks that the nav, rail and menu button switch tone at 0.5; that past the hero the nav fills and the rail folds to ticks that don't overlap the content column at 1024 and 1440; and that the rail expands on hover and on focus |
+| `hero.spec.ts` | scrolls the track to p 0, 0.35, 0.5, 0.7 and 1 (`scrollTo(trackTop + p * (trackHeight - innerHeight))`, then waits two animation frames); saves screenshots to compare by eye with `docs/designs/light/hero-*.png`. No pixel diff against pen.dev exports, which won't match a browser render. Also checks that the nav, rail and menu button switch tone at 0.5; that past the hero the nav fills and the rail folds to pills that don't overlap the content column at 1024 and 1440; and that the rail expands on hover and on focus |
 | `menu.spec.ts` | at 390: open, focus on the first link, Tab stays inside, Esc closes and focus returns to the button; a link closes the menu and lands on its section; the page doesn't scroll while the menu is open |
 | `a11y.spec.ts` | `@axe-core/playwright` with no serious or critical violations, at 390 and 1440, at p 0 and below the hero; the skip link is the first Tab stop and moves focus to `#main` |
-| `reduced.spec.ts` | the hero track is 100svh; scrolling doesn't change any layer's computed transform or opacity; the menu opens with no transition; the content is fully visible |
-| `no-js.spec.ts` | every section heading and every content string is visible (opacity 1); the hero is 100svh; the menu button is hidden; the rail is compact and expands on keyboard focus; the anchors work |
+| `rail.spec.ts` (1440 and 1024) | for each of About, Skills, Experience and Projects, clicking its rail link and waiting for the scroll to settle (two equal `scrollY` reads a frame apart) leaves the section's top at 72px ± 1 from the viewport top; the earlier pills read `scaleY` 1 (from the computed transform matrix), the clicked pill reads 0 and has `aria-current="location"`, and the later pills read 0. Scrolling to the bottom leaves every pill at 1 with Contact current. Clicking Contact makes Contact current, and if the jump stopped at `max`, every pill is 1. Clicking Hello returns to the top with every pill at 0. Midway through a section, its pill is between 0 and 1 and matches `progressAt` within 0.02. Over the hero, Hello's pill matches the scrub progress at p 0.35 and 0.7. After a resize from 1440 to 1024, a click still lands right, which shows the metrics re-measure |
+| `reduced.spec.ts` | the hero track is 100svh; scrolling doesn't change any layer's computed transform or opacity; the menu opens with no transition; the content is fully visible; **the rail:** `html`'s computed `scroll-behavior` is `auto`, a rail click lands at its final `scrollY` on the next frame (an instant jump, no animation), and the fills still follow the scroll, with Hello on the 72px rule |
+| `no-js.spec.ts` | every section heading and every content string is visible (opacity 1); the hero is 100svh; the menu button is hidden; the rail is compact with every pill at `scaleY(0)`, and expands on keyboard focus; clicking each rail link changes the URL hash and puts its section's top at 72px (Contact: the page bottom) |
 
 **Manual checks** live in `docs/testing.md` (qa-tester): Lighthouse budgets, hero contrast at the keyframes, a 1440 x 760 laptop viewport (the moon under the nav), the tablet hero at 768 and 1024, and keyboard-only use. Hallmark's `sloplint.mjs` and the taste inspector are re-run on the built page (learnings: run the linters on the built site in Phase 4; use Playwright's Chromium, not the Edge stub).
 
@@ -619,7 +665,8 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | A hydration mismatch makes the scene jump | no `window` or `matchMedia` reads during render (only in effects); both scenes in the HTML; `page.spec.ts` fails on hydration warnings |
 | Hero performance on phones (about 25 composited layers, blurred, per scene) | blur is static; only opacity and transform animate; `will-change` only on screen; measure on a real mid-range phone in Phase 5; if it drops frames, merge static layers first |
 | Tablet and short-laptop hero crops (not drawn) | the scene box rules in section 5.1; screenshots at 768x1024, 1024x768 and 1440x760 go to ui-designer for review |
-| The desktop rail overlapping the content column past the hero | **resolved** by P4 (a): it folds to ticks in the gutter (§5.4). QA checks that it clears the content at 1024 and 1440 |
+| The desktop rail overlapping the content column past the hero | **resolved** by P4 (a): it folds to its pills in the gutter (§5.4). QA checks that it clears the content at 1024 and 1440 |
+| Rail fills drift from the real page: stale metrics after late font or image loads, or after viewport changes | re-measure on `ResizeObserver(<main>)`, `resize`, `document.fonts.ready` and `load` (§5.4); the `max` clamp unit test; `rail.spec.ts` re-checks after a resize |
 | React fails to hydrate and content stays hidden | reveal hides need `data-reveal-armed`, which only a hydrated effect sets; the CSS hero entrance always ends visible; `page.spec.ts` catches hydration errors |
 | Placeholders reach production | the launch-gate test (`LAUNCH=1`) in Phase 5 |
 | Personal data: the CV PDF can carry metadata (author, address), and a WhatsApp link publishes a phone number | the user approves each before it ships; strip the PDF metadata |
@@ -645,7 +692,8 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Native `<dialog>` for the menu | built-in inertness, Esc and top layer; less code than a focus-trap library |
 | Fonts from `@fontsource-variable/*`, with our own `@font-face` | self-hosted, no CDN; family names match the tokens; latin only |
 | Mobile layout below 1024 (`lg`), desktop at 1024 and up | the sticky Experience diptych and the rail need the width; tablet is not drawn |
-| Past the hero, the rail folds to ticks in the gutter and expands on hover or focus; the nav takes a 72px paper bar at every width (ui-designer, P4, 2026-12-09) | keeps desktop section navigation without reflowing three sections; one bar rule at all widths; the compact rail works without JS |
+| The rail as a scroll-progress bar (user decision, 2026-12-09): metrics measured on resize and load into MotionValues, fills via `useTransform` over one shared `scrollY`, Hello over the hero's `p`; the current section from the same metrics, replacing the IntersectionObserver for sections | no per-frame layout read and no per-frame React render; the fill and `aria-current` can never disagree; native anchors mean no click code |
+| Past the hero, the rail folds to its pills in the gutter and expands on hover or focus; the nav takes a 72px paper bar at every width (ui-designer, P4, 2026-12-09) | keeps desktop section navigation without reflowing three sections; one bar rule at all widths; the compact rail works without JS |
 | `VERCEL_PROJECT_PRODUCTION_URL` for canonical, OG and the sitemap | no invented domain; local builds stay valid |
 
 ## 13. Open items
