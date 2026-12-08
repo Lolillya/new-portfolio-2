@@ -2191,7 +2191,7 @@
                       "fill": "$ink",
                       "textGrowth": "fixed-width",
                       "width": "fill_container",
-                      "content": "Software engineer building web and native apps with React, React Native, Node.js and .NET.",
+                      "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                       "lineHeight": 1.45,
                       "fontFamily": "$font-body",
                       "fontSize": "$text-lede",
@@ -2573,7 +2573,7 @@
                               "id": "ZA6cG",
                               "name": "Skill Name",
                               "fill": "$ink",
-                              "content": "React.js",
+                              "content": "React",
                               "fontFamily": "$font-body",
                               "fontSize": "$text-body",
                               "fontWeight": "normal"
@@ -2619,7 +2619,7 @@
                       "fill": "$muted",
                       "textGrowth": "fixed-width",
                       "width": 760,
-                      "content": "Primary is the sun: accent fill, ink text. The link button is text with an underline. 48px tall. Focus ring is 2px, offset 2px, instant (drawn here as an outer stroke).",
+                      "content": "Primary is the accent fill with ink text. The link button is text with an underline; it also sets the nav CV link. 48px tall. Focus ring is 2px, offset 2px, instant (drawn here as an outer stroke).",
                       "fontFamily": "$font-body",
                       "fontSize": "$text-small",
                       "fontWeight": "normal"
@@ -3574,7 +3574,7 @@
                       "fill": "$muted",
                       "textGrowth": "fixed-width",
                       "width": 760,
-                      "content": "One row per project, full container width. Hover: paper-2 fill, the name nudges 8px right, the logo plate appears at the pointer. Focus: 2px ink ring, and the plate appears beside the name. The whole row is one link.",
+                      "content": "One row per project, full container width. Static content: not a link, no focus state. Hover (fine pointer only): paper-2 fill, the name nudges 8px right, the logo plate appears at the pointer. Keyboard and touch read the row as plain content.",
                       "fontFamily": "$font-body",
                       "fontSize": "$text-small",
                       "fontWeight": "normal"
@@ -3593,8 +3593,7 @@
                           "reusable": {
                             "state": [
                               "default",
-                              "hover",
-                              "focus"
+                              "hover"
                             ]
                           },
                           "layout": "vertical",
@@ -3633,7 +3632,7 @@
                                       "fill": "$ink",
                                       "textGrowth": "fixed-width",
                                       "width": "fill_container",
-                                      "content": "Prince School Supplies Inventory System",
+                                      "content": "Prince Educational Supplies Inventory System",
                                       "lineHeight": 1.1,
                                       "fontFamily": "$font-display",
                                       "fontSize": "$text-title",
@@ -3778,7 +3777,7 @@
                                       "fill": "$ink",
                                       "textGrowth": "fixed-width",
                                       "width": "fill_container",
-                                      "content": "Prince School Supplies Inventory System",
+                                      "content": "Prince Educational Supplies Inventory System",
                                       "lineHeight": 1.1,
                                       "fontFamily": "$font-display",
                                       "fontSize": "$text-title",
@@ -3867,148 +3866,6 @@
                                             },
                                             {
                                               "id": "Zqodx",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Prisma ORM"
-                                                }
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "uxZIL",
-                              "name": "Row focus",
-                              "reusable": {
-                                "state": "focus"
-                              },
-                              "width": 1180,
-                              "stroke": "$focus",
-                              "strokeWidth": 2,
-                              "strokeAlignment": "inner",
-                              "gap": "$space-3xl",
-                              "padding": [
-                                "$space-4xl",
-                                "$space-lg"
-                              ],
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "WWOYT",
-                                  "name": "Name Column",
-                                  "width": 560,
-                                  "padding": [
-                                    0,
-                                    0,
-                                    0,
-                                    "$space-xs"
-                                  ],
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "xa4mk",
-                                      "name": "Project Name",
-                                      "fill": "$ink",
-                                      "textGrowth": "fixed-width",
-                                      "width": "fill_container",
-                                      "content": "Prince School Supplies Inventory System",
-                                      "lineHeight": 1.1,
-                                      "fontFamily": "$font-display",
-                                      "fontSize": "$text-title",
-                                      "fontWeight": "500",
-                                      "letterSpacing": -0.5
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "frame",
-                                  "id": "zZ1GS",
-                                  "name": "Detail Column",
-                                  "width": "fill_container",
-                                  "layout": "vertical",
-                                  "gap": "$space-md",
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "jFt3c",
-                                      "name": "Project Desc",
-                                      "fill": "$ink-2",
-                                      "textGrowth": "fixed-width",
-                                      "width": "fill_container",
-                                      "content": "Replaced manual processes with invoice tracking, supplier stock levels and analytics.",
-                                      "lineHeight": 1.55,
-                                      "fontFamily": "$font-body",
-                                      "fontSize": "$text-body",
-                                      "fontWeight": "normal"
-                                    },
-                                    {
-                                      "type": "frame",
-                                      "id": "vYvk7",
-                                      "name": "Row Tags",
-                                      "layout": "vertical",
-                                      "gap": "$space-xs",
-                                      "children": [
-                                        {
-                                          "type": "frame",
-                                          "id": "G7B8n",
-                                          "name": "Tag Line",
-                                          "gap": "$space-xs",
-                                          "children": [
-                                            {
-                                              "id": "yyPSx",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Next.js"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "Y9xFit",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "Tailwind CSS"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "dZtSY",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "TypeScript"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "yUY2h",
-                                              "type": "ref",
-                                              "ref": "dRxds",
-                                              "name": "Tag",
-                                              "descendants": {
-                                                "sZ9iX": {
-                                                  "content": "PostgreSQL"
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "hvXf5",
                                               "type": "ref",
                                               "ref": "dRxds",
                                               "name": "Tag",
@@ -4672,6 +4529,22 @@
                   "height": 900
                 },
                 {
+                  "id": "MeDyT",
+                  "type": "ref",
+                  "ref": "Nt6CL",
+                  "name": "Owl Rim",
+                  "x": 954,
+                  "y": 166,
+                  "width": 221,
+                  "height": 387,
+                  "fill": "$moon",
+                  "opacity": 0.45,
+                  "effect": {
+                    "type": "blur",
+                    "radius": 3
+                  }
+                },
+                {
                   "id": "mTgSO",
                   "type": "ref",
                   "ref": "Nt6CL",
@@ -4698,6 +4571,80 @@
                   "fill": "$tree-near",
                   "width": 1440,
                   "height": 900
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Le08v",
+                  "x": -80,
+                  "y": 250,
+                  "name": "Edge Fog L",
+                  "opacity": 0,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 270,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "$fog-dawn",
+                        "position": 0
+                      },
+                      {
+                        "color": "$fog-dawn",
+                        "position": 0.25
+                      },
+                      {
+                        "color": "$fog-dawn-0",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 240,
+                  "height": 650,
+                  "effect": {
+                    "type": "blur",
+                    "radius": 24
+                  }
+                },
+                {
+                  "type": "rectangle",
+                  "id": "MpfAL",
+                  "x": 1280,
+                  "y": 230,
+                  "name": "Edge Fog R",
+                  "opacity": 0,
+                  "fill": {
+                    "type": "gradient",
+                    "gradientType": "linear",
+                    "enabled": true,
+                    "rotation": 90,
+                    "size": {
+                      "height": 1
+                    },
+                    "colors": [
+                      {
+                        "color": "$fog-dawn",
+                        "position": 0
+                      },
+                      {
+                        "color": "$fog-dawn",
+                        "position": 0.25
+                      },
+                      {
+                        "color": "$fog-dawn-0",
+                        "position": 1
+                      }
+                    ]
+                  },
+                  "width": 240,
+                  "height": 670,
+                  "effect": {
+                    "type": "blur",
+                    "radius": 24
+                  }
                 },
                 {
                   "type": "rectangle",
@@ -4975,7 +4922,7 @@
                       "fill": "$night-ink-2",
                       "textGrowth": "fixed-width",
                       "width": 500,
-                      "content": "Software engineer building web and native apps with React, React Native, Node.js and .NET.",
+                      "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                       "lineHeight": 1.45,
                       "fontFamily": "$font-body",
                       "fontSize": "$text-lede",
@@ -5022,6 +4969,25 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "id": "v6ts4l",
+                  "type": "ref",
+                  "ref": "WUfCS",
+                  "name": "Nav CV",
+                  "layoutPosition": "absolute",
+                  "x": 1330,
+                  "y": 28,
+                  "variant": {
+                    "kind": "link",
+                    "state": "default"
+                  },
+                  "descendants": {
+                    "y0f38G": {
+                      "content": "CV",
+                      "fill": "$night-ink"
+                    }
+                  }
                 }
               ]
             },
@@ -5192,7 +5158,29 @@
                                       "fillRule": "nonzero"
                                     },
                                     "ZA6cG": {
-                                      "content": "React.js"
+                                      "content": "React"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "Mc2RH",
+                                  "type": "ref",
+                                  "ref": "tly9l",
+                                  "name": "Skill Row",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "Vjn8w": {
+                                      "geometry": "M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z",
+                                      "viewBox": [
+                                        0,
+                                        0,
+                                        24,
+                                        24
+                                      ],
+                                      "fillRule": "nonzero"
+                                    },
+                                    "ZA6cG": {
+                                      "content": "React Native"
                                     }
                                   }
                                 },
@@ -5743,7 +5731,7 @@
                                   "fill": "$ink",
                                   "textGrowth": "fixed-width",
                                   "width": "fill_container",
-                                  "content": "React Native, Expo",
+                                  "content": "Expo",
                                   "fontFamily": "$font-body",
                                   "fontSize": "$text-body",
                                   "fontWeight": "normal"
@@ -7286,11 +7274,11 @@
                       "variant": {
                         "state": "default"
                       },
-                      "name": "Row Prince School Supplies Inventory System",
+                      "name": "Row Prince Educational Supplies Inventory System",
                       "width": "fill_container",
                       "descendants": {
                         "nbAEN": {
-                          "content": "Prince School Supplies Inventory System"
+                          "content": "Prince Educational Supplies Inventory System"
                         },
                         "UsLns": {
                           "content": "Replaced manual processes with invoice tracking, supplier stock levels and analytics."
@@ -7858,6 +7846,45 @@
                               "fontWeight": "normal"
                             }
                           ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "h1EcTs",
+                          "name": "Link CV",
+                          "width": "fill_container",
+                          "stroke": "$rule-strong",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "padding": [
+                            "$space-lg",
+                            0
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "d0tkG",
+                              "name": "Link Label",
+                              "fill": "$ink",
+                              "content": "Download CV",
+                              "fontFamily": "$font-display",
+                              "fontSize": "$text-title",
+                              "fontWeight": "500",
+                              "letterSpacing": -0.5
+                            },
+                            {
+                              "type": "text",
+                              "id": "HewFh",
+                              "name": "Link URL Placeholder",
+                              "fill": "$ink-2",
+                              "content": "[CV link to confirm]",
+                              "fontFamily": "$font-body",
+                              "fontSize": "$text-small",
+                              "fontWeight": "normal"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -7913,7 +7940,7 @@
                           "id": "sX3L7",
                           "name": "Copyright",
                           "fill": "$ink",
-                          "content": "© 2025 ir1ya",
+                          "content": "© 2026 ir1ya",
                           "fontFamily": "$font-body",
                           "fontSize": "$text-small",
                           "fontWeight": "normal"
@@ -8618,6 +8645,22 @@
                           "height": 900
                         },
                         {
+                          "id": "YWTwg",
+                          "type": "ref",
+                          "ref": "Nt6CL",
+                          "name": "Owl Rim",
+                          "x": 954,
+                          "y": 166,
+                          "width": 221,
+                          "height": 387,
+                          "fill": "$moon",
+                          "opacity": 0.45,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 3
+                          }
+                        },
+                        {
                           "id": "K3fiMU",
                           "type": "ref",
                           "ref": "Nt6CL",
@@ -8644,6 +8687,80 @@
                           "fill": "$tree-near",
                           "width": 1440,
                           "height": 900
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "V3ykSW",
+                          "x": -80,
+                          "y": 250,
+                          "name": "Edge Fog L",
+                          "opacity": 0,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 270,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0
+                              },
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0.25
+                              },
+                              {
+                                "color": "$fog-dawn-0",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 650,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 24
+                          }
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "tXlL5",
+                          "x": 1280,
+                          "y": 230,
+                          "name": "Edge Fog R",
+                          "opacity": 0,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 90,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0
+                              },
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0.25
+                              },
+                              {
+                                "color": "$fog-dawn-0",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 670,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 24
+                          }
                         },
                         {
                           "type": "rectangle",
@@ -8921,7 +9038,7 @@
                               "fill": "$night-ink-2",
                               "textGrowth": "fixed-width",
                               "width": 500,
-                              "content": "Software engineer building web and native apps with React, React Native, Node.js and .NET.",
+                              "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                               "lineHeight": 1.45,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-lede",
@@ -8968,6 +9085,25 @@
                               ]
                             }
                           ]
+                        },
+                        {
+                          "id": "t2VRJ",
+                          "type": "ref",
+                          "ref": "WUfCS",
+                          "name": "Nav CV",
+                          "layoutPosition": "absolute",
+                          "x": 1330,
+                          "y": 28,
+                          "variant": {
+                            "kind": "link",
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "y0f38G": {
+                              "content": "CV",
+                              "fill": "$night-ink"
+                            }
+                          }
                         }
                       ]
                     }
@@ -9618,6 +9754,22 @@
                           "height": 900
                         },
                         {
+                          "id": "qIPlU",
+                          "type": "ref",
+                          "ref": "Nt6CL",
+                          "name": "Owl Rim",
+                          "x": 954,
+                          "y": 166,
+                          "width": 221,
+                          "height": 387,
+                          "fill": "$moon",
+                          "opacity": 0.3,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 3
+                          }
+                        },
+                        {
                           "id": "a6SCG",
                           "type": "ref",
                           "ref": "Nt6CL",
@@ -9644,6 +9796,80 @@
                           "fill": "$tree-near",
                           "width": 1440,
                           "height": 900
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "h81aLh",
+                          "x": -80,
+                          "y": 250,
+                          "name": "Edge Fog L",
+                          "opacity": 0,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 270,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0
+                              },
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0.25
+                              },
+                              {
+                                "color": "$fog-dawn-0",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 650,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 24
+                          }
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "XXBUZ",
+                          "x": 1280,
+                          "y": 230,
+                          "name": "Edge Fog R",
+                          "opacity": 0,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 90,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0
+                              },
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0.25
+                              },
+                              {
+                                "color": "$fog-dawn-0",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 670,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 24
+                          }
                         },
                         {
                           "type": "rectangle",
@@ -9921,7 +10147,7 @@
                               "fill": "$night-ink-2",
                               "textGrowth": "fixed-width",
                               "width": 500,
-                              "content": "Software engineer building web and native apps with React, React Native, Node.js and .NET.",
+                              "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                               "lineHeight": 1.45,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-lede",
@@ -9968,6 +10194,25 @@
                               ]
                             }
                           ]
+                        },
+                        {
+                          "id": "bzARb",
+                          "type": "ref",
+                          "ref": "WUfCS",
+                          "name": "Nav CV",
+                          "layoutPosition": "absolute",
+                          "x": 1330,
+                          "y": 28,
+                          "variant": {
+                            "kind": "link",
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "y0f38G": {
+                              "content": "CV",
+                              "fill": "$night-ink"
+                            }
+                          }
                         }
                       ]
                     }
@@ -10627,6 +10872,22 @@
                           "height": 900
                         },
                         {
+                          "id": "witnU",
+                          "type": "ref",
+                          "ref": "Nt6CL",
+                          "name": "Owl Rim",
+                          "x": 954,
+                          "y": 166,
+                          "width": 221,
+                          "height": 387,
+                          "fill": "$moon",
+                          "opacity": 0,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 3
+                          }
+                        },
+                        {
                           "id": "lbj5X",
                           "type": "ref",
                           "ref": "Nt6CL",
@@ -10653,6 +10914,80 @@
                           "fill": "$tree-near",
                           "width": 1440,
                           "height": 900
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "gITDq",
+                          "x": -80,
+                          "y": 250,
+                          "name": "Edge Fog L",
+                          "opacity": 0.55,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 270,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0
+                              },
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0.25
+                              },
+                              {
+                                "color": "$fog-dawn-0",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 650,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 24
+                          }
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "ODnd5",
+                          "x": 1280,
+                          "y": 230,
+                          "name": "Edge Fog R",
+                          "opacity": 0.55,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 90,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0
+                              },
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0.25
+                              },
+                              {
+                                "color": "$fog-dawn-0",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 670,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 24
+                          }
                         },
                         {
                           "type": "rectangle",
@@ -10930,7 +11265,7 @@
                               "fill": "$ink-2",
                               "textGrowth": "fixed-width",
                               "width": 500,
-                              "content": "Software engineer building web and native apps with React, React Native, Node.js and .NET.",
+                              "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                               "lineHeight": 1.45,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-lede",
@@ -10977,6 +11312,25 @@
                               ]
                             }
                           ]
+                        },
+                        {
+                          "id": "Ardw8",
+                          "type": "ref",
+                          "ref": "WUfCS",
+                          "name": "Nav CV",
+                          "layoutPosition": "absolute",
+                          "x": 1330,
+                          "y": 28,
+                          "variant": {
+                            "kind": "link",
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "y0f38G": {
+                              "content": "CV",
+                              "fill": "$ink"
+                            }
+                          }
                         }
                       ]
                     }
@@ -11627,6 +11981,22 @@
                           "height": 900
                         },
                         {
+                          "id": "KxgG8",
+                          "type": "ref",
+                          "ref": "Nt6CL",
+                          "name": "Owl Rim",
+                          "x": 954,
+                          "y": 166,
+                          "width": 221,
+                          "height": 387,
+                          "fill": "$moon",
+                          "opacity": 0,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 3
+                          }
+                        },
+                        {
                           "id": "eiHj1",
                           "type": "ref",
                           "ref": "Nt6CL",
@@ -11723,6 +12093,80 @@
                           "fill": "$tree-near",
                           "width": 1440,
                           "height": 900
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "woZ6o",
+                          "x": -80,
+                          "y": 250,
+                          "name": "Edge Fog L",
+                          "opacity": 0.8,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 270,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0
+                              },
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0.25
+                              },
+                              {
+                                "color": "$fog-dawn-0",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 650,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 24
+                          }
+                        },
+                        {
+                          "type": "rectangle",
+                          "id": "JErlB",
+                          "x": 1280,
+                          "y": 230,
+                          "name": "Edge Fog R",
+                          "opacity": 0.8,
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 90,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0
+                              },
+                              {
+                                "color": "$fog-dawn",
+                                "position": 0.25
+                              },
+                              {
+                                "color": "$fog-dawn-0",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 240,
+                          "height": 670,
+                          "effect": {
+                            "type": "blur",
+                            "radius": 24
+                          }
                         },
                         {
                           "type": "rectangle",
@@ -11999,7 +12443,7 @@
                               "fill": "$ink-2",
                               "textGrowth": "fixed-width",
                               "width": 500,
-                              "content": "Software engineer building web and native apps with React, React Native, Node.js and .NET.",
+                              "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                               "lineHeight": 1.45,
                               "fontFamily": "$font-body",
                               "fontSize": "$text-lede",
@@ -12046,6 +12490,25 @@
                               ]
                             }
                           ]
+                        },
+                        {
+                          "id": "q3Ltf",
+                          "type": "ref",
+                          "ref": "WUfCS",
+                          "name": "Nav CV",
+                          "layoutPosition": "absolute",
+                          "x": 1330,
+                          "y": 28,
+                          "variant": {
+                            "kind": "link",
+                            "state": "default"
+                          },
+                          "descendants": {
+                            "y0f38G": {
+                              "content": "CV",
+                              "fill": "$ink"
+                            }
+                          }
                         }
                       ]
                     }
@@ -12653,6 +13116,22 @@
                       "height": 844
                     },
                     {
+                      "id": "Z08nGz",
+                      "type": "ref",
+                      "ref": "Nt6CL",
+                      "name": "Owl Rim",
+                      "x": 216,
+                      "y": 153,
+                      "width": 146,
+                      "height": 255,
+                      "fill": "$moon",
+                      "opacity": 0.45,
+                      "effect": {
+                        "type": "blur",
+                        "radius": 3
+                      }
+                    },
+                    {
                       "id": "yO64c",
                       "type": "ref",
                       "ref": "Nt6CL",
@@ -12679,6 +13158,80 @@
                       "fill": "$tree-near",
                       "width": 390,
                       "height": 844
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "FzLs1",
+                      "x": -80,
+                      "y": 150,
+                      "name": "Edge Fog L",
+                      "opacity": 0,
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 270,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "$fog-dawn",
+                            "position": 0
+                          },
+                          {
+                            "color": "$fog-dawn",
+                            "position": 0.25
+                          },
+                          {
+                            "color": "$fog-dawn-0",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 150,
+                      "height": 694,
+                      "effect": {
+                        "type": "blur",
+                        "radius": 24
+                      }
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "luewI",
+                      "x": 320,
+                      "y": 150,
+                      "name": "Edge Fog R",
+                      "opacity": 0,
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 90,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "$fog-dawn",
+                            "position": 0
+                          },
+                          {
+                            "color": "$fog-dawn",
+                            "position": 0.25
+                          },
+                          {
+                            "color": "$fog-dawn-0",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 150,
+                      "height": 694,
+                      "effect": {
+                        "type": "blur",
+                        "radius": 24
+                      }
                     },
                     {
                       "type": "rectangle",
@@ -12870,7 +13423,7 @@
                       "type": "frame",
                       "id": "K18zTo",
                       "x": 20,
-                      "y": 535,
+                      "y": 548,
                       "name": "Hero Text",
                       "width": 350,
                       "layout": "vertical",
@@ -12897,7 +13450,7 @@
                           "fill": "$night-ink-2",
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
-                          "content": "Software engineer building web and native apps with React, React Native, Node.js and .NET.",
+                          "content": "Software engineer building web and native apps with React, Flutter, Node.js and .NET.",
                           "lineHeight": 1.5,
                           "fontFamily": "$font-body",
                           "fontSize": "$text-body",
@@ -13205,11 +13758,11 @@
     },
     "dawn-glow": {
       "type": "color",
-      "value": "#F2D9B8"
+      "value": "#F4C68C"
     },
     "dawn-glow-0": {
       "type": "color",
-      "value": "#F2D9B800"
+      "value": "#F4C68C00"
     },
     "fog-night": {
       "type": "color",
@@ -13221,11 +13774,11 @@
     },
     "fog-dawn": {
       "type": "color",
-      "value": "#D3D6D6"
+      "value": "#D8D5CF"
     },
     "fog-dawn-0": {
       "type": "color",
-      "value": "#D3D6D600"
+      "value": "#D8D5CF00"
     },
     "tree-1": {
       "type": "color",
