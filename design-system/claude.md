@@ -12,7 +12,7 @@ Status: **initial design, 2026-12-04, awaiting the user's review.** Light theme,
 - **Type: Besley over Hanken Grotesk.** Besley is a Clarendon serif; its bracketed serifs match the foot of the owl's "l". It sets the headline, section headings, company and project names and the wordmark, at weight 500 (400 for the About statement). Hanken Grotesk sets everything else. Two families, no monospace, no tracked capitals.
 - **Palette:** cool paper (`#F4F6F8`, never cream), night-navy ink, one accent: the sun (`#F2B53A`), used for the primary button fill, the active rail and index ticks, and the sun itself. Accent never carries text on paper; ink sits on it (9.5:1).
 - **The hero scene is drawn from shapes** (user decision): gradient sky, stars, moon, three clouds, a far pine line, a near tree line, a branch, and the owl. No generated images. The owl is the traced logo (`assets/owl-mark.svg`), not a redrawn one.
-- **Layout breaks the old site's habits.** No centred section stacks, no cards, no logo-left/text-right rows. Each section has its own composition: a side-annotated statement (About), a heading over three typeset lists (Skills), a sticky index beside the entries (Experience), a full-width index of rows with a pointer-following logo plate (Projects), a two-column close on a flat sky-blue field (Contact).
+- **Layout breaks the old site's habits.** No centred section stacks, no cards, no logo-left/text-right rows. Each section has its own composition: a side-annotated statement (About), a heading over three typeset lists and an "Also" index of grouped names (Skills), a sticky index beside the entries (Experience), a full-width index of rows with a pointer-following logo plate (Projects), a two-column close on a flat sky-blue field (Contact).
 - **Logos appear only for projects, and only on hover.** Experience has no logos (the old site used a React logo as a stand-in for two companies).
 - **The section rail stays** (it was the old site's navigation), reworked: right edge, label then tick, sentence case. Desktop only.
 - **Contact is unresolved.** The close lists the four profiles from the old site (GitHub, LinkedIn, Facebook, WhatsApp) with URL placeholders until the user decides how visitors should reach them.
@@ -63,7 +63,7 @@ Six acts, six device families, no family twice in a row, one peak.
 | --- | --- | --- | --- | --- | --- |
 | Hello (hero) | hush, then wonder, then ease | **scrub** with parallax planes (the peak) | pinned scrub | 160svh (the largest span on the page) | the signature move above |
 | About | a plain voice | **kinetic** | on enter, once, at 30% visible | none (runs on time) | the statement's lines rise from a line mask, 24px, 640ms, 80ms stagger; then the path line scales Y 0 to 1 from the top |
-| Skills | order, competence | **reveal** | on enter, once | none | each list row slides up out of an `overflow: clip` row mask (translateY 100% to 0), columns staggered 120ms, rows 40ms; the group titles fade in first |
+| Skills | order, competence | **reveal** | on enter, once | none | each list row slides up out of an `overflow: clip` row mask (translateY 100% to 0), columns staggered 120ms, rows 40ms; the group titles fade in first; the "Also" rows reveal last, as one more column in the stagger |
 | Experience | trust | **pin** (sticky diptych) | the index pane is sticky (`top: 120px`) while the entries scroll | about 4 x 560px | the accent tick translates to the active row (the entry whose middle crosses the viewport middle), 320ms ease-out; the active company goes to full ink, the others to `ink-2`; each entry fades from 0.3 to 1 with a 16px rise on enter |
 | Projects | curiosity | **pointer** | hover with a fine pointer | none | the logo plate fades and scales in (0.96 to 1, 320ms), then follows the pointer horizontally with a lerp of 0.15 per frame, centred on the row vertically, clamped to the band between the right edge of the name's longest rendered line plus 24px and the description column minus 24px, so it never covers any text; where that band is narrower than the plate (long two-line names), the plate does not show and the row's fill and nudge carry the hover; the name nudges 8px right; the row fill turns `paper-2` (160ms) |
 | Contact (close) | resolution | **parallax** | scroll-linked as the close enters | the last 30svh | the footer owl drops 40px onto its perch with opacity 0 to 1, so the page ends with the owl landing in daylight; "Back to the night sky" scrolls to the top, and the hero scrub plays back to night |
@@ -96,7 +96,7 @@ Six acts, six device families, no family twice in a row, one peak.
 | Night to day | No pin and no scrub: the hero is 100svh and shows the night still (owl awake). The page below is on paper as usual. Nav and rail switch to day tone when the hero leaves the viewport, with no crossfade. |
 | Hero entrance | Content is there at load, no rise or fade. |
 | About kinetic lines | The statement is shown whole; the path line is drawn. |
-| Skills reveal | Lists shown whole. |
+| Skills reveal | Lists, including the "Also" rows, shown whole. |
 | Experience | The index stays sticky (layout, not motion); the tick jumps to the active row without travel; entries are at full opacity. |
 | Projects plate | The plate appears instantly beside the name, fixed in place (no following, no scale); no name nudge; the hover fill stays (colour, not motion). |
 | Footer owl | Already perched. |
@@ -121,8 +121,18 @@ Logo images in pen.dev use PNG copies in `design-system/assets/raster/` (pen.dev
 ## Pages
 
 - **`Page · Desktop` (`kVi2H`), 1440, light.** Hero (night, 0%), About, Skills, Experience, Projects (first row in its hover state with the logo plate), Contact and footer. Export: `docs/designs/light/home-desktop-1440.png`.
+- **Skills (`PRx3o`).** The heading "What I build with" sits over three columns (Frontend, Backend, Tools): a group title in Besley 500 at `text-lede`, then one name per row (no rules). Below them is `Skill Group Also` (`R1b8U`), which replaced the old icon wall with text (user's list, 2026-12-08). Its title "Also" sits in column 1, and the list `Also List` (`lZPuc`) spans columns 2 and 3. That list has seven rows, also without rules, each a `text-small` `muted` label (120px) followed by the names in `text-body` `ink`, comma-separated:
+  - Web: HTML, CSS, Next.js, Vite, Redux, React Query, tRPC, shadcn/ui, Lucide.
+  - Languages: JavaScript, C#, Bash.
+  - Mobile: React Native, Expo.
+  - Data: SQLite, MSSQL.
+  - Workflow: GitHub, npm, Swagger, Figma.
+  - Platforms: Windows, Ubuntu.
+  - Blockchain: Solidity, Hardhat, MetaMask, Ethereum.
+
+  These are the 26 names from the user's list that aren't already in the three columns; each appears once. The section holds about 63 words. In the build, the columns and the "Also" block are each a `<ul>` (or a `<dl>` for "Also", label as `<dt>`), and the commas are plain text, not separators drawn as glyphs.
 - **`Hero scroll keyframes` (`ZOT2z`).** `Hero · 0% night` (`ZD5Sr`), `Hero · 35% deep blue` (`KghJC`), `Hero · 70% dawn` (`PGGpc`), `Hero · 100% day` (`mfRVv`).
 - **`Page · Mobile` (`QLaUj`).** `Hero · 390 · night 0%` (`HBMF3`): moon and owl in the top half, the text on the dark forest floor, a 44px menu button, 48px actions. Its own composition, not the desktop one shrunk.
 - **Semantics for the build:** the hero headline is the page's `h1`; section headings are `h2`; company and project names are `h3`; the About statement is a `<p>` (36px is the ceiling for a statement paragraph); the hero owl, moon, trees and stars are decorative (`aria-hidden`); the nav owl sits inside the home link, which is labelled "Jerald, home".
-- **Placeholders, clearly marked in the design:** experience dates (`[Dates to confirm]`), contact URLs (`[URL to confirm]`), the contact method note, and the skills "Others" list (the old site's icon wall of about 40 logos, to be sent as names).
+- **Placeholders, clearly marked in the design:** experience dates (`[Dates to confirm]`), contact URLs (`[URL to confirm]`), the contact method note.
 - **Copy proposed in this pass, pending the user's approval:** listed in the ui-designer report of 2026-12-04. Every change shortens or re-sets existing content; none adds a fact.
