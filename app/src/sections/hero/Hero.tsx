@@ -9,9 +9,11 @@ type Vars = CSSProperties & Record<`--${string}`, string | number>;
 // The design frames' sizes and the text block's place, handed to CSS as variables (main.css: .hero-scene).
 const vars: Vars = {};
 for (const [bp, suffix] of [["desktop", "d"], ["mobile", "m"]] as const satisfies readonly (readonly [Breakpoint, string])[]) {
-  const { W, H, text } = heroLayout[bp];
+  const { W, H, text, layers } = heroLayout[bp];
+  const moon = layers.find((layer) => layer.name === "Moon");
   vars[`--w-${suffix}`] = W;
   vars[`--h-${suffix}`] = H;
+  vars[`--moon-y-${suffix}`] = moon?.box.y ?? 0;
   vars[`--text-x-${suffix}`] = pct(text.x, W);
   vars[`--text-y-${suffix}`] = pct(text.y, H);
   vars[`--text-w-${suffix}`] = pct(text.w, W);

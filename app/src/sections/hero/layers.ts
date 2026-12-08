@@ -59,7 +59,7 @@ export type LayerSpec = RawLayer & {
 };
 export type SceneItem = { kind: "layer"; layer: LayerSpec } | { kind: "near"; layers: LayerSpec[] };
 
-const BLEED = /^(Sky |Dawn Glow|Mist|Low Mist|Front Fog|Paper Fade)/;
+const BLEED = /^(Sky |Dawn Glow|Mist|Low Mist|Front Fog|Paper Fade|Grain)/;
 
 /** Joins geometry and paint with motion by layer name. A layer without a track, or a track without a layer, is an error. */
 export function joinLayers(layers: readonly RawLayer[], tracks: Record<LayerName, LayerTracks>): LayerSpec[] {

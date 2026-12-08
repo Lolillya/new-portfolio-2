@@ -247,6 +247,7 @@
     --text-x: var(--text-x-m);
     --text-y: var(--text-y-m);
     --text-w: var(--text-w-m);
+    --moon-y: var(--moon-y-m);
     position: sticky;
     top: 0;
     height: 100svh;
@@ -261,25 +262,57 @@
       --text-x: var(--text-x-d);
       --text-y: var(--text-y-d);
       --text-w: var(--text-w-d);
+      --moon-y: var(--moon-y-d);
     }
   }
   .scene-frame {
+    --frame-h: max(100svh, calc(100cqw * var(--H) / var(--W)));
+    /* The frame is anchored bottom centre, but its upward shift is capped so the moon stays below the nav bar;
+       the rest of the overflow is cropped off the bottom. */
+    --moon-top: calc(var(--frame-h) * var(--moon-y) / var(--H));
+    --shift: max(0px, min(calc(var(--frame-h) - 100svh), calc(var(--moon-top) - var(--layout-nav-height) - var(--space-sm))));
     position: absolute;
-    bottom: 0;
+    top: calc(-1 * var(--shift));
     left: 50%;
     translate: -50% 0;
     aspect-ratio: calc(var(--W) / var(--H));
     width: max(100%, calc(100svh * var(--W) / var(--H)));
   }
+  /* The fade to paper stays on the viewport's bottom edge, so the dawn still meets About on paper. */
+  .scene-frame [data-layer="Paper Fade"] {
+    translate: 0 calc(-1 * (var(--frame-h) - 100svh - var(--shift)));
+  }
+  .tablet-floor {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    translate: -50% 0;
+    background: var(--color-tree-near);
+    mask-image: linear-gradient(to bottom, transparent, black 35%);
+  }
   /* Tablet is not drawn: the mobile frame is fitted to the height, and its gradient layers run out to the viewport edges. */
   @media (width >= theme(--breakpoint-md)) and (width < theme(--breakpoint-lg)) {
     .scene-frame {
+      --frame-h: 100svh;
       width: calc(100svh * var(--W) / var(--H));
     }
     .scene-frame [data-bleed] {
       left: 50% !important;
       width: 100vw !important;
       translate: -50% 0;
+    }
+    /* The ground continues past the art box, and the forest fades into the mist at the box's sides. */
+    .tablet-floor {
+      display: block;
+    }
+    .scene-frame :is([data-layer^="Pines "], [data-layer^="Branch"], [data-layer^="Stratus"]) {
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    }
+    /* The edge fog darkens the art box's sides; with no box edges here it would draw them. */
+    .scene-frame :is([data-layer="Edge Fog L"], [data-layer="Edge Fog R"]) {
+      display: none;
     }
   }
   /* The text block keeps its design place in the frame but never leaves the page gutter when the frame is cropped. */
@@ -298,8 +331,9 @@
   /* Fine noise, rendered once by the browser and tiled; never animated. The strength is the layer's opacity. */
   .grain {
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
+    background-image: url("../assets/hero/grain.png");
+    background-size: 128px 128px;
+    image-rendering: pixelated;
   }
   /* The static state is the finished page (without JS, and under reduced motion): the desktop fade to paper is whole. */
   html:not(.js) .scene-frame [data-static="paper-fade"] {
@@ -391,6 +425,12 @@
   .rail:is(:hover, :focus-within) {
     @apply bg-paper;
     outline-color: var(--color-rule);
+  }
+  /* Compact (not labelled) in the hero, night tone: opens as the same paper panel, so its colours go day. */
+  html.js .rail[data-tone="night"]:not([data-hero]):is(:hover, :focus-within) {
+    --rail-track: var(--color-ink-2);
+    --rail-strong: var(--color-ink);
+    --focus-ring: var(--color-focus);
   }
   html.js .rail[data-hero] {
     background-color: transparent;

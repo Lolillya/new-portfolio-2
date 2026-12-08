@@ -69,7 +69,7 @@ export function SceneLayer({ layer, bp }: { layer: LayerSpec; bp: Breakpoint }) 
         </div>
       );
     case "grain":
-      return <div {...attrs} className="absolute grain" style={{ ...style, opacity: layer.strength }} />;
+      return <div {...attrs} className="absolute grain" />;
     default: {
       const round = layer.shape === "ellipse" && "kind" in layer.paint && layer.paint.kind === "solid" ? " rounded-full" : "";
       if ("night" in layer.paint) {
