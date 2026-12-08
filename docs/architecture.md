@@ -110,7 +110,7 @@ portfolio-new/
 - `src/content/types.ts` declares `Content`. `src/content/index.ts` does `import raw from "./constants.json"` and `export const content: Content = raw;`. With `resolveJsonModule`, `tsc` then fails the build on a missing field or a wrong type.
 - **TypeScript can't catch every mistake.** JSON strings widen to `string`, so a mistyped logo key or a malformed URL still compiles. `content.test.ts` catches those (section 3.3).
 - **Build `constants.json` from `docs/designs/COPY.md`.** ui-designer wrote it on 2026-12-09 (P2): every text node in `design-system.pen`, copied character for character. Don't transcribe from the PNG exports. Copy it exactly as written there, including the typographic apostrophe in "I’m" and the headline line break.
-- **Don't fix spellings in the build.** COPY.md's "Mismatches and likely typos" list (`Javascript` and `JavaScript`, `.Net Core` and `.NET Core`, the `ir1ya` copyright, and others) is for the user to decide. The build copies the text exactly as it is until the user decides.
+- **Copy is final as COPY.md has it.** The user settled the spellings on 2026-12-09 (official tool names, `CHEDx Website`, `© 2026 ir1ya`), and COPY.md already uses them. The build copies the text exactly.
 
 ```ts
 // src/content/types.ts (shape; frontend-dev owns the file)
@@ -161,7 +161,7 @@ export interface Content {
 
   | Project | Logo |
   | --- | --- |
-  | Chedx Website | `chedx` |
+  | CHEDx Website | `chedx` |
   | Prison Coin | `null` (none saved) |
   | Multimodal Banana Panama Disease Detection System | `infectino` |
   | Prince Educational Supplies Inventory System | `prince` |

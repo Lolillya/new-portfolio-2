@@ -90,7 +90,7 @@
   - `src/assets/projects/*`: SVGs copied as they are; PNGs resized to at most 400 x 256 and 30 KB each. Crop `infectino.png` to (368, 231)–(916, 977) of its 1280² canvas **before** resizing (architecture §3.1)
 - **Done when:**
   - `constants.json` matches `docs/designs/COPY.md` word for word. Spot-check five strings, including the headline, one Experience description and one "Also" row;
-  - COPY.md's mismatches (`Javascript`, `.Net Core`, `ir1ya` and the rest) are copied as written, not corrected;
+  - copy every string exactly as `docs/designs/COPY.md` has it; the spellings and the footer were settled by the user on 2026-12-09;
   - the logo keys follow the table in architecture §3.1: Multimodal Banana Panama Disease Detection System is `infectino`, and Prison Coin is `null`;
   - `a11y` holds "Menu", "Close menu", "Sections" and "About", from COPY.md's labels table;
   - the shape is the `Content` type in §3.1, and `content` is assigned to that type, so `tsc` fails on a missing field;
@@ -269,4 +269,4 @@
 2. **CV:** please send the PDF you want published. Before it ships, its file metadata (author, address and so on) should be checked and stripped.
 3. **Experience dates:** what dates should each of the four entries show?
 4. **Hosting:** should the redesign replace the current Vercel project (`plsss-no.vercel.app`, keeping its URL), or go to a new project? Is there a custom domain?
-5. **Spellings and the footer name:** `docs/designs/COPY.md` lists mismatches in the copy: `Javascript` vs `JavaScript`, `.Net Core` vs `.NET Core`, `Yolo` vs `YOLO`, `ShadCN` vs `shadcn/ui`, `Nativewind`, `Nest.js`, and the `© 2026 ir1ya` copyright. Which spellings do you want, and is `ir1ya` the name for the footer? The build copies them as they are until you say.
+5. ~~**Spellings and the footer name**~~: settled on 2026-12-09. Tool names use official spellings, the project is `CHEDx Website`, and the footer reads `© 2026 ir1ya`.
