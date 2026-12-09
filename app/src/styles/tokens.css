@@ -153,6 +153,7 @@
   --layout-touch-target: 44px; /* Minimum hit area: the mobile menu and close buttons, the rail items (44 tall, 44 wide when compact), the footer back-to-top link. */
   --layout-nav-owl: 35px; /* Nav owl mark height at 1024 and up (width follows the 408:715 viewBox, about 20). */
   --layout-nav-owl-mobile: 32px; /* Nav and menu-sheet owl mark height below 1024 (about 18 wide). */
+  --layout-footer-owl: 56px; /* Footer owl mark height on its perch, at every width (about 32 wide). */
   --layout-icon-button-icon: 22px; /* The Lucide icon inside the Icon button: the mobile menu and close icons (square). */
   --layout-rail-top: 42.4svh; /* Desktop rail position: top of the rail box, with translate 0 -50%, so its six items centre at 42.4% of the viewport (y 250 to 514 in a 900 frame). */
   --layout-rail-pill-width: 10px; /* Rail pill track width (outer, border included). */

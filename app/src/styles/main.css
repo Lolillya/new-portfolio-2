@@ -206,6 +206,7 @@
   --spacing-contact-note: var(--layout-contact-note);
   --spacing-nav-owl: var(--layout-nav-owl);
   --spacing-nav-owl-mobile: var(--layout-nav-owl-mobile);
+  --spacing-footer-owl: var(--layout-footer-owl);
   --spacing-icon-button-icon: var(--layout-icon-button-icon);
   --spacing-rail-fold: var(--distance-rail-fold);
   --container-page: var(--layout-container);
