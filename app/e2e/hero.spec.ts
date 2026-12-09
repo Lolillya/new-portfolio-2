@@ -127,16 +127,16 @@ test("the rail expands on hover and on keyboard focus", async ({ page }) => {
   await expect.poll(async () => (await state()).label).toBe("1");
 });
 
-// Contrast of the hero text at the four keyframes. The text is hidden for a second screenshot, and each text's colour is compared with the pixels behind its line boxes
+// Contrast of the hero text at seven scroll positions (the four keyframes plus 0.45, 0.6 and 0.85). Each text's colour comes from getComputedStyle and is compared with the pixels behind its line boxes in one screenshot with the text hidden
 // (2nd percentile, so a lone star behind a letter doesn't decide it; the true minimum is logged). The headline is large text (3:1); the rest is 4.5:1.
-test("hero text contrast at p 0, 0.35, 0.7 and 1", async ({ page, browser }) => {
-  test.setTimeout(120_000); // eight full-scene screenshots, each slow to rasterise
+test("hero text contrast at p 0, 0.35, 0.45, 0.6, 0.7, 0.85 and 1", async ({ page, browser }) => {
+  test.setTimeout(240_000); // seven full-scene screenshots, each slow to rasterise
   await open(page);
   const readerContext = await browser.newContext();
   const reader = await readerContext.newPage();
   const rows: string[] = [];
   const failures: string[] = [];
-  for (const p of [0, 0.35, 0.7, 1]) {
+  for (const p of [0, 0.35, 0.45, 0.6, 0.7, 0.85, 1]) {
     await scrollToP(page, p);
     // The tone colours transition over --duration-fast: read them at rest.
     await expect.poll(() => page.evaluate(() => document.querySelector(".hero-text")!.getAnimations({ subtree: true }).filter((a) => (a instanceof CSSTransition || a instanceof CSSAnimation) && a.playState === "running").length)).toBe(0); // scroll-linked animations (Motion) run forever
