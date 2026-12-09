@@ -438,7 +438,12 @@
     .tablet-floor {
       display: block;
     }
-    .scene-frame :is([data-layer^="Pines "], [data-layer^="Branch"], [data-layer^="Stratus"]) {
+    .scene-frame :is([data-layer^="Pines "], [data-layer^="Stratus"]) {
+      /* An ease-in ramp (alpha t^3 over each 25%): a linear one left the giant's jagged inner silhouette at 30% to 40% alpha, which read as a cut. */
+      mask-image: linear-gradient(to right, transparent 0, rgb(0 0 0 / 0.016) 6.25%, rgb(0 0 0 / 0.125) 12.5%, rgb(0 0 0 / 0.42) 18.75%, black 25%, black 75%, rgb(0 0 0 / 0.42) 81.25%, rgb(0 0 0 / 0.125) 87.5%, rgb(0 0 0 / 0.016) 93.75%, transparent 100%);
+    }
+    /* The branch keeps 12%: the owl stands on it from 59% to 90% of the box. */
+    .scene-frame [data-layer^="Branch"] {
       mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     }
     /* The edge fog darkens the art box's sides; with no box edges here it would draw them. */
