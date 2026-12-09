@@ -19,10 +19,10 @@ export function progressAt(y: number, a: number, b: number): number {
 /** The hero is gone once its track is out of view above the trigger line (observed with a -72px top margin). */
 export const isHeroGone = (isIntersecting: boolean, trackBottom: number): boolean => !isIntersecting && trackBottom < NAV_HEIGHT;
 
-/** The last section whose a <= y; the first one when none has started. */
+/** The last section whose a <= y (1px tolerance: a anchor jump lands on a whole pixel, a is fractional); the first one when none has started. */
 export function currentSectionAt<T>(y: number, sections: readonly { id: T; a: number }[]): T | undefined {
   let current = sections[0]?.id;
-  for (const s of sections) if (s.a <= y) current = s.id;
+  for (const s of sections) if (s.a <= y + 1) current = s.id;
   return current;
 }
 

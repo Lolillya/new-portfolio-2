@@ -217,6 +217,10 @@
 }
 
 @layer base {
+  /* Keeps the scrollbar's width reserved, so the menu's overflow lock does not reflow the page. */
+  html {
+    scrollbar-gutter: stable;
+  }
   /* Anchor links scroll smoothly; under reduced motion they jump. */
   @media (prefers-reduced-motion: no-preference) {
     html {

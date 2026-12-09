@@ -61,7 +61,8 @@ test("a and b stay inside 0..max", () => {
 test("the current section is the last one whose a <= y, the first by default", () => {
   const items = layout.map((s) => ({ id: s.id, a: rangeOf(s.id)[0] }));
   expect(currentSectionAt(0, items)).toBe("hello");
-  expect(currentSectionAt(items[1]!.a - 1, items)).toBe("hello");
+  expect(currentSectionAt(items[1]!.a - 2, items)).toBe("hello");
+  expect(currentSectionAt(items[1]!.a - 0.5, items)).toBe("about"); // an anchor jump rounds to whole pixels
   expect(currentSectionAt(items[1]!.a, items)).toBe("about");
   expect(currentSectionAt(max, items)).toBe("contact");
   expect(currentSectionAt(5, [])).toBeUndefined();
