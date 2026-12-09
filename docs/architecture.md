@@ -583,17 +583,18 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 
 ## 8. SEO basics
 
-- `prerender.mjs` writes the `<head>` from `content.meta`, so there is one source:
+- `prerender.mjs` writes the `<head>` from `content.meta`, so there is one source. The tag logic is the pure `headTags(content, domain)` in `app/src/content/headTags.ts` (unit-tested, escapes every value; `<` becomes `<` in the JSON-LD), and `validateContent` fails the build if the meta rules below drift:
   - `<html lang="en">`;
   - `<title>`: `meta.title`;
   - `<meta name="description">`: `meta.description`;
   - `og:title`, `og:description`, `og:type=website`;
-  - `twitter:card` (`summary`, or `summary_large_image` once an `og:image` exists).
+  - `twitter:card` (`summary`, or `summary_large_image` once an `og:image` exists);
+  - a Person JSON-LD with the name, the role and, when known, the URL; `sameAs` stays out while the profile links are placeholders.
 - **Only facts the page already states:**
   - `meta.description` is the hero lede, word for word;
   - `meta.title` joins the owner's name and the role the hero states ("Jerald" and "Software engineer"). frontend-dev writes it as `Jerald · Software engineer`, the shortest form, and lists it for the user's review;
   - no other meta copy is written.
-- **URL-dependent tags (`canonical`, `og:url`, `og:image`, `sitemap.xml`)** need an absolute URL. `prerender.mjs` emits them only when `VERCEL_PROJECT_PRODUCTION_URL` is set. Vercel sets this system variable at build time; it is a public domain name, not a secret, and it is never put in a `VITE_*` variable. A local build simply omits these tags. No domain is invented.
+- **URL-dependent tags (`canonical`, `og:url`, `og:image` with `og:image:width`, `og:image:height` and `og:image:alt`, the JSON-LD `url`, `sitemap.xml` and the robots `Sitemap:` line)** need an absolute URL. `prerender.mjs` emits them only when `VERCEL_PROJECT_PRODUCTION_URL` is set. Vercel sets this system variable at build time; it is a public domain name, not a secret, and it is never put in a `VITE_*` variable. A local build simply omits these tags. No domain is invented. The value must be a bare host such as `site.vercel.app`, or the build fails.
 - **OG image:** `app/public/og.png`, 1200 x 630, a Playwright screenshot of the built hero at p 0 (a real render of the page, not generated art), under 150 KB. It is added in plan task 11 and referenced only when the production URL is known. **Re-shoot it before launch** (Phase 5): the current shot shows the "[CV link to confirm]" placeholder, and Vercel sets the production URL on preview builds too, so previews already reference it.
 - **JSON-LD:** one `Person` block, with `name` "Jerald", `jobTitle` "Software engineer", and `url` when known. `sameAs` gets the profile URLs only once they are real, never placeholders.
 - `app/public/robots.txt`: `User-agent: *` / `Allow: /`. A `Sitemap:` line is added by the prerender step only when the production URL is known.
@@ -645,7 +646,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - `predev`: `node scripts/build-hero-masks.mjs`
   - `dev`: `vite`
   - `prebuild`: `node ../design-system/scripts/build-tokens.mjs --check && node scripts/build-hero-masks.mjs`
-  - `build`: `tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs`
+  - `build`: `tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-budget.mjs` (the last step prints the initial JS size and fails past 140 KB gzipped, §7)
   - `preview`: `vite preview`
   - `test`: `node scripts/test.mjs`
   - `e2e`: `playwright test`
