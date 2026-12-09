@@ -9,6 +9,8 @@ interface SectionProgressValue {
   scrollY: MotionValue<number>;
   /** Each section's measured scroll range [a, b], in document pixels. */
   ranges: Record<SectionId, { a: MotionValue<number>; b: MotionValue<number> }>;
+  /** The page's scroll range (scrollHeight - innerHeight) and the viewport height, measured with the sections. 0 and 0 before the first measure. */
+  page: { max: MotionValue<number>; vh: MotionValue<number> };
   /** Undefined until the first measure, so the prerendered HTML marks no section as current. */
   current: SectionId | undefined;
 }
@@ -19,6 +21,8 @@ const ids = content.sections.map((s) => s.id);
 export function SectionProgressProvider({ children }: { children: ReactNode }) {
   const { scrollY } = useScroll();
   const [ranges] = useState(() => Object.fromEntries(ids.map((id) => [id, { a: motionValue(0), b: motionValue(0) }])) as SectionProgressValue["ranges"]);
+
+  const [page] = useState(() => ({ max: motionValue(0), vh: motionValue(0) }));
 
   const [current, setCurrent] = useState<SectionId>();
   const currentRef = useRef<SectionId>(undefined);
@@ -37,6 +41,8 @@ export function SectionProgressProvider({ children }: { children: ReactNode }) {
   const measure = useCallback(() => {
     const y = window.scrollY;
     const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    page.max.set(max);
+    page.vh.set(window.innerHeight);
     startsRef.current = ids.flatMap((id) => {
       const el = document.getElementById(id);
       if (!el) return [];
@@ -47,7 +53,7 @@ export function SectionProgressProvider({ children }: { children: ReactNode }) {
       return [{ id, a }];
     });
     update(y);
-  }, [ranges, update]);
+  }, [ranges, page, update]);
 
   useLayoutEffect(() => {
     measure();
@@ -66,7 +72,7 @@ export function SectionProgressProvider({ children }: { children: ReactNode }) {
 
   useMotionValueEvent(scrollY, "change", update);
 
-  return <SectionProgressContext value={{ scrollY, ranges, current }}>{children}</SectionProgressContext>;
+  return <SectionProgressContext value={{ scrollY, ranges, page, current }}>{children}</SectionProgressContext>;
 }
 
 export function useSectionProgress(): SectionProgressValue {

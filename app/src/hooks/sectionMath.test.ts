@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { NAV_HEIGHT, currentSectionAt, isHeroGone, isTextUnderNav, progressAt, sectionRange } from "./sectionMath";
+import { NAV_HEIGHT, currentSectionAt, isHeroGone, owlLandProgress, isTextUnderNav, progressAt, sectionRange } from "./sectionMath";
 
 // A fixture page: a 1000px viewport and a 3000px document, so max = 2000.
 const max = 2000;
@@ -84,4 +84,16 @@ test("text is under the nav once the track's bottom is within the lead of the li
   expect(isHeroGone(false, NAV_HEIGHT)).toBe(false);
   expect(isTextUnderNav(false, NAV_HEIGHT, lead)).toBe(true);
   expect(isTextUnderNav(false, NAV_HEIGHT - 1, 0)).toBe(isHeroGone(false, NAV_HEIGHT - 1));
+});
+
+test("the footer owl lands over the last 30% of a viewport of scroll", () => {
+  // max 2000, viewport 1000: the landing runs from 1700 to 2000.
+  expect(owlLandProgress(0, max, 1000)).toBe(0);
+  expect(owlLandProgress(1700, max, 1000)).toBe(0);
+  expect(owlLandProgress(1850, max, 1000)).toBeCloseTo(0.5);
+  expect(owlLandProgress(2000, max, 1000)).toBe(1);
+});
+
+test("the footer owl is perched when the page does not scroll", () => {
+  expect(owlLandProgress(0, 0, 1000)).toBe(1);
 });

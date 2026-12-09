@@ -32,3 +32,11 @@ export function currentSectionAt<T>(y: number, sections: readonly { id: T; a: nu
  * text never shows through a transparent bar.
  */
 export const isTextUnderNav = (isIntersecting: boolean, trackBottom: number, lead: number): boolean => !isIntersecting && trackBottom < NAV_HEIGHT + lead;
+
+/** Share of the viewport height, at the very end of the page, over which the footer owl lands. */
+export const OWL_LAND_SPAN = 0.3;
+
+/** Footer owl progress: 0 until the last OWL_LAND_SPAN x viewport of the scroll range begins, 1 at the page bottom. */
+export function owlLandProgress(y: number, max: number, viewport: number): number {
+  return progressAt(y, Math.max(0, max - OWL_LAND_SPAN * viewport), max);
+}

@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { vi } from "vitest";
+import { SectionProgressProvider } from "../hooks/SectionProgress";
 import { content } from "../content";
 import { Contact } from "./Contact";
 import { Footer } from "./Footer";
@@ -57,9 +59,32 @@ test("Contact: heading, note, and the four profiles plus the CV as text while th
 });
 
 test("Footer: the copyright and a back-to-top anchor", () => {
-  render(<Footer />);
+  render(
+    <SectionProgressProvider>
+      <Footer />
+    </SectionProgressProvider>,
+  );
   expect(screen.getByRole("contentinfo")).toHaveTextContent(content.footer.copyright);
   expect(screen.getByRole("link", { name: content.footer.backToTop })).toHaveAttribute("href", "#hello");
+});
+
+test("Footer: the owl is decorative and prerenders perched; the link is a plain anchor", () => {
+  const html = renderToString(
+    <SectionProgressProvider>
+      <Footer />
+    </SectionProgressProvider>,
+  );
+  expect(html).toContain("opacity:1");
+  expect(html).toContain('aria-hidden="true"');
+  const { container } = render(
+    <SectionProgressProvider>
+      <Footer />
+    </SectionProgressProvider>,
+  );
+  expect(container.querySelector(".footer-owl")).toHaveAttribute("aria-hidden", "true");
+  const link = screen.getByRole("link", { name: content.footer.backToTop });
+  expect(link).toHaveAttribute("href", "#hello");
+  expect(fireEvent.click(link)).toBe(true);
 });
 
 test("Projects: on the first hover with a fine pointer the plate follows it and gets a decorative, sized image", () => {
