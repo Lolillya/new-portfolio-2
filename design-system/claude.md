@@ -65,7 +65,7 @@ Decided under the user's standing approval of design recommendations (2026-12-09
 **(b) The desktop nav takes the paper fill past the hero, as on mobile, in a 72px bar** (`Nav · 1440 · over content`, `FwrpA`).
 - **The bar:** fixed and 72 tall at every width, so `scroll-margin-top: 72px` holds everywhere.
 - **In the hero:** transparent. The brand and the CV link sit at y 28 as drawn, which is a `translateY(16px)` inside the bar.
-- **When `heroGone`:**
+- **When it turns solid** (at every width): as soon as the top of the hero text would pass under the 72px bar, a little before `heroGone`, and from then on past the hero (`navSolid || heroGone`; `isTextUnderNav` in `sectionMath.ts`). A solid bar is always in day tone. Why: on mobile the hero buttons sit in the hero's last 72px, so a bar that waited for the hero's bottom let them show through it.
   - the bar takes `paper` and a 1px bottom `rule` (`duration.fast`);
   - the content translates to y 12, so it is vertically centred, over `duration.fast` with `easing.out`;
   - the brand is `ink`, and the CV link is the day-tone `link` Button, right-aligned at the gutter (x 1360).
@@ -214,7 +214,7 @@ Parallax and drift, across the whole scrub (0 to 1): pines 1, 2, 3 translateY 4,
   - **Edge Fog R sits at x 350** (150 wide), clear of the owl's right side, which ends at x 361; at x 320 it greyed the owl. There is only one edge giant on mobile (left).
   - **The owl lids** are the desktop lids scaled to the mobile owl (143 / 217), stroke 2.
   - **`Low Mist` starts lower:** op 0.3 at p 0 on mobile (0.4 on desktop), then the same 0.75, 0, 0. (Found while exporting `hero-layout.json`, 2026-12-09; the design has always had it.)
-- **Building fog and grain in CSS:** fog and stratus bands are absolutely placed `div`s with `linear-gradient` or `radial-gradient` backgrounds and a static `filter: blur()`. pen.dev's blur radius maps to about half that in CSS: the export wrote radius 8 as `blur(4px)`, 12 as `blur(6px)`, 16 as `blur(8px)`, 2.5 as `blur(1.25px)`. Never animate the filter; animate the layer's opacity and transform, and give blurred layers `will-change: transform, opacity` only while the hero is on screen. The pine and branch layers (`Pines 1` to `Pines 3`, `Pines Near`, `Branch`, `Branch Dawn`, `Branch Rim`) are CSS masks, not inline SVG (architect's call, accepted 2026-12-09; architecture §5.2): `scripts/build-hero-masks.mjs` writes each path in `design-system/assets/hero-scene.json` to its own SVG (viewBox 0 0 1440 900 desktop, 0 0 390 844 mobile), and each layer is a `div` with that SVG as `mask-image` at `mask-size: 100% 100%`, its background the layer's token colour (or `Branch Dawn`'s gradient). Blur goes on a wrapper, because a mask clips its own element's filter. The scene box is anchored bottom centre and covers the viewport, the CSS form of `xMidYMax slice`. Every other layer's box, paint and CSS blur are in `design-system/assets/hero-layout.json`. The owl, its rim and lids stay inline SVG. Grain: one fixed overlay over the scene (under the text), either a tiny tiled noise texture made at build time from a canvas, or an inline SVG `feTurbulence` filter rendered once into a pattern; about 6% strength, static (never re-rendered on scroll). The pen.dev grain is `design-system/assets/grain.glsl`, which the html-css export flattens into a 2.9MB WebP, so don't ship the export's grain.
+- **Building fog and grain in CSS:** fog and stratus bands are absolutely placed `div`s with `linear-gradient` or `radial-gradient` backgrounds and a static `filter: blur()`. pen.dev's blur radius maps to about half that in CSS: the export wrote radius 8 as `blur(4px)`, 12 as `blur(6px)`, 16 as `blur(8px)`, 2.5 as `blur(1.25px)`. Never animate the filter; animate the layer's opacity and transform, and give `will-change: transform, opacity` to the blurred layers and the layers that move (`[data-blur]`, `[data-move]`), only while the hero is on screen, under `html.js` and `prefers-reduced-motion: no-preference`. The pine and branch layers (`Pines 1` to `Pines 3`, `Pines Near`, `Branch`, `Branch Dawn`, `Branch Rim`) are CSS masks, not inline SVG (architect's call, accepted 2026-12-09; architecture §5.2): `scripts/build-hero-masks.mjs` writes each path in `design-system/assets/hero-scene.json` to its own SVG (viewBox 0 0 1440 900 desktop, 0 0 390 844 mobile), and each layer is a `div` with that SVG as `mask-image` at `mask-size: 100% 100%`, its background the layer's token colour (or `Branch Dawn`'s gradient). Blur goes on a wrapper, because a mask clips its own element's filter. The scene box is anchored bottom centre and covers the viewport, the CSS form of `xMidYMax slice`. Every other layer's box, paint and CSS blur are in `design-system/assets/hero-layout.json`. The owl, its rim and lids stay inline SVG. Grain: one fixed overlay over the scene (under the text), either a tiny tiled noise texture made at build time from a canvas, or an inline SVG `feTurbulence` filter rendered once into a pattern; about 6% strength, static (never re-rendered on scroll). The pen.dev grain is `design-system/assets/grain.glsl`, which the html-css export flattens into a 2.9MB WebP, so don't ship the export's grain.
 
 ### The rail fills (desktop, 2026-12-09)
 
@@ -251,7 +251,7 @@ Six acts, six device families, no family twice in a row, one peak.
 
 | Section | Device at 390 | Trigger and distance | What moves on a phone |
 | --- | --- | --- | --- |
-| Nav bar | none (state change) | fixed, 72px tall | transparent over the hero; when the hero's bottom passes under it, it takes a `paper` fill and a 1px `rule` hairline (`Nav · 390 · over content`), 160ms fill; the wordmark and the menu button are in day tone from p 0.5 |
+| Nav bar | none (state change) | fixed, 72px tall | transparent over the hero; as soon as the top of the hero text would pass under it, it takes a `paper` fill and a 1px `rule` hairline (`Nav · 390 · over content`), 160ms fill, always in day tone; while transparent, the wordmark and the menu button are in day tone from p 0.5 |
 | Hello (hero) | **scrub**, the peak | pinned, 260svh track, 160svh of scrub (`svh`, so the address bar showing and hiding doesn't jump the scene) | the mobile layers and tracks above; the parallax distances stay in px (4, 8, 16, 48), which is a larger share of a 390-wide scene and still reads as depth |
 | About | **kinetic** | on enter, once, 30% visible | the 22px statement's lines rise as on desktop; the path line under it draws left to right (scale X 0 to 1 from the left, since it is horizontal on mobile) |
 | Skills | **reveal** | on enter, once | one group at a time, top to bottom (Frontend, Backend, Tools, Also), 120ms apart; within a group both columns reveal together, rows 40ms apart |
@@ -285,7 +285,7 @@ Six acts, six device families, no family twice in a row, one peak.
 
 | Effect | Reduced version |
 | --- | --- |
-| Night to misty dawn | No pin and no scrub: the hero is 100svh and shows the night still (owl awake, moon up, fog at its 0% values, grain on, no drift). Its bottom edge gets the fade to paper at full opacity, so it still meets About without a hard band. Nav and rail switch to day tone when the hero leaves the viewport, with no crossfade. |
+| Night to misty dawn | No pin and no scrub: the hero is 100svh and shows the night still (owl awake, moon up, fog at its 0% values, grain on, no drift). Its bottom edge gets the fade to paper at full opacity, so it still meets About without a hard band. The rail switches to day tone when the hero leaves the viewport; the nav turns solid, in day tone, by the rule in Build calls (b). Neither crossfades. |
 | Hero entrance | Content is there at load, no rise or fade. |
 | About kinetic lines | The statement is shown whole; the path line is drawn. |
 | Skills reveal | Lists, including the "Also" rows, shown whole. |
@@ -300,7 +300,7 @@ Six acts, six device families, no family twice in a row, one peak.
 | Effect | Reduced version at 390 |
 | --- | --- |
 | Night to misty dawn | As on desktop (no pin, the 0% night still, 100svh), except that the mobile fade to paper stays off: at full opacity it would cover the text, which is in night tone. The hero ends at its forest floor and About's paper starts below it, a plain edge. |
-| Nav bar | Takes its paper fill and day tone when the hero leaves the viewport, with no transition. |
+| Nav bar | Takes its paper fill and day tone by the same rule as the full version (when the hero text's top would pass under it), with no transition. |
 | About, Skills | Shown whole, path line drawn. |
 | Experience | The heads still stick (layout, not motion); entries at full opacity. |
 | Projects | Nothing moves on touch in either version. |
