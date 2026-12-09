@@ -1,10 +1,25 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { motion, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { content } from "../content";
 import { useHeroProgress } from "../hooks/HeroProgress";
 import { isRailLabelled } from "../hooks/railLabels";
 import { useSectionProgress } from "../hooks/SectionProgress";
+import { progressAt } from "../hooks/sectionMath";
+import type { SectionId } from "../content/types";
 
-/** The desktop section rail: six anchors, each with a pill. The fills are added with the scroll motion. */
+/** A pill's rod: scaleY follows the scroll linearly (no spring, no transition). Hello follows the hero's p; under reduced motion there is no scrub, so it uses its measured range. */
+function RailRod({ id }: { id: SectionId }) {
+  const { scrollY, ranges, page } = useSectionProgress();
+  const { p } = useHeroProgress();
+  const reduced = useReducedMotion();
+  const { a, b } = ranges[id];
+  // Until the page is measured (the server HTML, and JS off) every range is [0, 0], which would read as full: stay empty.
+  const ranged = useTransform([scrollY, a, b, page.max], ([y, from, to, max]: number[]) => (max ? progressAt(y ?? 0, from ?? 0, to ?? 0) : 0));
+  const scaleY: MotionValue<number> = id === "hello" && !reduced ? p : ranged;
+  return <motion.span className="rail-rod" style={{ scaleY }} />;
+}
+
+/** The desktop section rail: six anchors, each with a pill that fills as you scroll through its section. */
 export function Rail() {
   const { tone, heroGone } = useHeroProgress();
   const { current } = useSectionProgress();
@@ -16,7 +31,7 @@ export function Rail() {
         <a key={id} href={`#${id}`} className="rail-item" aria-current={current === id ? "location" : undefined}>
           <span className="rail-label">{label}</span>
           <span className="rail-pill" aria-hidden="true">
-            <span className="rail-rod" />
+            <RailRod id={id} />
           </span>
         </a>
       ))}
