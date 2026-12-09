@@ -25,3 +25,10 @@ export function currentSectionAt<T>(y: number, sections: readonly { id: T; a: nu
   for (const s of sections) if (s.a <= y) current = s.id;
   return current;
 }
+
+/**
+ * Some hero text is under the nav bar: the track is out of view and its bottom edge is within `lead` px (the text's top to the
+ * scene's bottom) of the trigger line. At lead 0 this is isHeroGone. The nav bar turns solid on this, not on isHeroGone, so the
+ * text never shows through a transparent bar.
+ */
+export const isTextUnderNav = (isIntersecting: boolean, trackBottom: number, lead: number): boolean => !isIntersecting && trackBottom < NAV_HEIGHT + lead;

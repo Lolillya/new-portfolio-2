@@ -5,9 +5,9 @@ import { IconButton } from "./IconButton";
 import { OwlMark } from "./OwlMark";
 
 export function Nav() {
-  const { tone, heroGone } = useHeroProgress();
+  const { tone, navSolid } = useHeroProgress();
   return (
-    <header className="site-nav" data-tone={tone} data-gone={heroGone || undefined}>
+    <header className="site-nav" data-tone={navSolid ? "day" : tone} data-solid={navSolid || undefined}>
       <div className="site-nav-inner">
         <a href="#hello" aria-label={content.owner.homeLabel} className="site-nav-brand">
           <OwlMark className="h-nav-owl-mobile lg:h-nav-owl" />

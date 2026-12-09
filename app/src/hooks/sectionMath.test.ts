@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { NAV_HEIGHT, currentSectionAt, isHeroGone, progressAt, sectionRange } from "./sectionMath";
+import { NAV_HEIGHT, currentSectionAt, isHeroGone, isTextUnderNav, progressAt, sectionRange } from "./sectionMath";
 
 // A fixture page: a 1000px viewport and a 3000px document, so max = 2000.
 const max = 2000;
@@ -72,4 +72,16 @@ test("the hero is gone only when out of view above the line", () => {
   expect(isHeroGone(false, 2000)).toBe(false); // out of view below (not yet reached)
   expect(isHeroGone(false, NAV_HEIGHT - 1)).toBe(true);
   expect(isHeroGone(false, NAV_HEIGHT)).toBe(false);
+});
+
+test("text is under the nav once the track's bottom is within the lead of the line, including exactly on it", () => {
+  const lead = 300;
+  expect(isTextUnderNav(true, NAV_HEIGHT + lead - 10, lead)).toBe(false); // still intersecting the shifted margin
+  expect(isTextUnderNav(false, 2000, lead)).toBe(false); // not reached yet
+  expect(isTextUnderNav(false, NAV_HEIGHT + lead - 1, lead)).toBe(true);
+  expect(isTextUnderNav(false, NAV_HEIGHT + lead, lead)).toBe(false);
+  // The anchor jump: the track's bottom lands exactly on the line, where isHeroGone is still false.
+  expect(isHeroGone(false, NAV_HEIGHT)).toBe(false);
+  expect(isTextUnderNav(false, NAV_HEIGHT, lead)).toBe(true);
+  expect(isTextUnderNav(false, NAV_HEIGHT - 1, 0)).toBe(isHeroGone(false, NAV_HEIGHT - 1));
 });

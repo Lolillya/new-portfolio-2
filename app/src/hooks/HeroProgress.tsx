@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, type MotionValue } from "motion/react";
-import { NAV_HEIGHT, isHeroGone } from "./sectionMath";
+import { NAV_HEIGHT, isHeroGone, isTextUnderNav } from "./sectionMath";
 
 export type Tone = "night" | "day";
 
@@ -10,6 +10,8 @@ interface HeroProgressValue {
   tone: Tone;
   /** True once the hero's bottom edge has passed under the nav bar. */
   heroGone: boolean;
+  /** True once any hero text sits under the nav bar (a little before heroGone): the bar turns solid. */
+  navSolid: boolean;
   trackRef: RefObject<HTMLElement | null>;
 }
 
@@ -41,9 +43,36 @@ export function HeroProgressProvider({ children }: { children: ReactNode }) {
     return () => observer.disconnect();
   }, []);
 
+  const [navSolid, setNavSolid] = useState(false);
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let observer: IntersectionObserver | undefined;
+    // The text's top sits `lead` px above the scene's bottom, which is the track's bottom once the scene unsticks. Measured again on resize.
+    const observe = () => {
+      observer?.disconnect();
+      const scene = track.querySelector(".hero-scene");
+      const text = track.querySelector(".hero-text");
+      const lead = scene && text ? scene.getBoundingClientRect().bottom - text.getBoundingClientRect().top : 0;
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry) setNavSolid(isTextUnderNav(entry.isIntersecting, entry.boundingClientRect.bottom, lead));
+        },
+        { rootMargin: `-${NAV_HEIGHT + Math.max(lead, 0)}px 0px 0px 0px` },
+      );
+      observer.observe(track);
+    };
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      window.removeEventListener("resize", observe);
+      observer?.disconnect();
+    };
+  }, []);
+
   const tone: Tone = reduced ? (heroGone ? "day" : "night") : toneFromP;
 
-  return <HeroProgressContext value={{ p, tone, heroGone, trackRef }}>{children}</HeroProgressContext>;
+  return <HeroProgressContext value={{ p, tone, heroGone, navSolid: navSolid || heroGone, trackRef }}>{children}</HeroProgressContext>;
 }
 
 export function useHeroProgress(): HeroProgressValue {

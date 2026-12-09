@@ -475,7 +475,7 @@
   .site-nav[data-tone="day"] {
     color: var(--color-ink);
   }
-  .site-nav[data-gone] {
+  .site-nav[data-solid] {
     @apply border-rule bg-paper;
   }
   .site-nav-inner {
@@ -488,7 +488,7 @@
       translate: 0 var(--space-md);
     }
   }
-  .site-nav[data-gone] .site-nav-inner {
+  .site-nav[data-solid] .site-nav-inner {
     translate: 0 0;
   }
   /* Focus ring colour follows the tone: focus on light surfaces, focus-on-dark on the night hero. */
