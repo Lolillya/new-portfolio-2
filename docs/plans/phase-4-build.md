@@ -1,6 +1,6 @@
 # Phase 4: Build
 
-> Owned by **architect**. Written 2026-12-09, and updated the same day once P2 to P4 were done. How the site is built is in `docs/architecture.md` (section numbers below, as "§"). What it looks like and how it moves is in `design-system/claude.md` and `docs/designs/`.
+> Owned by **architect**. Written 2026-12-09, and updated the same day once P2 to P4 were done. Updated 2026-12-10 for the committed scrub, reveals and nav (tasks 5, 8 and 9a). How the site is built is in `docs/architecture.md` (section numbers below, as "§"). What it looks like and how it moves is in `design-system/claude.md` and `docs/designs/`.
 
 ## Rules for every task
 
@@ -121,7 +121,7 @@
 - **Done when:**
   - the landmarks, the six section stubs with ids and `scroll-margin-top`, and the skip link to `#main` are in place (§1, §6);
   - the nav has the home link labelled from `content.owner.homeLabel`, and the CV link goes through `ContentLink`, so the placeholder shows as text;
-  - the nav bar is fixed and 72px tall at every width; it is transparent in the hero, then gets the paper fill, the bottom `rule`, and its content moved from y 28 to y 12 when `heroGone` (§5.4);
+  - the nav bar is fixed and 72px tall at every width; it is transparent in the hero, then gets the paper fill, the bottom `rule`, day tone, and its content centred in the bar (from y 28 at 1024 and up) when `navSolid`: the hero text's top would pass under the bar (`isTextUnderNav`, §5.4). **Changed 2026-12-10 (`3b3e66c`):** it used to wait for `heroGone`, which let the headline show through the transparent bar;
   - `scroll-margin-top: 72px` is set on every section;
   - the rail shows at 1024 and up, with six items and its centre at `top: 42.4svh; translate: 0 -50%`:
     - each item is a native `<a href="#…">` with its label and an `aria-hidden` pill: a 10 x 32 track with a 1.5px border, holding a 4 x 26 rod at 3px, `origin-top`;
@@ -136,7 +136,7 @@
   - `sectionMath.test.ts` covers §9's cases, including **the clamp to `max`, so that at the bottom of a fixture page whose last sections can't reach the trigger line, every section's progress is 1**, and the `a = b` case;
   - the layout of the compact and expanded rail matches `rail-desktop-1440-over-content.png` and `rail-desktop-1440-over-content-expanded.png` (the fills are checked in 9d), and the nav matches `nav-desktop-1440-scrolled.png`;
   - the menu button is visible below 1024, labelled "Menu"; it is a stub that opens nothing yet;
-  - the tone, bar and rail-fold classes are wired to `HeroProgress`, with `heroGone` from an IntersectionObserver on the hero track through `isHeroGone()` (§5.4); the rail's night tone applies only under `html.js`, and focus rings take `--focus-ring` from `data-tone`; the fold transitions are instant under reduced motion;
+  - the tone, bar and rail-fold states are wired to `HeroProgress`, with `heroGone` from an IntersectionObserver on the hero track through `isHeroGone()`, and `navSolid` from a second one through `isTextUnderNav()` (§5.4); the rail is compact by default and labelled only in the hero where its labels clear the moon; the rail's night tone applies only under `html.js`, and focus rings take `--focus-ring` from `data-tone`; the fold transitions are instant under reduced motion;
   - the unit tests pass.
 
 ### 6a. About and Skills
@@ -189,7 +189,8 @@
 ### 8. Hero scrub
 
 - **Owner:** frontend-dev
-- **Files:** `src/sections/hero/tracks.ts`, `tracks.test.ts`, `SceneLayer.tsx`, `HeroText.tsx`, `src/hooks/HeroProgress.tsx`
+- **Files:** `src/sections/hero/tracks.ts`, `tracks.test.ts`, `useTrack.ts`, `SceneLayer.tsx`, `Scene.tsx`, `HeroText.tsx`, `src/hooks/HeroProgress.tsx`, `src/styles/main.css` (`will-change`)
+- **Status:** committed as `bbfe7ad` (the tracks) and `08a7f62` (the scrub). As built: `fogNight`, `fogDawn` and `nearGroupY` are module-level tracks; `useTrack` uses a function transformer over `valueAt`; `will-change` is on `[data-blur]` and `[data-move]` only, released by `data-gone`; the fog copies are not promoted (§5.3). Optional follow-up: the range form on the scroll timeline (architecture §13).
 - **Done when:**
   - every row of the Motion layer table, desktop and mobile, is in `tracks.ts`, including the extra stops (§5.3);
   - `mobileTracks` has the three overrides: the moon (+100 at 0.35, +440 by 0.6), `Paper Fade`, and `Low Mist`, which starts at op 0.3 (not 0.4);
@@ -203,8 +204,10 @@
 
 - **Owner:** frontend-dev
 - **Files:** `src/hooks/useReveal.ts`, `src/styles/main.css`, `About.tsx`, `Skills.tsx`, `Experience.tsx`, `HeroText.tsx`
+- **Status:** committed as `797a390`. **Accepted deviation:** the About statement reveals as one unit, not line by line (architecture §5.5).
 - **Done when:**
-  - the hero entrance is a CSS animation under `html.js`;
+  - the hero entrance is a CSS animation under `html.js`, with fill mode `backwards`, so no transform or stacking context is left after it;
+  - each reveal unit is its own trigger, with a static `--i`, `--g`, `--r` or `--rm` in the markup; on desktop, Skills shares one `data-reveal-wide` trigger; transitions sit only on `[data-revealed]`; every hide is under `screen and (prefers-reduced-motion: no-preference)`, so print shows everything (§5.5);
   - the About lines and path line, the Skills rows (desktop column stagger, mobile group order) and the Experience entry fades and tick travel follow the scroll score (§5.5);
   - nothing is hidden with JS off or before hydration;
   - under reduced motion, everything shows whole and the tick jumps.

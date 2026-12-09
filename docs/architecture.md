@@ -1,6 +1,6 @@
 # Architecture
 
-> Owned by **architect**. Last updated 2026-12-09 (first version for Phase 4, then updated for ui-designer's P2 to P4 outputs and for the move of the frontend into `app/`).
+> Owned by **architect**. Last updated 2026-12-10 (brought in line with the committed hero scrub, reveals and nav in `bbfe7ad`, `08a7f62`, `797a390` and `3b3e66c`, and with the hero crop rules and the compact rail already in the code). First written 2026-12-09 for Phase 4, then updated for ui-designer's P2 to P4 outputs and for the move of the frontend into `app/`.
 > Binding rules are in `.claude/CLAUDE.md`. The design spec (sections, components, motion tables) is `design-system/claude.md`. This file says how the site is built from them. When the two disagree on how something looks or moves, `design-system/claude.md` wins; when they disagree on how it is built, this file wins. Tell architect either way.
 
 ## 1. What the site is
@@ -10,8 +10,8 @@
 - **Sections, top to bottom:** Hello (hero), About, Skills, Experience, Projects, Contact, then the footer.
 - **No project pages.** Project rows are static content: not links, not focusable.
 - **Navigation** (ui-designer's P4 build calls, 2026-12-09, in `design-system/claude.md`):
-  - **The nav bar:** fixed and 72px tall at every width, with the home link (owl and wordmark) and a "CV" link. It is transparent over the hero; past the hero it takes `paper` and a bottom `rule` hairline (§5.4).
-  - **The section rail:** on the right at 1024px and wider, with six items like the menu. It is **a clickable scroll-progress bar** (user decision, 2026-12-09): each item is a label and a pill that fills with ink as you read that section. Its centre sits at `top: 42.4svh; translate: 0 -50%`. Over the hero it is labelled. Past the hero it folds to its pills in the gutter and opens as a paper panel on hover or focus (§5.4).
+  - **The nav bar:** fixed and 72px tall at every width, with the home link (owl and wordmark) and a "CV" link. It is transparent over the hero; once the hero text would pass under it, it takes `paper` and a bottom `rule` hairline (§5.4).
+  - **The section rail:** on the right at 1024px and wider, with six items like the menu. It is **a clickable scroll-progress bar** (user decision, 2026-12-09): each item is a label and a pill that fills with ink as you read that section. Its centre sits at `top: 42.4svh; translate: 0 -50%`. **It is compact by default:** its pills sit in the gutter and it opens as a paper panel on hover or focus. Over the hero it shows its labels only where they clear the moon (§5.4).
   - **The menu:** a menu button below 1024px opens a full-height menu sheet (a modal dialog).
 
 ### Section ids and anchors
@@ -310,26 +310,35 @@ design-system/tokens.json ──build-tokens.mjs──► app/src/styles/tokens.
 
 ```
 <section id="hello" class="hero-track">          height: var(--scroll-hero-track) (260svh); 100svh when reduced or without JS
-  <div class="hero-scene">                       position: sticky; top: 0; height: 100svh; overflow: clip
-    <div class="scene-box scene-desktop">        hidden below lg
-      …layers…                                   absolutely placed in scene units (below)
+  <div class="hero-scene" data-gone?>            position: sticky; top: 0; height: 100svh; overflow: clip; container-type: inline-size
+    <div class="scene-frame max-lg:hidden">      the desktop scene
+      …layers…                                   absolutely placed in scene units (below); Grain is the last layer
     </div>
-    <div class="scene-box scene-mobile">         hidden at lg and up
+    <div class="scene-frame lg:hidden">          the mobile scene (plus the tablet floor, below)
       …layers…
     </div>
-    <div class="grain" aria-hidden="true">       one tiled overlay over the scene, under the text
-    <HeroText />                                 the real h1 (night copy) plus an aria-hidden day copy
+    <div class="scene-frame">                    HeroText: the real h1 (night copy) plus an aria-hidden day copy
   </div>
-</section>                                       the track itself is observed for heroGone (§5.4)
+</section>                                       the track itself is observed for heroGone and navSolid (§5.4)
 ```
 
-- **The scene box gives one coordinate system per breakpoint.** It has the design frame's aspect ratio:
-  - 1440 x 900 on desktop, 390 x 844 on mobile;
-  - its width is `max(100%, 100svh * W / H)`, so it always covers the viewport;
-  - it is anchored at the bottom centre (`left: 50%; bottom: 0; translate: -50% 0`), which is the CSS form of `xMidYMax slice`.
-- Every layer is positioned in percent of that box (`x / W`, `y / H`), so the SVG layers and the gradient `div`s scale together, at any viewport size.
-- **Bottom anchoring keeps the text on its ground.** The mobile hero text sits on the near pines' flat ground, and that ground carries its contrast. The text block is therefore placed in scene units too, and a short phone crops sky from the top, never ground from under the text.
-- **Tablet (768 to 1023) is not drawn.** Below `lg` the site uses the mobile layout. A 390 x 844 box covering a 768 x 1024 viewport would be about 1660px tall and would crop away the moon and owl. So from 768 to 1023 the mobile box is **fitted to the height instead** (`height: 100svh`, width by aspect, centred). The sky, glow, fog and fade layers break out to the full viewport width; they are gradients, so they have no edge. The pine layers end at the box's sides, and this is a known gap. ui-designer reviews the 768 and 1024 screenshots (plan task 7) and either accepts it or draws a tablet hero frame. This is flagged as a risk (section 11).
+- **The scene frame gives one coordinate system per breakpoint.** It has the design frame's aspect ratio:
+  - 1440 x 900 on desktop, 390 x 844 on mobile (`Hero.tsx` passes `W`, `H`, the moon's top and the text box from `hero-layout.json` to CSS as `--w-d`, `--h-d`, `--moon-y-d`, `--text-*-d` and their `-m` twins);
+  - its width is `max(100%, 100svh * W / H)`, so it always covers the viewport, and it is centred (`left: 50%; translate: -50% 0`).
+- Every layer is positioned in percent of that frame (`x / W`, `y / H`), so the SVG layers and the gradient `div`s scale together, at any viewport size.
+- **The hero text has its own `scene-frame`** over the scenes, so it is placed in the same scene units and moves with its ground.
+- **Crop rules** (`.scene-frame` in `main.css`). The frame's height is `--frame-h = max(100svh, 100cqw * H / W)`, and everything above 100svh is overflow that has to be cropped:
+  - **Bottom first, but the moon stays below the bar.** The frame is pulled up by `--shift`, which is the whole overflow (bottom-anchored, the CSS form of `xMidYMax slice`) unless that would put the moon's top above the nav bar's bottom plus `space-sm`. The shift stops there, and the rest of the overflow is cropped off the **bottom** of the scene instead. So a wide or short screen keeps the moon in view, and loses ground under the text before it loses sky.
+  - **`Paper Fade` stays on the viewport's bottom edge:** it is translated up by the part of the frame cropped off the bottom, so the dawn still meets About on paper.
+  - **The text never leaves the page gutter:** its `left` is `max(the design x, the frame's visible left edge + the gutter)`, with `gutter-mobile` below 1024 and `gutter` from 1024. From 1024 its width is `layout-hero-text`.
+- **Tablet (768 to 1023) is not drawn.** Below `lg` the site uses the mobile layout. A 390 x 844 frame covering a 768 x 1024 viewport would be about 1660px tall and would crop away the moon and owl. So from 768 to 1023:
+  - the mobile frame is **fitted to the height** (`--frame-h: 100svh`, width by aspect, centred);
+  - the gradient layers marked `data-bleed` (the sky stops, `Dawn Glow`, the `Mist` bands, `Low Mist`, `Front Fog`, `Paper Fade`, `Grain`) run out to the full viewport width. They are gradients, so they have no edge;
+  - the drifting `Mist` bands are widened by `--distance-fog-drift` (half the drift on each side), so no edge strip shows as they move;
+  - a **tablet floor** (`tree-near`, from y 480 of 844, fading in over its top third) continues the ground past the frame's sides;
+  - the pines, branch and stratus layers fade out at the frame's sides (a 12% side mask), and `Edge Fog L` and `Edge Fog R` are hidden, because with no frame edges they would draw them.
+
+  ui-designer reviews the 768 and 1024 screenshots (plan task 7) and either accepts this or draws a tablet hero frame. This is flagged as a risk (section 11).
 - **Both scenes are in the HTML,** and CSS shows one. That is the only way the prerendered HTML is right at every width without a hydration mismatch. A hidden scene's mask images are not fetched, and its motion values cost almost nothing.
 
 ### 5.2 How the layers are drawn
@@ -341,7 +350,7 @@ design-system/tokens.json ──build-tokens.mjs──► app/src/styles/tokens.
 | Moon disc | `div`, radial or solid `moon`, blur 0.4px | `hero-layout.json` |
 | Owl, owl rim, owl lids | inline SVG: `OwlMark` (evenodd, so the moon shows through the eye rings); the rim is a second `OwlMark` at about 102% with `blur(1.5px)`; the lids are a small stroked SVG | `owl-mark.svg` and `hero-layout.json` |
 | Stars | absolutely placed `span`s, 12 desktop and 7 mobile, each with its own size and opacity | `hero-layout.json` |
-| Grain | one `div` with a tiled `data:` SVG background (`feTurbulence`, rendered once by the browser and cached), at about 6% opacity, never animated | built in CSS; never the export's 2.9MB WebP |
+| Grain | the `Grain` layer: one `div` with a tiled 128 x 128 PNG background (`app/src/assets/hero/grain.png`, generated with the masks), never animated | `build-hero-masks.mjs` renders the pen.dev shader (`design-system/assets/grain.glsl`, strength 0.06); never the export's 2.9MB WebP |
 
 - **Why masks and not inline paths for the pines:** `hero-scene.json` holds roughly 100 to 180 KB of path data for the two breakpoints. Inline SVG in a prerendered, hydrated app ships every path twice: once in the HTML and once in the JS bundle that React needs for hydration. The design intent is kept: the paths come from `hero-scene.json`, are drawn as vectors and are filled from tokens. Masks also keep them out of the JS budget, and the browser fetches only the visible breakpoint's files and caches them.
 - `app/scripts/build-hero-masks.mjs` reads `design-system/assets/hero-scene.json`, resolved from its own file location (§2.1), and writes one SVG per path per breakpoint to `app/src/assets/hero/`: `viewBox="0 0 W H"`, `preserveAspectRatio="none"`, black fill, fill rule as noted in the JSON. It runs in `predev` and `prebuild`; its output is gitignored, so it can't drift.
@@ -359,13 +368,20 @@ design-system/tokens.json ──build-tokens.mjs──► app/src/styles/tokens.
 ```ts
 export type Track = readonly (readonly [p: number, value: number])[];    // e.g. [[0, 0.55], [0.35, 0.95], [0.7, 0.7], [1, 0.85]]
 export interface LayerTracks {
-  opacity?: Track; x?: Track; y?: Track;
-  fogCopies?: true;                     // night and dawn children, crossfaded over p 0.45 to 0.6
-  staticOpacity?: number;               // value under reduced motion and without JS, when it isn't the p 0 value
+  opacity: Track;                       // every layer has one; a one-stop track holds its value
+  x?: Track;                            // translateX in px
+  y?: Track;                            // translateY in px
 }
+export function valueAt(track: Track, p: number): number;            // linear between stops, clamped to the first and last
+export const fogNight: Track;          // [[0, 1], [0.45, 1], [0.6, 0]]: the fog bands' night copy
+export const fogDawn: Track;           // [[0, 0], [0.45, 0], [0.6, 1]]: their dawn copy
+export const nearGroupY: Track;        // [[0, 0], [1, distance.parallaxNear]]: the near group's parallax
 export const desktopTracks: Record<LayerName, LayerTracks> = { … };
 export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spreads desktop, then overrides (below)
 ```
+
+- **The fog crossfade and the near parallax are module-level tracks,** not per-layer flags. A fog band is recognised by its paint (`hero-layout.json` gives it `night` and `dawn` paints), so `LayerTracks` needs no `fogCopies` field.
+- **There is no `staticOpacity`.** A layer's static value is its p 0 value, which `layers.ts` writes into the SSR `style` (`valueAt(track.opacity, 0)`). The one exception, the desktop `Paper Fade`, is a CSS rule on `data-static="paper-fade"` (§5.6).
 
 - **`mobileTracks` overrides,** from the Motion section's "five differences":
   - `Moon`, `Moon Halo`, `Moon Glow`: Y +100 at 0.35, then +440 (`distance.moonSetMobile`) by 0.6;
@@ -374,10 +390,14 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 
   `Edge Fog R`'s position and the lid scale are geometry, so they live in `hero-layout.json`, not in the tracks.
 - `layers.ts` joins `hero-layout.json` (geometry and paint) with `tracks.ts` (motion) by layer name, which gives `LayerSpec[]` per breakpoint. `Scene` maps over it. **There is no hand-written JSX per layer.**
-- `SceneLayer` calls `useTransform(p, track.map(t => t[0]), track.map(t => t[1]))` for each track it has (the default clamp, linear) and renders an `m.div` with `style={{ opacity, x, y }}`. When a layer has no track, it renders a plain `div`, so it calls no hooks it doesn't need.
+- **`useTrack(track)`** (`app/src/sections/hero/useTrack.ts`) turns a track into a MotionValue with a **function transformer:** `useTransform(source, v => valueAt(track, v))`. The source is the hero's `p`, or a constant `useMotionValue(0)` when the track is `undefined`, so the hook is always called the same way. Motion writes the value straight to the element, with no React render per frame.
+- **`SceneLayer`** wraps each layer in a `Frame`. A layer whose tracks move (an opacity track with more than one stop, or any `x` or `y`) renders `Moving`: a `motion.div` with `opacity` and, only where the layer has them, `x` and `y`. A layer with nothing to move renders a plain `div`, so it calls no hooks.
+- **Why a function and not the range form** `useTransform(p, offsets, values)`: `valueAt` is the same function `tracks.test.ts` pins, so the code and the test can't disagree. The DevTools trace of a full scrub is already composite-only (plan task 8). **Open point, optional:** the range form could let Motion hand the scrub to the browser's scroll timeline (`ScrollTimeline`), off the main thread. Try it only if a phone drops frames in Phase 5.
 - **Compound motions nest instead of doing maths:**
-  - **Fog colour:** a band's wrapper carries the band's opacity and drift from the table. It has two children: the `fog-night` copy (opacity 1 to 0 over p 0.45 to 0.6) and the `fog-dawn` copy (0 to 1). Opacities multiply, so the result is exactly the spec.
-  - **Parallax groups:** the near group (near pines, branch, owl) is one wrapper with `y: [[0, 0], [1, 48]]`, and its children carry only their own opacity.
+  - **Fog colour:** a band's wrapper carries the band's opacity and drift from the table. It has two `FogCopy` children: the night copy (`fogNight`, 1 to 0 over p 0.45 to 0.6) and the dawn copy (`fogDawn`, 0 to 1). Opacities multiply, so the result is exactly the spec.
+  - **Parallax groups:** the near group (near pines, branch, owl) is one `motion.div` wrapper (`data-group="near"`, `data-move`) on `nearGroupY`, 0 to 48px, and its children carry only their own opacity.
+- **`will-change`** (`main.css`): `will-change: transform, opacity` goes on `[data-blur]` and `[data-move]` elements only, and only under `html.js`, `prefers-reduced-motion: no-preference` and `.hero-scene:not([data-gone])`. `Hero` sets `data-gone` from `heroGone`, so the layers are released once the hero has passed under the nav.
+  - **The `FogCopy` children are deliberately not promoted.** Promoting them would add two compositor layers per fog band. The trade is two one-frame paint bursts, when the crossfade starts at p 0.45 and ends at p 0.6, in exchange for less GPU memory.
 - **The steepened tracks are listed as extra stops,** not as special cases: the pre-dawn sky (0.38 at 0.48, 0.8 at 0.52), the mobile fade to paper (0.15 at 0.48, 0.8 at 0.52), the lids (0.82 to 0.9) and the branch dawn copy (0.45 to 0.6).
 - **`tracks.test.ts`** pins the table. For every layer it checks the value at p 0, 0.35, 0.7 and 1 (and at the extra stops) against the spec, using a small `valueAt(track, p)` helper. It also checks that every layer name in `hero-layout.json` has an entry in the tracks (or is marked static), and the other way round, which catches a layer renamed in pen.dev.
 - **When the spec changes,** ui-designer updates `design-system/claude.md` and tells frontend-dev, who updates `tracks.ts`. The test makes a half-done update fail.
@@ -387,18 +407,21 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 - `HeroProgress` (context) provides:
   - `p`: `useScroll({ target: trackRef, offset: ["start start", "end end"] }).scrollYProgress`;
   - `heroGone`: true once the whole hero track has passed under the 72px nav. One IntersectionObserver watches the track (`rootMargin: "-72px 0px 0px 0px"`), and each entry goes through `isHeroGone(isIntersecting, trackBottom)` in `sectionMath.ts`: out of view **and** the track's bottom above the 72px line (so a track below the viewport is not "gone").
-    - **Why the track, not a 1px sentinel:** an instant jump past a sentinel from above (an anchor jump, a fast scrollbar drag) takes it from out of view below to out of view above, so its state never changes and the observer never fires. The track is in view whenever the page is in the hero, so leaving it is always a change (comment at `HeroProgress.tsx:39`).
+    - **Why the track, not a 1px sentinel:** an instant jump past a sentinel from above (an anchor jump, a fast scrollbar drag) takes it from out of view below to out of view above, so its state never changes and the observer never fires. The track is in view whenever the page is in the hero, so leaving it is always a change (the comment in `HeroProgress.tsx`, above `observer.observe(track)`).
+    - `heroGone` drives the scene's `data-gone` (which releases `will-change`, §5.3), the rail's fold and the reduced-motion tone. **It no longer drives the nav bar.**
+  - `navSolid`: true once the top of the hero text would pass under the 72px bar, a little before `heroGone`. A second IntersectionObserver watches the same track with `rootMargin: -(72 + lead)px 0 0 0`, where `lead` is the scene's bottom minus the text's top (measured on mount and on `resize`). Each entry goes through `isTextUnderNav(isIntersecting, trackBottom, lead)` in `sectionMath.ts`, which is `isHeroGone` with the line moved down by `lead`. The context exposes `navSolid || heroGone`, so the bar is solid whenever the hero is gone too.
 - **Tone:** `tone = reduced ? (heroGone ? "day" : "night") : (p >= 0.5 ? "day" : "night")`, set with `useMotionValueEvent`. React state changes only when the tone flips, not on every frame.
-  - The nav and rail carry it as `data-tone`. **The rail's night-tone rules apply only under `html.js`;** without JS the rail is compact over content, in day tone.
+  - The rail and the hero text carry it as `data-tone`. **The nav carries `navSolid ? "day" : tone`:** a solid bar is paper, so it is always in day tone. **The rail's night-tone rules apply only under `html.js`;** without JS the rail is compact over content, in day tone.
   - **Focus rings** read `--focus-ring`, which `[data-tone="night"]` sets to `focus-on-dark` and `[data-tone="day"]` to `focus`. An element outside any toned ancestor has no `--focus-ring` yet (follow-up in plan task 6c).
   - The nav, rail and menu button switch tone by a class, with a 160ms colour transition (none under reduced motion).
   - The hero's secondary link ("Get in touch") switches the same way. The primary button never changes.
   - The headline and lede crossfade instead: the night copy goes 1 to 0 and the day copy 0 to 1 over p 0.48 to 0.52. The day copy is `aria-hidden` and is a `div`, not a second `h1`.
-- **The nav bar** (P4 (b)):
-  - fixed and 72px tall at every width;
-  - in the hero it is transparent, and its content sits at y 28 as drawn (`translateY(16px)` inside the bar);
-  - when `heroGone`, it takes `paper` and a 1px bottom `rule`, and its content moves to y 12, vertically centred. Both happen over `duration.fast`, the move with `ease-out`;
-  - past the hero the brand is `ink`, and the CV link is the day-tone `link` Button at the right gutter;
+- **The nav bar** (P4 (b); `Nav.tsx` and `.site-nav` in `main.css`):
+  - fixed and 72px tall at every width (`position: absolute` without JS, §5.6);
+  - in the hero it is transparent. From 1024 its content sits 16px low, at y 28 as drawn (`translate: 0 var(--space-md)` inside the bar); at 390 it is centred in the bar;
+  - **when `navSolid`** (the hero text's top would pass under the bar, see above) it takes `data-solid`: `paper`, a 1px bottom `rule`, day tone, and its content moves to the centre of the bar. The colours change over `duration.fast`, the move over `duration.fast` with `ease-out`;
+  - **why not `heroGone`:** the hero text sits well above the track's bottom, so waiting for `heroGone` let the headline scroll under a transparent bar and show through it;
+  - once solid, the brand is `ink`, and the CV link is the day-tone `link` Button at the right gutter;
   - under reduced motion there are no transitions.
 
   Drawn as `Nav · 1440 · over content` and `Nav · 390 · over content`.
@@ -406,13 +429,14 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - **Each item** is a 44-tall link: the label, then a pill. The pill is a `span` track, 10 x 32, with a 1.5px border and radius 5px. Inside it sits the rod, an `m.span` 4 x 26 placed 3px in, radius 2, with `origin-top` and `style={{ scaleY }}`.
   - **Colours:** day tone is track `ink-2` and rod `ink`; night tone is `night-ink-2` and `night-ink`. The tone switches at p 0.5 by class.
   - **The pill is `aria-hidden`;** the label names the link.
-  - **Three layout states, all CSS:** a class driven by `heroGone`, plus `:hover` and `:focus-within`.
+  - **Three layout states, all CSS.** **Compact is the default** (`.rail` with no attribute). Labelled is a `data-hero` attribute under `html.js`, and expanded is `:hover` or `:focus-within`.
+  - **`data-hero` is set only while the hero is on screen (`!heroGone`) and the labels clear the moon.** `useRailLabelled` in `Rail.tsx` reads the labels' left edge in the labelled position (forced for the read with no transition, then restored before any frame) and passes it to `isRailLabelled` in `railLabels.ts`: the labels must sit at least `RAIL_MOON_CLEARANCE` (24px, `space-lg`, pinned by a test) right of the moon's right edge, computed for the covering scene at the current viewport. It measures on mount, on `resize` and after `document.fonts.ready`, never on scroll. The first switch to labelled at load has no slide.
 
   | State | When | Look |
   | --- | --- | --- |
-  | Labelled | in the hero, until `heroGone` | as drawn in the hero frames; items' right edge 68px from the viewport edge (pills at viewport − 86 to − 76); night or day tone from `tone` |
-  | Compact | `heroGone`, **and always without JS** | translated 44px right, no vertical move (items' right edge 24px from the viewport edge, pills at viewport − 42 to − 32, 38px clear of the content column at 1440); labels at `opacity: 0`, still in the accessibility tree (never `display: none` or `visibility: hidden`); each item a 44 x 44 link with its pill 8px in from the right; day tone |
-  | Expanded | compact plus `:hover` or `:focus-within` | a `paper` panel with a 1px `rule` border, `rounded-control` and `p-xs`, its right edge at viewport − 16; labels at full opacity in the day states (current `ink` at 600); the pills don't move, the panel grows left over the content; no shadow |
+  | Labelled | `data-hero`: in the hero, until `heroGone`, where the labels clear the moon | as drawn in the hero frames; items' right edge 68px from the viewport edge (pills at viewport − 86 to − 76); night or day tone from `tone` |
+  | Compact | the default: past the hero, in the hero where the labels would cross the moon, **and always without JS** | translated 44px right of labelled, no vertical move (items' right edge 24px from the viewport edge, pills at viewport − 42 to − 32, 38px clear of the content column at 1440); labels at `opacity: 0`, still in the accessibility tree (never `display: none` or `visibility: hidden`); each item a 44 x 44 link with its pill 8px in from the right; day tone, or night tone over the hero |
+  | Expanded | compact plus `:hover` or `:focus-within` | a `paper` panel with a 1px `rule` border (an inset outline, so the pills don't shift), `rounded-control` and `p-xs`, its right edge at viewport − 16; labels at full opacity in the day states (current `ink` at 600); a night-tone compact rail switches to day colours when it opens; the pills don't move, the panel grows left over the content; no shadow |
 
   - **Layout motion:** the fold fades the labels over `duration.fast` and translates over `duration.base` with `ease-out`; expanding and collapsing fade over `duration.fast`. These are CSS transitions, instant under reduced motion. The fills are a separate system (next bullet), and they still run under reduced motion.
 
@@ -442,14 +466,14 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
     - Contact may not reach the line; the jump stops at `max`, where every pill is full because of the clamp.
   - **Without JS:** the server render runs with `scrollY` and `p` at 0, so every rod is in the HTML as `scaleY(0)`, the empty pills. The links still jump.
   - **At every width:** the rail is in the HTML at every width and hidden by CSS below 1024. That keeps server and client markup identical. Its six fills cost six transform writes per scroll frame even while hidden, which is negligible. The mobile menu takes its current link from the same context.
-- **`will-change`:** blurred layers get `will-change: transform, opacity` only while the hero is on screen (a class driven by `heroGone`).
+- **`will-change`:** see §5.3. It is released by the scene's `data-gone`, which follows `heroGone`, not `navSolid`.
 
 ### 5.5 Other sections
 
 | Section | Mechanism | Why |
 | --- | --- | --- |
-| Hero page-load entrance | CSS `@keyframes` under `html.js`, `animation-delay: calc(var(--i) * 80ms)`, `fill-mode: both` | runs before hydration, so there's no flash, and it ends visible even if React fails |
-| About kinetic lines, Skills reveal, Experience entry fade | `useReveal`, in an effect after hydration, arms only the elements that are below the fold (`data-reveal-armed`), which CSS hides; it sets `data-revealed` once one is 30% visible, and a CSS transition plays the motion, with `--i` per line or row for the stagger. Elements already on screen at load are never armed. The line and row masks are `overflow: clip` wrappers | no motion/react code; the prerendered HTML is the finished state; if hydration fails, nothing is ever hidden |
+| Hero page-load entrance | CSS `rise-in` keyframes on `.hero-in` under `html.js`, `animation-delay: calc(var(--i) * var(--scroll-stagger))` (80ms), fill mode **`backwards`**. It sits on plain wrappers (the headline line spans, the lede and actions wrappers), because the `h1` and the lede copies carry motion opacity | runs before hydration, so there's no flash, and it ends visible even if React fails. `backwards`, not `both`: once the animation ends, the element drops its animation values and rests on its own style, so no transform or stacking context is left behind |
+| About, Skills and Experience reveals | `useReveal`, in an effect after hydration, arms only the `[data-reveal]` units that are below the fold (`data-reveal-armed`, which CSS hides) and sets `data-revealed` once a unit's trigger is 30% visible. Details below the table | no motion/react code; the prerendered HTML is the finished state; if hydration fails, nothing is ever hidden |
 | Experience active entry and tick | `useActiveId(entries, "-50% 0px -50% 0px")`; the tick is a CSS `transform` transition (320ms `ease-out`); company colour by class | the entry rule (its middle at the viewport middle) differs from the sections' 72px trigger line, so it keeps its own hook |
 | Rail fills | `SectionProgress` (§5.4): metrics measured on resize and load, fills as `useTransform` over the shared `scrollY` (Hello over `p`) | scroll-linked and linear; no per-frame layout read or React render; still runs under reduced motion, because it shows state |
 | Experience sticky index (desktop) and sticky heads (mobile) | `position: sticky` only | layout, not motion, so it stays under reduced motion |
@@ -458,7 +482,13 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Back to the night sky | `window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })` | the hero plays back to night on the way up |
 | Anchor links | `html { scroll-behavior: smooth }` inside `@media (prefers-reduced-motion: no-preference)` only | native, with no smooth-scroll library |
 
-- **motion/react** is imported as `LazyMotion` with `domAnimation` and `m.*` components, which keeps the bundle small. Only the hero, the footer owl and the plate use it.
+- **How the reveals work** (`useReveal.ts`, and the reveal rules in `main.css`):
+  - **One trigger per unit.** Each `[data-reveal]` element is a unit, and it is its own trigger. **On desktop, Skills shares one trigger:** its `Container` carries `data-reveal-wide`, so from 1024 its three columns and the "Also" group reveal together, whatever their heights.
+  - **The stagger is static, in the markup:** `--i` orders About's items, `--g` the Skills groups (columns 120ms apart, desktop only), `--r` the rows down a column, and `--rm` the rows of a phone's two-column list, so both columns rise in step. Experience entries are the one exception: they carry `data-reveal-batch`, and entries revealed in the same observer batch get `--i` 0, 1, 2 at that moment.
+  - **Arming is instant.** Transitions sit only on `[data-revealed]` elements, so only the reveal itself animates.
+  - **Every hide is inside `@media screen and (prefers-reduced-motion: no-preference)`,** so print shows everything, and under reduced motion nothing is armed in the first place.
+  - **Accepted deviation from the scroll score:** the About statement reveals as one unit (`.reveal-item`, `--i` 0), not line by line. The path follows (`--i` 1), and its line then draws.
+- **motion/react** was planned as `LazyMotion` with `domAnimation` and `m.*` components, to keep the bundle small. **The code so far imports the full `motion` component** (`HeroText`, `Scene`, `SceneLayer`). See §13: check the JS budget (§7) before deciding whether to switch.
 
 ### 5.6 Reduced motion and no JS
 
@@ -473,7 +503,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - the footer owl perched.
 
   These rules use `!important` on the few elements whose SSR inline style holds a p = 0 value. They are marked `data-static="…"` so they're easy to find.
-- **Under reduced motion with JS,** `Hero` passes a constant `motionValue(0)` instead of the scroll progress, so no layer moves, and tone comes from `heroGone`. The menu sheet appears at once, the Experience tick jumps, the plate appears fixed with no follow, scale or nudge, and "Back to the night sky" jumps.
+- **Under reduced motion with JS,** `HeroProgress` provides a constant `useMotionValue(0)` instead of the scroll progress, so no layer moves, and tone comes from `heroGone`. The nav still turns solid, in day tone, on `navSolid`, when the hero text's top would pass under the bar. The menu sheet appears at once, the Experience tick jumps, the plate appears fixed with no follow, scale or nudge, and "Back to the night sky" jumps.
 - **Without JS:**
   - the nav is `position: absolute`, so it scrolls away with the hero instead of sitting in night tone on paper;
   - the rail shows in its compact state, with empty pills (P4 (a)). Its links are plain anchors, and its expand is pure CSS (`:hover`, `:focus-within`), so it works without JS; only the fills and `aria-current` need JS;
@@ -600,7 +630,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Spec | Checks |
 | --- | --- |
 | `page.spec.ts` | no console errors or warnings (hydration mismatches included); one `h1`; landmarks present; every `#anchor` resolves to an id; no horizontal overflow at any width; placeholders render as text, not links |
-| `hero.spec.ts` | scrolls the track to p 0, 0.35, 0.5, 0.7 and 1 (`scrollTo(trackTop + p * (trackHeight - innerHeight))`, then waits two animation frames); saves screenshots to compare by eye with `docs/designs/light/hero-*.png`. No pixel diff against pen.dev exports, which won't match a browser render. Also checks that the nav, rail and menu button switch tone at 0.5; that past the hero the nav fills and the rail folds to pills that don't overlap the content column at 1024 and 1440; and that the rail expands on hover and on focus |
+| `hero.spec.ts` | scrolls the track to p 0, 0.35, 0.5, 0.7 and 1 (`scrollTo(trackTop + p * (trackHeight - innerHeight))`, then waits two animation frames); saves screenshots to compare by eye with `docs/designs/light/hero-*.png`. No pixel diff against pen.dev exports, which won't match a browser render. Also checks that the nav, rail and menu button switch tone at 0.5; that the nav turns solid (paper, day tone) before any hero text reaches the bar, and that past the hero the rail folds to pills that don't overlap the content column at 1024 and 1440; and that the rail expands on hover and on focus |
 | `menu.spec.ts` | at 390: open, focus on the first link, Tab stays inside, Esc closes and focus returns to the button; a link closes the menu and lands on its section; the page doesn't scroll while the menu is open |
 | `a11y.spec.ts` | `@axe-core/playwright` with no serious or critical violations, at 390 and 1440, at p 0 and below the hero; the skip link is the first Tab stop and moves focus to `#main` |
 | `rail.spec.ts` (1440 and 1024) | for each of About, Skills, Experience and Projects, clicking its rail link and waiting for the scroll to settle (two equal `scrollY` reads a frame apart) leaves the section's top at 72px ± 1 from the viewport top; the earlier pills read `scaleY` 1 (from the computed transform matrix), the clicked pill reads 0 and has `aria-current="location"`, and the later pills read 0. Scrolling to the bottom leaves every pill at 1 with Contact current. Clicking Contact makes Contact current, and if the jump stopped at `max`, every pill is 1. Clicking Hello returns to the top with every pill at 0. Midway through a section, its pill is between 0 and 1 and matches `progressAt` within 0.02. Over the hero, Hello's pill matches the scrub progress at p 0.35 and 0.7. After a resize from 1440 to 1024, a click still lands right, which shows the metrics re-measure |
@@ -716,6 +746,11 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Mobile layout below 1024 (`lg`), desktop at 1024 and up | the sticky Experience diptych and the rail need the width; tablet is not drawn |
 | The rail as a scroll-progress bar (user decision, 2026-12-09): metrics measured on resize and load into MotionValues, fills via `useTransform` over one shared `scrollY`, Hello over the hero's `p`; the current section from the same metrics, replacing the IntersectionObserver for sections | no per-frame layout read and no per-frame React render; the fill and `aria-current` can never disagree; native anchors mean no click code |
 | Past the hero, the rail folds to its pills in the gutter and expands on hover or focus; the nav takes a 72px paper bar at every width (ui-designer, P4, 2026-12-09) | keeps desktop section navigation without reflowing three sections; one bar rule at all widths; the compact rail works without JS |
+| The nav turns solid on `navSolid` (the hero text's top reaches the bar), not on `heroGone`; a solid nav is always day tone. `heroGone` keeps driving `data-gone`, the `will-change` release and the rail (2026-12-10, `3b3e66c`) | the headline must never show through a transparent bar; the scene's layers can stay promoted until the hero has really gone |
+| The rail is compact by default and shows its labels over the hero only where they clear the moon by `space-lg` | the compact rail is also the no-JS state, and labels must never sit on the moon at any viewport |
+| Hero tracks as MotionValues from a function transformer over `valueAt`; `will-change` only on `[data-blur]` and `[data-move]` while the hero is on screen, and never on the fog colour copies | one function for the code and the test; the trace is composite-only; fewer compositor layers, for two one-frame paint bursts |
+| The hero frame is bottom-anchored, but its upward shift is capped to keep the moon below the bar; the rest is cropped off the bottom | the moon and owl are the hero's subject; ground under the text is the cheaper loss |
+| The hero entrance uses fill mode `backwards`; reveal hides are screen-only and transitions sit only on `[data-revealed]` | no transform or stacking context left after the entrance; print shows everything; arming never animates |
 | `VERCEL_PROJECT_PRODUCTION_URL` for canonical, OG and the sitemap | no invented domain; local builds stay valid |
 
 ## 13. Open items
@@ -724,5 +759,11 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 
 - P1 to P4 are done (2026-12-09). The decisions are under "Build calls (P4)" in `design-system/claude.md`.
 - Still open: reviewing the tablet hero (768 to 1023) and short-laptop screenshots from plan task 7 (§5.1). ui-designer either accepts them or draws a tablet hero frame.
+- For the record: the About statement reveals as one unit, not line by line (accepted deviation, §5.5).
+
+**For frontend-dev (optional, not blocking):**
+
+- **Scroll timeline:** the hero tracks use a function transformer (§5.3). The range form `useTransform(p, offsets, values)` could let Motion run the scrub on the browser's scroll timeline. The current trace is already composite-only, so try this only if a real phone drops frames in Phase 5.
+- **`LazyMotion`:** the code imports the full `motion` component, not `LazyMotion` with `m.*` (§5.5). Compare the build's initial JS with the 110 KB budget (§7) in task 11. Switch only if it is over or close.
 
 **For the user:** see the open questions in `docs/plans/phase-4-build.md`.
