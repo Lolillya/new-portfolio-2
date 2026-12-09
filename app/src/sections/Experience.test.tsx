@@ -18,13 +18,17 @@ test("the section heading is the one h2 and each entry has its tags", () => {
   const articles = screen.getAllByRole("article");
   expect(articles).toHaveLength(entries.length);
   articles.forEach((article, i) => {
-    expect(within(article).getAllByRole("listitem").map((li) => li.textContent)).toEqual(entries[i]!.tags);
+    expect(
+      within(article)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual(entries[i]!.tags);
   });
 });
 
 test("the desktop index pane and the mobile ticks are aria-hidden", () => {
   const { container } = render(<Experience />);
-  const index = container.querySelector("ol");
+  const index = container.querySelector("ol")?.parentElement;
   expect(index).toHaveAttribute("aria-hidden", "true");
   expect(index?.querySelectorAll("li")).toHaveLength(entries.length);
   const ticks = [...container.querySelectorAll("article > div > span[aria-hidden]")];

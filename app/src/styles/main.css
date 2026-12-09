@@ -239,6 +239,114 @@
     }
   }
 
+  /* Entrances and reveals: transform and opacity only. `screen` keeps print out (an unrevealed block would print blank), and the
+     hidden state needs html.js (the hero) or data-reveal-armed (set after hydration by useReveal): with scripting off, or if
+     hydration fails, nothing is hidden. Arming is instant; only the move to [data-revealed] carries a transition. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    /* backwards, not both: after the entrance the element drops its animation values and rests on its own style. */
+    html.js .hero-in {
+      animation: rise-in var(--duration-slow) var(--ease-out) backwards;
+      animation-delay: calc(var(--i, 0) * var(--scroll-stagger));
+    }
+
+    /* Resolved on the animated element itself, because a calc() with var() is substituted where it is declared. */
+    [data-reveal] :is(.reveal-item, .reveal-line, .reveal-title, .reveal-row, .reveal-fade) {
+      --stagger: calc(var(--i, 0) * var(--scroll-stagger));
+      --reveal-ease: var(--duration-slow) var(--ease-out);
+      /* Skills: columns 120ms apart (1.5 x 80ms) on desktop only; on a phone each group reveals as it scrolls in. */
+      --group-delay: 0ms;
+      /* Rows 40ms apart: down each column on desktop; at a phone's two-column lists, both columns in step. */
+      --row: var(--rm, var(--r, 0));
+      --row-delay: calc((var(--row) + 1) * var(--scroll-stagger) * 0.5);
+    }
+    [data-reveal-armed][data-reveal="entry"],
+    [data-revealed][data-reveal="entry"] {
+      --reveal-ease: var(--duration-slow) var(--ease-out);
+    }
+    @media (width >= theme(--breakpoint-lg)) {
+      [data-reveal] :is(.reveal-row, .reveal-fade, .reveal-title) {
+        --group-delay: calc(var(--g, 0) * var(--scroll-stagger) * 1.5);
+        --row: var(--r, 0);
+      }
+    }
+
+    /* About: the statement, then the path, rise; the path's line then draws (Y on desktop, X on mobile). */
+    [data-reveal-armed] .reveal-item {
+      opacity: 0;
+      transform: translateY(var(--distance-rise));
+    }
+    [data-reveal-armed] .reveal-line {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    /* Experience entries: from 0.3 with a 16px rise (two nudges). */
+    [data-reveal-armed][data-reveal="entry"] {
+      opacity: 0.3;
+      transform: translateY(calc(var(--distance-nudge) * 2));
+    }
+    /* Skills: titles fade, then the rows rise out of their clipped list items; the "Also" rows fade and rise. */
+    [data-reveal-armed] .reveal-title {
+      opacity: 0;
+    }
+    [data-reveal-armed] .reveal-row {
+      transform: translateY(100%);
+    }
+    [data-reveal-armed] .reveal-fade {
+      opacity: 0;
+      transform: translateY(var(--distance-nudge));
+    }
+    @media (width >= theme(--breakpoint-lg)) {
+      [data-reveal-armed] .reveal-line {
+        transform: scaleY(0);
+        transform-origin: top;
+      }
+    }
+
+    [data-revealed][data-reveal="entry"],
+    [data-revealed] :is(.reveal-item, .reveal-title, .reveal-fade) {
+      opacity: 1;
+    }
+    [data-revealed][data-reveal="entry"],
+    [data-revealed] :is(.reveal-item, .reveal-row, .reveal-fade, .reveal-line) {
+      transform: none;
+    }
+    [data-revealed][data-reveal="entry"] {
+      transition:
+        opacity var(--reveal-ease),
+        transform var(--reveal-ease);
+    }
+    [data-revealed] .reveal-item {
+      transition:
+        opacity var(--reveal-ease),
+        transform var(--reveal-ease);
+      transition-delay: var(--stagger);
+    }
+    [data-revealed] .reveal-line {
+      transition: transform var(--reveal-ease);
+      transition-delay: calc(var(--stagger) + var(--duration-slow) * 0.5);
+    }
+    [data-revealed] .reveal-title {
+      transition: opacity var(--reveal-ease);
+      transition-delay: var(--group-delay);
+    }
+    [data-revealed] .reveal-row {
+      transition: transform var(--reveal-ease);
+      transition-delay: calc(var(--group-delay) + var(--row-delay));
+    }
+    [data-revealed] .reveal-fade {
+      transition:
+        opacity var(--reveal-ease),
+        transform var(--reveal-ease);
+      transition-delay: calc(var(--group-delay) + var(--row-delay));
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--distance-rise));
+    }
+  }
+
   /* The hero scene: sticky in its track, one design frame per breakpoint, bottom-centred and covering the viewport
      (the CSS form of xMidYMax slice). The sizes and the text's place arrive as --w-*, --h-*, --text-*-* from Hero.tsx. */
   .hero-scene {
