@@ -72,9 +72,9 @@ test("motion.ts writes easings as plain arrays", () => {
   assert.match(build(tokens()).motion, /out: \[0\.16, 1, 0\.3, 1\],/);
 });
 
-test("pen.dev payload keeps 116 variables and the bare layout keys", () => {
+test("pen.dev payload keeps 119 variables and the bare layout keys", () => {
   const pen = JSON.parse(build(tokens()).pen);
-  assert.equal(Object.keys(pen).length, 116);
+  assert.equal(Object.keys(pen).length, 119);
   assert.equal(pen["font-weight-strong"], undefined); // weights are CSS-only, like the text weights
   assert.deepEqual(pen["nav-height"], { type: "number", value: 72 });
   assert.equal(pen["rail-top"], undefined); // a svh length is CSS-only

@@ -46,6 +46,9 @@
   --color-tree-3: #0C141E; /* Third pine layer, crisp. */
   --color-tree-near: #060A10; /* Near pines, the branch and the owl: the darkest, crispest layer. The mobile hero text sits on its flat ground. */
   --color-paper-0: #F4F6F800; /* Transparent end of the hero's fade to paper at the bottom of the scene (100%). */
+  --color-mist-scrim: #D8D5CF8C; /* Day-tone hero text scrim, 1024 to 1279 only: fog-dawn at 55% alpha, a mist band behind the hero text that softens the pine tops into fog. Fades to fog-dawn-0. Shown with the ink text copy. */
+  --color-dusk-scrim: #0B142073; /* Night-tone hero text scrim, 1024 to 1279 only: night-sky-mid at 45% alpha, the same band in dusk, deepening the brightening horizon behind night-ink. Fades to dusk-scrim-0. Shown with the night-ink text copy. */
+  --color-dusk-scrim-0: #0B142000; /* Transparent end of the dusk scrim (same hue, 0 alpha, so the fade has no grey band). */
 
   /* Font family */
   --font-display: "Besley"; /* Headings, the wordmark, project and company names. A Clarendon serif: its bracketed foot matches the serif 'l' that is the owl's body. */
