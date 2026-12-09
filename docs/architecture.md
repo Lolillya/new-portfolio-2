@@ -488,7 +488,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - **Arming is instant.** Transitions sit only on `[data-revealed]` elements, so only the reveal itself animates.
   - **Every hide is inside `@media screen and (prefers-reduced-motion: no-preference)`,** so print shows everything, and under reduced motion nothing is armed in the first place.
   - **Accepted deviation from the scroll score:** the About statement reveals as one unit (`.reveal-item`, `--i` 0), not line by line. The path follows (`--i` 1), and its line then draws.
-- **motion/react** was planned as `LazyMotion` with `domAnimation` and `m.*` components, to keep the bundle small. **The code so far imports the full `motion` component** (`HeroText`, `Scene`, `SceneLayer`). See §13: check the JS budget (§7) before deciding whether to switch.
+- **motion/react** uses the full `motion` component, not `LazyMotion` with `m.*` (measured in task 11, 2026-12-10). `m.*` without features stops rendering motion values in `style`; synchronous `LazyMotion` with `domAnimation` saves only about 2 KB; loading the features asynchronously moves about 20 KB out of the initial chunk (137 to 117 KB) without shrinking the total. None of these reach the old 110 KB budget, so the budget was raised instead (§7).
 
 ### 5.6 Reduced motion and no JS
 
@@ -570,7 +570,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | CLS | ≤ 0.05, including the font swap | Lighthouse, and the Playwright layout-shift observer |
 | TBT (Lighthouse mobile) | ≤ 150 ms | Lighthouse |
 | Scroll | no long tasks over 50 ms while scrubbing the hero; only composite work (opacity and transform) per frame | DevTools Performance on desktop; a real mid-range Android phone in Phase 5 |
-| JS, initial, gzip | ≤ 110 KB total | `vite build` report |
+| JS, initial, gzip | ≤ 140 KB (user decision, 2026-12-10; was 110 KB: React DOM and Motion put the floor near 137 KB) | a build check that fails past 140 KB and prints the size on every build |
 | CSS, gzip | ≤ 20 KB | `vite build` report |
 | HTML, gzip | ≤ 30 KB | the size of `app/dist/index.html` |
 | Fonts | 2 `woff2` files (latin, variable), ≤ 120 KB together, preloaded | `app/dist/assets` |
@@ -594,7 +594,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - `meta.title` joins the owner's name and the role the hero states ("Jerald" and "Software engineer"). frontend-dev writes it as `Jerald · Software engineer`, the shortest form, and lists it for the user's review;
   - no other meta copy is written.
 - **URL-dependent tags (`canonical`, `og:url`, `og:image`, `sitemap.xml`)** need an absolute URL. `prerender.mjs` emits them only when `VERCEL_PROJECT_PRODUCTION_URL` is set. Vercel sets this system variable at build time; it is a public domain name, not a secret, and it is never put in a `VITE_*` variable. A local build simply omits these tags. No domain is invented.
-- **OG image:** `app/public/og.png`, 1200 x 630, a Playwright screenshot of the built hero at p 0 (a real render of the page, not generated art), under 150 KB. It is added in plan task 11 and referenced only when the production URL is known.
+- **OG image:** `app/public/og.png`, 1200 x 630, a Playwright screenshot of the built hero at p 0 (a real render of the page, not generated art), under 150 KB. It is added in plan task 11 and referenced only when the production URL is known. **Re-shoot it before launch** (Phase 5): the current shot shows the "[CV link to confirm]" placeholder, and Vercel sets the production URL on preview builds too, so previews already reference it.
 - **JSON-LD:** one `Person` block, with `name` "Jerald", `jobTitle` "Software engineer", and `url` when known. `sameAs` gets the profile URLs only once they are real, never placeholders.
 - `app/public/robots.txt`: `User-agent: *` / `Allow: /`. A `Sitemap:` line is added by the prerender step only when the production URL is known.
 
@@ -764,6 +764,6 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 **For frontend-dev (optional, not blocking):**
 
 - **Scroll timeline:** the hero tracks use a function transformer (§5.3). The range form `useTransform(p, offsets, values)` could let Motion run the scrub on the browser's scroll timeline. The current trace is already composite-only, so try this only if a real phone drops frames in Phase 5.
-- **`LazyMotion`:** the code imports the full `motion` component, not `LazyMotion` with `m.*` (§5.5). Compare the build's initial JS with the 110 KB budget (§7) in task 11. Switch only if it is over or close.
+- **`LazyMotion`:** settled in task 11: the full `motion` component stays, and the initial-JS budget is 140 KB (§5.5, §7).
 
 **For the user:** see the open questions in `docs/plans/phase-4-build.md`.

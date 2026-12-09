@@ -267,7 +267,8 @@
 - **Done when:**
   - `<title>` and the description come from `content.meta`, and the description is the hero lede word for word (§8);
   - a build with the variable set emits `canonical`, `og:url`, `og:image` and `sitemap.xml`; a build without it emits none of them;
-  - `og.png` is a Playwright screenshot of the built hero, 1200 x 630, under 150 KB;
+  - `og.png` is a Playwright screenshot of the built hero, 1200 x 630, under 150 KB (re-shoot it in Phase 5 once the CV link is real);
+  - the initial JS is within the 140 KB gzip budget (user decision, 2026-12-10), checked by the build;
   - `vercel.json` matches §10 exactly;
   - the `impeccable` `audit` and the `frontend-a11y` skill find no unresolved serious issue;
   - Hallmark's `sloplint.mjs` has been run on the built page (with Playwright's Chromium, per learnings), and its findings are listed in the hand-off.
