@@ -10,7 +10,7 @@
     "predev": "node scripts/build-hero-masks.mjs",
     "dev": "vite",
     "prebuild": "node ../design-system/scripts/build-tokens.mjs --check && node scripts/build-hero-masks.mjs",
-    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/check-budget.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "pretest": "node scripts/build-hero-masks.mjs",
