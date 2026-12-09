@@ -477,7 +477,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | Experience active entry and tick | `useActiveId(entries, "-50% 0px -50% 0px")`; the tick is a CSS `transform` transition (320ms `ease-out`); company colour by class | the entry rule (its middle at the viewport middle) differs from the sections' 72px trigger line, so it keeps its own hook |
 | Rail fills | `SectionProgress` (§5.4): metrics measured on resize and load, fills as `useTransform` over the shared `scrollY` (Hello over `p`) | scroll-linked and linear; no per-frame layout read or React render; still runs under reduced motion, because it shows state |
 | Experience sticky index (desktop) and sticky heads (mobile) | `position: sticky` only | layout, not motion, so it stays under reduced motion |
-| Projects logo plate | `useFinePointer` gates it; fade and scale by CSS; horizontal follow is a motion value updated in `useAnimationFrame` with a lerp of 0.15; the band clamp is a pure function in `plate.ts` (unit-tested), measured from the name's `Range.getClientRects()` | the only pointer-driven effect; it does nothing on touch or keyboard, as specified |
+| Projects logo plate | `useFinePointer` gates it; fade and scale by CSS; horizontal follow is a `requestAnimationFrame` lerp of 0.15 written to `style.translate`; the clamp is a pure function in `plate.ts` (unit-tested): the row's padded box, so the plate floats over the row's text (user decision, 2026-12-10); under reduced motion it sits fixed at the box's right edge | the only pointer-driven effect; it does nothing on touch or keyboard, as specified |
 | Footer owl landing | `useScroll({ target: contact, offset: ["end end", …] })` over the last 30svh, with `useTransform` to y and opacity | scroll-linked, like the hero |
 | Back to the night sky | `window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })` | the hero plays back to night on the way up |
 | Anchor links | `html { scroll-behavior: smooth }` inside `@media (prefers-reduced-motion: no-preference)` only | native, with no smooth-scroll library |
@@ -575,7 +575,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 | HTML, gzip | ≤ 30 KB | the size of `app/dist/index.html` |
 | Fonts | 2 `woff2` files (latin, variable), ≤ 120 KB together, preloaded | `app/dist/assets` |
 | Hero mask SVGs | ≤ 60 KB gzip per breakpoint | `app/dist/assets` |
-| Project plate images | raster only (PNG or WebP), about 400px wide, at most 400 x 256 (2x the plate), ≤ 30 KB each; `loading="lazy"`, **never preloaded**; not shown below 1024 or without a fine pointer, so phones never fetch them. No SVG-wrapped rasters (`chedx` and `popstop` are being converted) | `app/dist/assets` |
+| Project plate images | raster only (PNG or WebP), about 400px wide, at most 400 x 256 (2x the plate), ≤ 30 KB each; the `<img>` mounts only on the first hover of its row, **never preloaded**; not shown below 1024 or without a fine pointer, so phones never fetch them. No SVG-wrapped rasters (`chedx` and `popstop` are being converted) | `app/dist/assets` |
 | First load at 390 | ≤ 300 KB transferred | DevTools Network |
 
 - **The LCP element should be the `h1` text.** There are no raster images in the first viewport.
@@ -604,7 +604,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
 
 - `content.test.ts`: section 3.3;
 - `tracks.test.ts`: section 5.3;
-- `plate.test.ts`: the plate clamp band, including the "too narrow, don't show" case;
+- `plate.test.ts`: the plate clamp at both edges, including a row box narrower than the plate;
 - `useActiveId`: with a mocked IntersectionObserver, the right Experience entry wins;
 - `sectionMath.test.ts` (the rail maths, no DOM):
   - `NAV_HEIGHT` equals the `--layout-nav-height` token;

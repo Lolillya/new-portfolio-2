@@ -217,9 +217,9 @@
 - **Owner:** frontend-dev
 - **Files:** `src/sections/LogoPlate.tsx`, `src/sections/plate.ts`, `plate.test.ts`, `src/hooks/useFinePointer.ts`
 - **Done when:**
-  - the plate shows only with a fine pointer; it fades and scales in, follows with a lerp of 0.15, stays inside the clamp band, and is hidden when the band is narrower than the plate;
+  - the plate shows only with a fine pointer; it fades and scales in, follows with a lerp of 0.15 along the whole row, clamped to the row's padded box, and floats over the row's text (user decision, 2026-12-10: every project with a logo shows it);
   - the name nudges 8px, and the fill turns `paper-2`;
-  - `plate.test.ts` covers the clamp and the narrow-band case;
+  - `plate.test.ts` covers the clamp at both edges and the box-narrower-than-the-plate case;
   - under reduced motion, the plate is fixed with no follow, scale or nudge;
   - at 390 or on touch, no logo request appears in the Network panel.
 
