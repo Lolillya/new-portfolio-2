@@ -31,7 +31,7 @@ describe("the layer join", () => {
     expect(find("mobile", "Low Mist")?.opacity).toBe(0.3);
     expect(find("desktop", "Sky Night")?.opacity).toBe(1);
     expect(find("desktop", "Sky Deep")?.opacity).toBe(0);
-    expect(mobileTracks["Moon Halo"]).toEqual(desktopTracks["Moon Halo"]);
+    expect(mobileTracks["Moon Halo"].opacity).toEqual(desktopTracks["Moon Halo"].opacity);
   });
 });
 

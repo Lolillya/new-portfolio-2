@@ -54,6 +54,8 @@ export const heroLayout = layout as unknown as Record<Breakpoint, BreakpointLayo
 export type LayerSpec = RawLayer & {
   /** The p = 0 opacity from the tracks. */
   opacity: number;
+  /** The layer's motion tracks. */
+  tracks: LayerTracks;
   /** Gradient layers that run to the viewport's edges when the box is fitted to the height (768 to 1023). */
   bleed: boolean;
 };
@@ -70,7 +72,7 @@ export function joinLayers(layers: readonly RawLayer[], tracks: Record<LayerName
     if (!track) throw new Error(`hero layer "${layer.name}" has no entry in tracks.ts`);
     if (seen.has(layer.name)) throw new Error(`hero layer "${layer.name}" appears twice in hero-layout.json`);
     seen.add(layer.name);
-    return { ...layer, opacity: valueAt(track.opacity, 0), bleed: BLEED.test(layer.name) } as LayerSpec;
+    return { ...layer, opacity: valueAt(track.opacity, 0), tracks: track, bleed: BLEED.test(layer.name) } as LayerSpec;
   });
   for (const name of known) if (!seen.has(name)) throw new Error(`tracks.ts has "${name}" but hero-layout.json has no such layer`);
   return specs;
