@@ -21,7 +21,7 @@
   --color-night-sky-mid: #0B1420; /* Hero sky at 0%, middle (gradient stop 0.55). */
   --color-night-sky-horizon: #223142; /* Hero sky at 0%, the misty glow at the tree line. */
   --color-night-ink: #EEF2F8; /* Hero text and the nav on the night and 35% sky, and the section rail progress fill in night tone. */
-  --color-night-ink-2: #B9C4D6; /* Hero secondary text, inactive rail labels and the rail pill outline on the night and 35% sky. */
+  --color-night-ink-2: #B9C4D6; /* Night tone only, on the night and 35% sky: inactive rail labels and the rail pill outline, the mobile menu button outline, and link placeholders such as the hero nav CV link. Not hero body text: the lede is night-ink since 2026-12-10. */
   --color-moon: #EDE6D3; /* The moon disc and the moonlit rim on the branch. Shows through the owl's eye rings. */
   --color-moon-glow: #EDE6D366; /* Centre of the moon's halo (radial gradient, 40% alpha). */
   --color-moon-glow-0: #EDE6D300; /* Edge of the moon's halo (same hue, 0 alpha, so the fade has no grey band). */
@@ -98,7 +98,7 @@
   --text-lede: 22px; /* Hero sentence. */
   --text-lede--line-height: 1.45;
   --text-lede--font-weight: 400;
-  --text-lede-mobile: 18px; /* Hero sentence below 1024 (night-ink-2 over the forest floor, then ink on paper). */
+  --text-lede-mobile: 18px; /* Hero sentence below 1024 (night-ink over the forest floor, then ink on paper; full-strength ink in both tones since 2026-12-10). */
   --text-lede-mobile--line-height: 1.5;
   --text-lede-mobile--font-weight: 400;
   --text-body: 18px; /* Descriptions. */
