@@ -28,10 +28,22 @@ test("the validator checks meta.lang and about.path", () => {
   expect(validateContent(c as unknown as typeof content)).toHaveLength(2);
 });
 
+test("the validator checks the meta rules: description, title format and role", () => {
+  const c = structuredClone(content);
+  c.meta.description = "Something else.";
+  expect(validateContent(c)).toEqual([expect.stringContaining("meta.description must equal hero.lede")]);
+  const d = structuredClone(content);
+  d.meta.title = "Someone · Designer";
+  expect(validateContent(d)).toHaveLength(2);
+  const e = structuredClone(content);
+  e.meta.title = "No role here";
+  expect(validateContent(e)).toHaveLength(2);
+});
+
 test("the validator catches empty and padded strings, and a wrong count", () => {
   const broken = structuredClone(content);
-  broken.hero.lede = " padded";
-  broken.about.statement = "";
+  broken.about.statement = " padded";
+  broken.cv.label = "";
   broken.projects.items.pop();
   expect(validateContent(broken)).toHaveLength(3);
 });

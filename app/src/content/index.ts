@@ -1,4 +1,5 @@
 import raw from "./constants.json";
+import { roleOf } from "./headTags";
 import type { Content, SectionId } from "./types";
 
 // JSON widens string literals to string and tuples to arrays, so `raw` can't be assigned to Content
@@ -36,6 +37,14 @@ export function validateContent(c: Content): string[] {
     }
   });
   if (c.meta.lang !== "en") errors.push(`meta.lang must be "en"; got ${c.meta.lang}`);
+  const role = roleOf(c.meta.title);
+  const file = "src/content/constants.json";
+  if (c.meta.title !== `${c.owner.name} · ${role}`)
+    errors.push(`${file}: meta.title must read "<owner.name> · <role>"; got "${c.meta.title}" with owner.name "${c.owner.name}"`);
+  if (!role || !c.hero.lede.startsWith(role))
+    errors.push(`${file}: the role in meta.title ("${role}") must open hero.lede ("${c.hero.lede}")`);
+  if (c.meta.description !== c.hero.lede)
+    errors.push(`${file}: meta.description must equal hero.lede word for word; got "${c.meta.description}" and "${c.hero.lede}"`);
   if (c.about.path.length !== 2) errors.push(`about.path must have 2 items; got ${c.about.path.length}`);
   const ids = c.sections.map((s) => s.id);
   if (ids.join() !== SECTION_ORDER.join()) errors.push(`sections must be ${SECTION_ORDER.join(", ")}; got ${ids.join(", ")}`);
