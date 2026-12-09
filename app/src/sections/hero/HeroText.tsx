@@ -44,10 +44,10 @@ export function HeroText() {
           </motion.div>
         </div>
         <div className="hero-in grid text-lede-mobile lg:max-w-hero-lede lg:text-lede" style={{ "--i": headline.length } as CSSProperties}>
-          <motion.p className="col-start-1 row-start-1 text-night-ink-2" style={{ opacity: night }}>
+          <motion.p className="col-start-1 row-start-1 text-night-ink" style={{ opacity: night }}>
             {lede}
           </motion.p>
-          <motion.p aria-hidden="true" data-copy="day" className="col-start-1 row-start-1 text-ink-2" style={{ opacity: day }}>
+          <motion.p aria-hidden="true" data-copy="day" className="col-start-1 row-start-1 text-ink" style={{ opacity: day }}>
             {lede}
           </motion.p>
         </div>
