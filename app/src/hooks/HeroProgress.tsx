@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, type MotionValue } from "motion/react";
-import { NAV_HEIGHT, isHeroGone, isTextUnderNav } from "./sectionMath";
+import { OBSERVER_LINE, isHeroGone, isTextUnderNav } from "./sectionMath";
 
 export type Tone = "night" | "day";
 
@@ -36,7 +36,7 @@ export function HeroProgressProvider({ children }: { children: ReactNode }) {
       ([entry]) => {
         if (entry) setHeroGone(isHeroGone(entry.isIntersecting, entry.boundingClientRect.bottom));
       },
-      { rootMargin: `-${NAV_HEIGHT}px 0px 0px 0px` },
+      { rootMargin: `-${OBSERVER_LINE}px 0px 0px 0px` },
     );
     // The track, not a 1px sentinel: an instant jump past a sentinel from above never changes its state, so no callback.
     observer.observe(track);
@@ -58,7 +58,7 @@ export function HeroProgressProvider({ children }: { children: ReactNode }) {
         ([entry]) => {
           if (entry) setNavSolid(isTextUnderNav(entry.isIntersecting, entry.boundingClientRect.bottom, lead));
         },
-        { rootMargin: `-${NAV_HEIGHT + Math.max(lead, 0)}px 0px 0px 0px` },
+        { rootMargin: `-${OBSERVER_LINE + Math.max(lead, 0)}px 0px 0px 0px` },
       );
       observer.observe(track);
     };

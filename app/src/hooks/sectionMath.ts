@@ -16,8 +16,15 @@ export function progressAt(y: number, a: number, b: number): number {
   return (y - a) / (b - a);
 }
 
-/** The hero is gone once its track is out of view above the trigger line (observed with a -72px top margin). */
-export const isHeroGone = (isIntersecting: boolean, trackBottom: number): boolean => !isIntersecting && trackBottom < NAV_HEIGHT;
+/**
+ * The observers' top margin is NAV_HEIGHT + 1, not NAV_HEIGHT: an element whose edge only touches the root counts as intersecting, so an
+ * anchor jump that lands the track's bottom exactly on the trigger line (About lands there at 1440 x 900) would never fire a callback.
+ * The extra pixel makes that landing "out of view", the same 1px tolerance as currentSectionAt.
+ */
+export const OBSERVER_LINE = NAV_HEIGHT + 1;
+
+/** The hero is gone once its track is out of view above the trigger line (observed with a -OBSERVER_LINE px top margin). */
+export const isHeroGone = (isIntersecting: boolean, trackBottom: number): boolean => !isIntersecting && trackBottom < OBSERVER_LINE;
 
 /** The last section whose a <= y (1px tolerance: a anchor jump lands on a whole pixel, a is fractional); the first one when none has started. */
 export function currentSectionAt<T>(y: number, sections: readonly { id: T; a: number }[]): T | undefined {
@@ -31,7 +38,7 @@ export function currentSectionAt<T>(y: number, sections: readonly { id: T; a: nu
  * scene's bottom) of the trigger line. At lead 0 this is isHeroGone. The nav bar turns solid on this, not on isHeroGone, so the
  * text never shows through a transparent bar.
  */
-export const isTextUnderNav = (isIntersecting: boolean, trackBottom: number, lead: number): boolean => !isIntersecting && trackBottom < NAV_HEIGHT + lead;
+export const isTextUnderNav = (isIntersecting: boolean, trackBottom: number, lead: number): boolean => !isIntersecting && trackBottom < OBSERVER_LINE + lead;
 
 /** Share of the viewport height, at the very end of the page, over which the footer owl lands. */
 export const OWL_LAND_SPAN = 0.3;
