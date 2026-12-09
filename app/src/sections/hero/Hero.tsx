@@ -19,12 +19,12 @@ for (const [bp, suffix] of [["desktop", "d"], ["mobile", "m"]] as const satisfie
   vars[`--text-w-${suffix}`] = pct(text.w, W);
 }
 
-/** The hero: a tall track, a sticky scene in it, and the text over the scene. Static for now (p = 0); the scrub is task 8. */
+/** The hero: a tall track, a sticky scene in it, and the text over the scene. The layers scrub with the scroll (tracks.ts); under reduced motion progress stays 0. */
 export function Hero() {
-  const { trackRef } = useHeroProgress();
+  const { trackRef, heroGone } = useHeroProgress();
   return (
     <section id="hello" ref={trackRef} aria-labelledby="hello-heading" className="hero-track scroll-mt-nav-height">
-      <div className="hero-scene" style={vars}>
+      <div className="hero-scene" style={vars} data-gone={heroGone || undefined}>
         <Scene bp="desktop" />
         <Scene bp="mobile" />
         <HeroText />

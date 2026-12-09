@@ -265,6 +265,12 @@
       --moon-y: var(--moon-y-d);
     }
   }
+  /* Give each blurred or scrubbed layer (and the near group) its own compositor layer, so its opacity and transform updates never repaint the scene; only while the hero is on screen, since past it nothing moves. */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .hero-scene:not([data-gone]) :is([data-blur], [data-move]) {
+      will-change: transform, opacity;
+    }
+  }
   .scene-frame {
     --frame-h: max(100svh, calc(100cqw * var(--H) / var(--W)));
     /* The frame is anchored bottom centre, but its upward shift is capped so the moon stays below the nav bar;
@@ -302,6 +308,10 @@
       left: 50% !important;
       width: 100vw !important;
       translate: -50% 0;
+    }
+    /* The mist bands drift sideways by half the fog drift; widen them by that much per side so no edge strip shows. */
+    .scene-frame [data-layer^="Mist"][data-bleed] {
+      width: calc(100vw + var(--distance-fog-drift)) !important;
     }
     /* The ground continues past the art box, and the forest fades into the mist at the box's sides. */
     .tablet-floor {
