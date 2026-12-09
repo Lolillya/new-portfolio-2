@@ -33,6 +33,6 @@ test("the nav has the home link, the CV placeholder as text and a labelled menu 
   const header = screen.getByRole("banner");
   expect(within(header).getByRole("link", { name: content.owner.homeLabel })).toHaveAttribute("href", "#hello");
   expect(within(header).queryByRole("link", { name: /CV/ })).toBeNull();
-  expect(within(header).getByText(content.cv.href)).toBeInTheDocument();
+  expect(within(header).getAllByText(content.cv.href)).toHaveLength(2); // the nav, and the closed menu sheet
   expect(within(header).getByRole("button", { name: content.a11y.menu })).toHaveAttribute("aria-expanded", "false");
 });

@@ -526,7 +526,8 @@
   .icon-button {
     @apply flex size-touch-target items-center justify-center rounded-control border border-night-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--focus-ring);
   }
-  .site-nav[data-tone="day"] .icon-button {
+  .site-nav[data-tone="day"] .icon-button,
+  .menu-sheet .icon-button {
     border-color: var(--color-ink-2);
   }
   .menu-button {
@@ -534,6 +535,72 @@
   }
   html.js .menu-button {
     @apply max-lg:flex;
+  }
+
+  /* The menu sheet: a full-height paper dialog. Page scroll is locked while it is open. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  .menu-sheet {
+    @apply fixed inset-0 m-0 hidden h-dvh max-h-none w-full max-w-none flex-col border-0 bg-paper p-0 text-ink;
+    --placeholder: var(--color-ink-2);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out), display var(--duration-fast) allow-discrete, overlay var(--duration-fast) allow-discrete;
+  }
+  .menu-sheet[open] {
+    @apply flex;
+    opacity: 1;
+  }
+  @starting-style {
+    .menu-sheet[open] {
+      opacity: 0;
+    }
+  }
+  .menu-sheet::backdrop {
+    background: transparent;
+  }
+  .menu-sheet-bar {
+    @apply flex h-nav-height shrink-0 items-center justify-between px-gutter-mobile;
+  }
+  .menu-sheet-body {
+    @apply mt-auto flex flex-col px-gutter-mobile;
+  }
+  .menu-link {
+    @apply flex h-menu-link-height items-center gap-sm rounded-tag px-xs font-display text-title text-ink-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--focus-ring);
+  }
+  .menu-link::before {
+    content: "";
+    @apply h-tick-height w-tick-width shrink-0 rounded-pill bg-rule-strong;
+  }
+  .menu-link:hover,
+  .menu-link:active {
+    @apply bg-paper-2;
+  }
+  .menu-link[aria-current="location"] {
+    @apply text-ink;
+  }
+  .menu-link[aria-current="location"]::before {
+    @apply h-tick-height-active bg-accent;
+  }
+  .menu-sheet-foot {
+    @apply mx-gutter-mobile mt-md shrink-0 border-t border-rule py-md;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu-sheet[open] .menu-link {
+      animation: menu-rise var(--duration-fast) var(--ease-out) backwards;
+      animation-delay: calc(var(--i) * var(--scroll-stagger) / 2);
+    }
+    @keyframes menu-rise {
+      from {
+        opacity: 0;
+        transform: translateY(var(--distance-nudge));
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-sheet {
+      transition: none;
+    }
   }
 
   /* The section rail (desktop). Compact by default, so it is also what shows without JS. */
