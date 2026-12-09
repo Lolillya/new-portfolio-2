@@ -61,6 +61,9 @@
   --color-fog-night-0: var(--color-fog-night-0);
   --color-fog-dawn: var(--color-fog-dawn);
   --color-fog-dawn-0: var(--color-fog-dawn-0);
+  --color-mist-scrim: var(--color-mist-scrim);
+  --color-dusk-scrim: var(--color-dusk-scrim);
+  --color-dusk-scrim-0: var(--color-dusk-scrim-0);
   --color-tree-1: var(--color-tree-1);
   --color-tree-2: var(--color-tree-2);
   --color-tree-3: var(--color-tree-3);
@@ -464,6 +467,35 @@
       width: var(--layout-hero-text);
     }
   }
+  /* Hero text scrim, 1024 to 1279 only: one mist band behind the text block, above the scene and grain, below the text.
+     It runs to the viewport's left edge (the scene clips it) and dissolves over space-5xl past the block's right edge. */
+  .hero-scrim {
+    display: none;
+  }
+  @media (width >= theme(--breakpoint-lg)) and (width < theme(--breakpoint-xl)) {
+    .hero-text {
+      isolation: isolate;
+    }
+    .hero-scrim {
+      display: block;
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      top: calc(-1 * var(--space-3xl));
+      bottom: calc(-1 * var(--space-3xl));
+      left: -100vw;
+      right: calc(-1 * var(--space-5xl));
+      mask-image: linear-gradient(to left, transparent, black var(--space-5xl));
+    }
+    .hero-scrim-dusk {
+      background: linear-gradient(to bottom, var(--color-dusk-scrim-0) 0, var(--color-dusk-scrim) var(--space-3xl), var(--color-dusk-scrim) calc(100% - var(--space-3xl)), var(--color-dusk-scrim-0) 100%);
+    }
+    .hero-scrim-mist {
+      background: linear-gradient(to bottom, var(--color-fog-dawn-0) 0, var(--color-mist-scrim) var(--space-3xl), var(--color-mist-scrim) calc(100% - var(--space-3xl)), var(--color-fog-dawn-0) 100%);
+    }
+  }
+  /* Without JS the motion opacities are still inline (p 0), so dusk is on and mist off; reduced motion holds p at 0 too. */
+
   /* Fine noise, rendered once by the browser and tiled; never animated. The strength is the layer's opacity. */
   .grain {
     inset: 0;

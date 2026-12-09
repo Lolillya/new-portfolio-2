@@ -32,6 +32,9 @@ export function HeroText() {
   return (
     <div className="scene-frame pointer-events-none">
       <div className="hero-text pointer-events-auto flex flex-col gap-md lg:gap-lg" data-tone={tone}>
+        {/* Decorative mist band behind the text, 1024 to 1279 only (main.css). Dusk follows the night copy, mist the day copy. */}
+        <motion.div aria-hidden="true" className="hero-scrim hero-scrim-dusk" style={{ opacity: night }} />
+        <motion.div aria-hidden="true" className="hero-scrim hero-scrim-mist" style={{ opacity: day }} />
         <div className="grid font-display text-display-mobile lg:text-display">
           <motion.h1 id="hello-heading" className="col-start-1 row-start-1 text-night-ink" style={{ opacity: night }}>
             {lines}
