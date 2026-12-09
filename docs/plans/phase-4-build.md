@@ -253,7 +253,7 @@
 - **Owner:** frontend-dev
 - **Files:** `src/components/MenuSheet.tsx`, `Nav.tsx`, `src/styles/main.css`
 - **Done when:**
-  - the native `<dialog>` with `showModal()` has every behaviour in §6 "Menu sheet": the labels from `content.a11y` (the dialog "Menu", the close button "Close menu"), `autoFocus` on the first link, Esc, focus returned to the menu button, the scroll lock, a link that closes the menu and then scrolls, and `aria-current="location"` on the current link, from `SectionProgress`;
+  - the native `<dialog>` with `showModal()` has every behaviour in §6 "Menu sheet": the labels from `content.a11y` (the dialog "Menu", the close button "Close menu"), focus on the first link when it opens (set after `showModal()`, since `autoFocus` runs while the dialog is closed), Esc, focus returned to the menu button on Esc or the close button but following the anchor on a link close, the scroll lock, a link that closes the menu and then scrolls, and `aria-current="location"` on the current link, from `SectionProgress`;
   - the CSS fade (160ms) and link rise (8px, 40ms stagger) are instant under reduced motion;
   - with JS off, the menu button is hidden.
 

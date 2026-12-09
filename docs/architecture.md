@@ -546,7 +546,7 @@ export const mobileTracks: Record<LayerName, LayerTracks> = { … };   // spread
   - `showModal()` makes the rest of the page inert and traps Tab;
   - on open, focus goes to the first section link (`autoFocus`);
   - it closes on the close button, on any link, or on Esc (the native `cancel` event);
-  - on close, focus goes back to the menu button, explicitly, not left to the browser;
+  - on Esc or the close button, focus goes back to the menu button, explicitly, not left to the browser; on a link close, focus follows the anchor jump into the section, as a plain anchor would (WCAG 2.4.3);
   - page scroll is locked with `html:has(dialog[open]) { overflow: hidden }`;
   - a link closes the dialog first, then scrolls to its section;
   - the current section's link has `aria-current="location"`, the same value as the rail, from `SectionProgress`. It is marked by its label colour and tick height, not by the accent alone. The `Menu link` component spec says `"true"`; the build uses `"location"` for both, because both mark where the reader is on the page.
