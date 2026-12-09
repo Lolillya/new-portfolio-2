@@ -18,7 +18,7 @@ export function App() {
         <SkipLink />
         <Nav />
         <Rail />
-        <main id="main">
+        <main id="main" tabIndex={-1} className="outline-none">
           <Hero />
           <About />
           <Skills />

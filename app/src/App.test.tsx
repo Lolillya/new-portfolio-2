@@ -36,3 +36,12 @@ test("the nav has the home link, the CV placeholder as text and a labelled menu 
   expect(within(header).getAllByText(content.cv.href)).toHaveLength(2); // the nav, and the closed menu sheet
   expect(within(header).getByRole("button", { name: content.a11y.menu })).toHaveAttribute("aria-expanded", "false");
 });
+
+test("main is a focus target for the skip link, with no ring", () => {
+  render(<App />);
+  const main = screen.getByRole("main");
+  expect(main).toHaveAttribute("tabindex", "-1");
+  main.focus();
+  expect(main).toHaveFocus();
+  expect(main).toHaveClass("outline-none");
+});
