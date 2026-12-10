@@ -26,6 +26,13 @@ export const OBSERVER_LINE = NAV_HEIGHT + 1;
 /** The hero is gone once its track is out of view above the trigger line (observed with a -OBSERVER_LINE px top margin). */
 export const isHeroGone = (isIntersecting: boolean, trackBottom: number): boolean => !isIntersecting && trackBottom < OBSERVER_LINE;
 
+/**
+ * The rail folds once the hero track is out of view above the rail's bottom edge: `line` is that edge plus 1px (the same
+ * touching-edge tolerance as OBSERVER_LINE). Unlike isHeroGone, which waits for the 72px nav line, this fires several hundred px
+ * earlier, before the labelled rail (centred at 42.4svh) is over the About text.
+ */
+export const isRailPastHero = (isIntersecting: boolean, trackBottom: number, line: number): boolean => !isIntersecting && trackBottom < line;
+
 /** The last section whose a <= y (1px tolerance: a anchor jump lands on a whole pixel, a is fractional); the first one when none has started. */
 export function currentSectionAt<T>(y: number, sections: readonly { id: T; a: number }[]): T | undefined {
   let current = sections[0]?.id;

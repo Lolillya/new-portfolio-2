@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { NAV_HEIGHT, OBSERVER_LINE, currentSectionAt, isHeroGone, owlLandProgress, isTextUnderNav, markAt, progressAt, sectionRange } from "./sectionMath";
+import { NAV_HEIGHT, OBSERVER_LINE, currentSectionAt, isHeroGone, isRailPastHero, owlLandProgress, isTextUnderNav, markAt, progressAt, sectionRange } from "./sectionMath";
 
 // A fixture page: a 1000px viewport and a 3000px document, so max = 2000.
 const max = 2000;
@@ -74,6 +74,17 @@ test("the hero is gone only when out of view above the line, including a landing
   expect(isHeroGone(false, NAV_HEIGHT - 1)).toBe(true);
   expect(isHeroGone(false, NAV_HEIGHT)).toBe(true); // the About anchor jump at 1440 x 900: the observer's margin is NAV_HEIGHT + 1
   expect(isHeroGone(false, OBSERVER_LINE)).toBe(false);
+});
+
+test("the rail folds once the track is out of view above the rail's bottom edge, including exactly on it", () => {
+  const bottomEdge = 514;
+  const line = bottomEdge + 1; // the observer margin
+  expect(isRailPastHero(true, bottomEdge - 10, line)).toBe(false); // still intersecting
+  expect(isRailPastHero(false, 2000, line)).toBe(false); // below: not reached
+  expect(isRailPastHero(false, bottomEdge - 1, line)).toBe(true);
+  expect(isRailPastHero(false, bottomEdge, line)).toBe(true); // track bottom exactly on the rail's bottom edge, while heroGone (line 73) is still false there
+  expect(isRailPastHero(false, line, line)).toBe(false);
+  expect(isHeroGone(false, bottomEdge)).toBe(false);
 });
 
 test("text is under the nav once the track's bottom is within the lead of the line, including exactly on it", () => {

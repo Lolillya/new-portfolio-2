@@ -42,6 +42,16 @@ test("everything is visible: nothing armed, no element hidden by a reveal", asyn
   expect(hidden).toEqual([]);
 });
 
+test("past the hero the rail is in day tone before heroGone, so its pills and open labels read on paper", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 1024, "the rail is shown from 1024 up");
+  await open(page);
+  // Track bottom at 300px: past the rail's bottom edge, but heroGone (72px line) is still false.
+  await scrollToY(page, await page.evaluate(() => document.getElementById("hello")!.offsetHeight - 300));
+  await expect.poll(() => page.evaluate(() => document.querySelector(".rail")!.hasAttribute("data-hero"))).toBe(false);
+  await page.locator('.rail .rail-item[href="#about"]').focus();
+  expect(await page.evaluate(() => document.querySelector(".rail")!.getAttribute("data-tone"))).toBe("day");
+});
+
 test("the menu opens with no transition", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) >= 1024, "mobile only");
   await open(page);

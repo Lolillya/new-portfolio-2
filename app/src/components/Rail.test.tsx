@@ -7,7 +7,7 @@ import { Rail } from "./Rail";
 // The providers need the page's scroll tracks; the rail only reads these values.
 const mocks = vi.hoisted(() => ({ reduced: false, values: undefined as undefined | { scrollY: MotionValue<number>; p: MotionValue<number>; ranges: Record<string, { a: MotionValue<number>; b: MotionValue<number> }>; page: { max: MotionValue<number> } } }));
 vi.mock("motion/react", async (importOriginal) => ({ ...(await importOriginal<typeof import("motion/react")>()), useReducedMotion: () => mocks.reduced }));
-vi.mock("../hooks/HeroProgress", () => ({ useHeroProgress: () => ({ tone: "night", heroGone: false, p: mocks.values?.p }) }));
+vi.mock("../hooks/HeroProgress", () => ({ useHeroProgress: () => ({ tone: "night", trackRef: { current: null }, p: mocks.values?.p }) }));
 vi.mock("../hooks/SectionProgress", () => ({ useSectionProgress: () => ({ current: "hello", ...mocks.values }) }));
 beforeAll(() => {
   const mv = motionValue;

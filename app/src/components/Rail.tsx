@@ -4,7 +4,7 @@ import { content } from "../content";
 import { useHeroProgress } from "../hooks/HeroProgress";
 import { isRailLabelled } from "../hooks/railLabels";
 import { useSectionProgress } from "../hooks/SectionProgress";
-import { markAt, progressAt } from "../hooks/sectionMath";
+import { isRailPastHero, markAt, progressAt } from "../hooks/sectionMath";
 import type { SectionId } from "../content/types";
 
 /** A pill's rod: scaleY follows the scroll linearly (no spring, no transition). Hello follows the hero's p; under reduced motion there is no scrub, so it uses its measured range. */
@@ -21,13 +21,15 @@ function RailRod({ id }: { id: SectionId }) {
 
 /** The desktop section rail: six anchors, each with a pill that fills as you scroll through its section. */
 export function Rail() {
-  const { tone, heroGone } = useHeroProgress();
+  const { tone, trackRef } = useHeroProgress();
   const { current } = useSectionProgress();
   const ref = useRef<HTMLElement>(null);
+  // Past the hero the rail is over content, so day tone even while heroGone is still false (reduced motion holds tone at night until then).
+  const pastHero = useRailPastHero(ref, trackRef);
   const labelled = useRailLabelled(ref);
   useRailFill(ref);
   return (
-    <nav ref={ref} aria-label={content.a11y.sections} className="rail" data-tone={tone} data-over-hero={heroGone ? undefined : ""} data-hero={heroGone || !labelled ? undefined : ""}>
+    <nav ref={ref} aria-label={content.a11y.sections} className="rail" data-tone={pastHero ? "day" : tone} data-over-hero={pastHero ? undefined : ""} data-hero={pastHero || !labelled ? undefined : ""}>
       {content.sections.map(({ id, label }) => (
         <a key={id} href={`#${id}`} className="rail-item" aria-current={current === id ? "location" : undefined}>
           <span className="rail-label">{label}</span>
@@ -38,6 +40,35 @@ export function Rail() {
       ))}
     </nav>
   );
+}
+
+/**
+ * True once the hero track's bottom edge has passed the rail's bottom edge, so no content is under the labelled rail (not the nav line: the rail sits at 42.4svh, so waiting for
+ * the nav line left the labelled rail over About's text). One IntersectionObserver with a rootMargin from the rail's measured bottom edge,
+ * re-made on resize; no scroll listener and no per-frame state.
+ */
+function useRailPastHero(ref: RefObject<HTMLElement | null>, trackRef: RefObject<HTMLElement | null>): boolean {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const nav = ref.current;
+    const track = trackRef.current;
+    if (!nav || !track) return;
+    let observer: IntersectionObserver | undefined;
+    const observe = () => {
+      observer?.disconnect();
+      if (nav.getClientRects().length === 0) return; // below 1024 the rail is not shown
+      const line = parseFloat(getComputedStyle(nav).top) + nav.offsetHeight / 2 + 1; // bottom edge: top is Nsvh, translate -50%
+      observer = new IntersectionObserver(([entry]) => entry && setPast(isRailPastHero(entry.isIntersecting, entry.boundingClientRect.bottom, line)), { rootMargin: `-${line}px 0px 0px 0px` });
+      observer.observe(track);
+    };
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      window.removeEventListener("resize", observe);
+      observer?.disconnect();
+    };
+  }, [ref, trackRef]);
+  return past;
 }
 
 /**

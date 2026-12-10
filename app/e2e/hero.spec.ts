@@ -243,3 +243,79 @@ test("hero text contrast at p 0, 0.35, 0.45, 0.6, 0.7, 0.85 and 1", async ({ pag
   console.log(`hero contrast @${page.viewportSize()!.width}: ${rows.join("; ")}`);
   expect(failures).toEqual([]);
 });
+
+test("while the hero ends, the labelled rail folds before it reaches the content: no label overlaps main text", async ({
+  page,
+}) => {
+  test.skip(
+    (page.viewportSize()?.width ?? 0) < 1280,
+    "the labelled rail is for wide screens",
+  );
+  const clashes: string[] = [];
+  for (const [width, height] of [
+    [1280, 800],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await open(page);
+    const labelledAtTop = await page.evaluate(() =>
+      document.querySelector(".rail")!.hasAttribute("data-hero"),
+    );
+    expect(
+      labelledAtTop,
+      `${width}x${height} labels the rail over the hero`,
+    ).toBe(true);
+    const railBottom = await page.evaluate(
+      () => document.querySelector(".rail")!.getBoundingClientRect().bottom,
+    );
+    const t = await page.evaluate(() => {
+      const r = document.getElementById("hello")!.getBoundingClientRect();
+      return { bottom: r.bottom + window.scrollY };
+    });
+    // Track bottom (viewport) from 40px above the rail's bottom edge down to the 72px nav line.
+    for (let bottom = railBottom + 40; bottom >= 72; bottom -= 8) {
+      await scrollToY(page, t.bottom - bottom);
+      await raf2(page);
+      const hit = await page.evaluate(() => {
+        const nav = document.querySelector(".rail")!;
+        if (!nav.hasAttribute("data-hero")) return null; // folded: the labels are hidden
+        const labels = [...nav.querySelectorAll(".rail-label")].map((l) =>
+          l.getBoundingClientRect(),
+        );
+        const out: string[] = [];
+        const walker = document.createTreeWalker(
+          document.querySelector("main")!,
+          NodeFilter.SHOW_TEXT,
+        );
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const el = n.parentElement!;
+          if (
+            !(n.textContent ?? "").trim() ||
+            el.closest("#hello") ||
+            getComputedStyle(el).visibility === "hidden"
+          )
+            continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const r of range.getClientRects())
+            if (
+              r.width > 0 &&
+              labels.some(
+                (l) =>
+                  r.right > l.left &&
+                  r.left < l.right &&
+                  r.bottom > l.top &&
+                  r.top < l.bottom,
+              )
+            )
+              out.push((n.textContent ?? "").trim().slice(0, 24));
+        }
+        return out;
+      });
+      if (hit === null) continue;
+      if (hit.length)
+        clashes.push(`${width}x${height} bottom ${bottom}: ${hit.join(" | ")}`);
+    }
+  }
+  expect(clashes).toEqual([]);
+});
