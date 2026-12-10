@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { motion, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { content } from "../content";
 import { useHeroProgress } from "../hooks/HeroProgress";
 import { isRailLabelled } from "../hooks/railLabels";
 import { useSectionProgress } from "../hooks/SectionProgress";
-import { progressAt } from "../hooks/sectionMath";
+import { markAt, progressAt } from "../hooks/sectionMath";
 import type { SectionId } from "../content/types";
 
 /** A pill's rod: scaleY follows the scroll linearly (no spring, no transition). Hello follows the hero's p; under reduced motion there is no scrub, so it uses its measured range. */
@@ -25,8 +25,9 @@ export function Rail() {
   const { current } = useSectionProgress();
   const ref = useRef<HTMLElement>(null);
   const labelled = useRailLabelled(ref);
+  useRailFill(ref);
   return (
-    <nav ref={ref} aria-label={content.a11y.sections} className="rail" data-tone={tone} data-hero={heroGone || !labelled ? undefined : ""}>
+    <nav ref={ref} aria-label={content.a11y.sections} className="rail" data-tone={tone} data-over-hero={heroGone ? undefined : ""} data-hero={heroGone || !labelled ? undefined : ""}>
       {content.sections.map(({ id, label }) => (
         <a key={id} href={`#${id}`} className="rail-item" aria-current={current === id ? "location" : undefined}>
           <span className="rail-label">{label}</span>
@@ -73,4 +74,46 @@ function useRailLabelled(ref: RefObject<HTMLElement | null>): boolean {
     return () => window.removeEventListener("resize", measure);
   }, [ref]);
   return labelled;
+}
+
+/**
+ * Past the hero the open rail is an invisible panel: its fill is the background of the section under the rail's centre line, so it
+ * hides the text behind the labels without showing. (Over the hero, #hello has no background, so a compact rail opens as a paper
+ * panel instead: see the data-over-hero rule in main.css.) The sections' tops and backgrounds are read on mount, resize, font load
+ * and whenever <main> resizes (a ResizeObserver), never on scroll; a scroll frame only compares one number and sets a CSS variable when the section changes.
+ */
+function useRailFill(ref: RefObject<HTMLElement | null>) {
+  const { scrollY } = useSectionProgress();
+  const marks = useRef<{ top: number; fill: string }[]>([]);
+  const centre = useRef(0);
+  const last = useRef<string>(undefined);
+  const apply = useCallback(
+    (y: number) => {
+      const fill = markAt(y + centre.current, marks.current)?.fill;
+      if (fill && fill !== last.current) ref.current?.style.setProperty("--rail-fill", (last.current = fill));
+    },
+    [ref],
+  );
+  useEffect(() => {
+    const nav = ref.current;
+    if (!nav) return;
+    const measure = () => {
+      const box = nav.getBoundingClientRect();
+      if (!box.height) return; // below 1024 the rail is not shown
+      centre.current = box.top + box.height / 2;
+      marks.current = [...document.querySelectorAll("section[id], footer")].map((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, fill: getComputedStyle(el).backgroundColor }));
+      apply(window.scrollY);
+    };
+    measure();
+    const main = document.querySelector("main");
+    const observer = main ? new ResizeObserver(measure) : null;
+    if (main) observer?.observe(main);
+    window.addEventListener("resize", measure);
+    void document.fonts?.ready.then(measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [ref, apply]);
+  useMotionValueEvent(scrollY, "change", apply);
 }

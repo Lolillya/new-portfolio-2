@@ -33,6 +33,13 @@ export function currentSectionAt<T>(y: number, sections: readonly { id: T; a: nu
   return current;
 }
 
+/** The last mark (in document order) whose top is at or above the line; the first when none is. */
+export function markAt<T extends { top: number }>(line: number, marks: readonly T[]): T | undefined {
+  let current = marks[0];
+  for (const m of marks) if (m.top <= line) current = m;
+  return current;
+}
+
 /**
  * Some hero text is under the nav bar: the track is out of view and its bottom edge is within `lead` px (the text's top to the
  * scene's bottom) of the trigger line. At lead 0 this is isHeroGone. The nav bar turns solid on this, not on isHeroGone, so the

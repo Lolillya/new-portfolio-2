@@ -68,6 +68,8 @@ test.describe("rail", () => {
     expect(await page.evaluate(() => getComputedStyle(document.querySelector(".rail-label")!).opacity)).toBe("0");
     await page.locator('.rail .rail-item[href="#skills"]').focus();
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector(".rail-label")!).opacity)).toBe("1");
+    // No measured fill without JS: the open rail falls back to paper, so its day labels never sit on the night sky.
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector(".rail")!).backgroundColor)).toBe(await page.evaluate(() => getComputedStyle(document.body).backgroundColor));
   });
 
   for (const id of SECTIONS.slice(1) as SectionId[]) {

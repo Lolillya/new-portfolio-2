@@ -51,10 +51,12 @@ test("the first client render matches the server, and a rail that can't be measu
   expect(container.querySelector("nav")).not.toHaveAttribute("data-hero");
 });
 
-test("the day-colour hover rule applies to the compact night rail only, never the labelled one", () => {
+test("past the hero the open rail is an invisible panel (fill only); only a compact rail over the hero gets a visible one", () => {
   const path = "../styles/main.css"; // a variable, so Vite leaves the URL alone
   const css = readFileSync(new URL(path, import.meta.url), "utf8");
-  expect(css).toContain('html.js .rail[data-tone="night"]:not([data-hero]):is(:hover, :focus-within) {');
+  expect(css).toContain('html.js .rail[data-over-hero]:not([data-hero]):is(:hover, :focus-within) {');
+  const open = /\n {2}\.rail:not\(\[data-hero\]\):is\(:hover, :focus-within\) \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  expect(open.trim()).toBe("background-color: var(--rail-fill, var(--color-paper)); /* paper until measured, and always without JS */"); // the invisible panel: a fill only, no outline, shadow or radius
   expect(css).not.toMatch(/\.rail\[data-tone="night"\]:is\(:hover/);
 });
 

@@ -1,5 +1,5 @@
 import { mkdirSync } from "node:fs";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { contrast, parseRgb, heroTrack, maxScroll, open, raf2, scrollToP, scrollToY, scrollY, settle, SECTIONS } from "./helpers";
 
 // Written to test-results/hero/ (git-ignored) to compare by eye with docs/designs/light/hero-*.png. No pixel diff: pen.dev exports won't match a browser render.
@@ -67,6 +67,15 @@ test("the nav is solid before any hero text reaches the bar", async ({ page }) =
   expect(bad, "hero text under a transparent bar").toEqual([]);
 });
 
+/** The open rail's computed fill, and the computed background of the section or footer under its centre (hit-tested just left of the rail). */
+const railFill = (page: Page) =>
+  page.evaluate(() => {
+    const nav = document.querySelector(".rail")!;
+    const r = nav.getBoundingClientRect();
+    const under = document.elementsFromPoint(r.left - 8, r.top + r.height / 2).find((e) => e.matches("section[id], footer"))!;
+    return { fill: getComputedStyle(nav).backgroundColor, under: getComputedStyle(under).backgroundColor };
+  });
+
 test("past the hero the rail is compact and clears the content column", async ({ page }) => {
   test.skip((page.viewportSize()?.width ?? 0) < 1024, "the rail is shown from 1024 up");
   await open(page);
@@ -79,6 +88,8 @@ test("past the hero the rail is compact and clears the content column", async ({
     for (const k of [0, 0.5, 0.95]) {
       const h = await page.evaluate((i) => document.getElementById(i)!.offsetHeight, id);
       await scrollToY(page, y + k * Math.min(h, 800));
+      await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => (a instanceof CSSTransition || a instanceof CSSAnimation) && a.playState === "running").length)).toBe(0); // the fold and fades are at rest
+      // Compact: the rail's box clears the text. Hovered: the labels sit on an invisible panel, so its fill is the background of the section under the rail's centre.
       const hit = await page.evaluate(() => {
         const rail = document.querySelector(".rail")!.getBoundingClientRect();
         // Text rects, not element boxes: a paragraph's box is wider than its lines.
@@ -95,6 +106,10 @@ test("past the hero the rail is compact and clears the content column", async ({
         return out;
       });
       if (hit.length) clashes.push(`${id}@${k}: ${hit.join(" | ")}`);
+      await page.locator(".rail").hover();
+      await expect.poll(() => page.evaluate(() => getComputedStyle(document.querySelector(".rail-label")!).opacity), { timeout: 15_000 }).toBe("1");
+      await expect.poll(async () => { const f = await railFill(page); return f.fill === f.under && f.fill !== "rgba(0, 0, 0, 0)"; }, `${id}@${k}: the open rail's fill is the section's background`).toBe(true);
+      await page.mouse.move(2, 400);
     }
   }
   expect(clashes).toEqual([]);
@@ -109,7 +124,6 @@ test("the rail expands on hover and on keyboard focus", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.querySelector(".rail")!.hasAttribute("data-hero"))).toBe(false);
   const state = () =>
     page.evaluate(() => ({
-      bg: getComputedStyle(document.querySelector(".rail")!).backgroundColor,
       label: getComputedStyle(document.querySelector(".rail-label")!).opacity,
       w: document.querySelector(".rail")!.getBoundingClientRect().width,
     }));
@@ -119,12 +133,45 @@ test("the rail expands on hover and on keyboard focus", async ({ page }) => {
   await page.locator(".rail").hover();
   await expect.poll(async () => (await state()).label).toBe("1");
   const hover = await state();
-  expect(hover.bg).not.toBe("rgba(0, 0, 0, 0)");
+  await expect.poll(async () => { const f = await railFill(page); return f.fill === f.under && f.fill !== "rgba(0, 0, 0, 0)"; }, "the fill is the section's background").toBe(true);
+  expect(await page.evaluate(() => { const c = getComputedStyle(document.querySelector(".rail")!); return [c.outlineStyle, c.boxShadow, c.borderTopLeftRadius]; }), "no outline, shadow or radius").toEqual(["none", "none", "0px"]);
   expect(hover.w).toBeGreaterThan(compact.w);
   await page.mouse.move(2, 400);
   await expect.poll(async () => (await state()).label).toBe("0");
   await page.locator('.rail .rail-item[href="#skills"]').focus();
   await expect.poll(async () => (await state()).label).toBe("1");
+});
+
+test("a compact rail over the hero, night or dawn, opens as a paper panel in day colours with readable labels", async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 1024, "the rail is shown from 1024 up");
+  await open(page);
+  const read = () =>
+    page.evaluate(() => {
+      const rail = document.querySelector(".rail")!;
+      return {
+        compact: rail.hasAttribute("data-over-hero") && !rail.hasAttribute("data-hero"),
+        bg: getComputedStyle(rail).backgroundColor,
+        paper: getComputedStyle(document.body).backgroundColor,
+        label: getComputedStyle(document.querySelector(".rail-item:not([aria-current])")!).color,
+        opacity: getComputedStyle(document.querySelector(".rail-label")!).opacity,
+        outline: getComputedStyle(rail).outlineStyle,
+      };
+    });
+  let checked = 0;
+  for (const p of [0.3, 0.55, 0.75]) {
+    await scrollToP(page, p);
+    await page.mouse.move(2, 400);
+    if (!(await read()).compact) continue; // this viewport labels the rail over the hero, so it never opens compact
+    await expect.poll(async () => (await read()).opacity, `p ${p}: compact before the hover`).toBe("0");
+    await page.locator(".rail").hover();
+    await expect.poll(async () => (await read()).opacity).toBe("1");
+    await expect.poll(async () => { const r = await read(); return r.bg === r.paper; }, `p ${p}: the panel is paper`).toBe(true);
+    const r = await read();
+    expect(r.outline, `p ${p}`).toBe("solid");
+    expect(contrast(parseRgb(r.label), parseRgb(r.bg)), `p ${p}: label contrast over the panel`).toBeGreaterThanOrEqual(4.5);
+    checked++;
+  }
+  test.skip(checked === 0, "this viewport labels the rail over the hero");
 });
 
 // Contrast of the hero text at seven scroll positions (the four keyframes plus 0.45, 0.6 and 0.85). Each text's colour comes from getComputedStyle and is compared with the pixels behind its line boxes in one screenshot with the text hidden

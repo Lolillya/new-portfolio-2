@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { NAV_HEIGHT, OBSERVER_LINE, currentSectionAt, isHeroGone, owlLandProgress, isTextUnderNav, progressAt, sectionRange } from "./sectionMath";
+import { NAV_HEIGHT, OBSERVER_LINE, currentSectionAt, isHeroGone, owlLandProgress, isTextUnderNav, markAt, progressAt, sectionRange } from "./sectionMath";
 
 // A fixture page: a 1000px viewport and a 3000px document, so max = 2000.
 const max = 2000;
@@ -97,4 +97,13 @@ test("the footer owl lands over the last 30% of a viewport of scroll", () => {
 
 test("the footer owl is perched when the page does not scroll", () => {
   expect(owlLandProgress(0, 0, 1000)).toBe(1);
+});
+
+test("markAt picks the last mark at or above the line, the first when none is", () => {
+  const marks = [{ top: 0, id: "a" }, { top: 500, id: "b" }, { top: 900, id: "c" }];
+  expect(markAt(-10, marks)?.id).toBe("a");
+  expect(markAt(499, marks)?.id).toBe("a");
+  expect(markAt(500, marks)?.id).toBe("b");
+  expect(markAt(5000, marks)?.id).toBe("c");
+  expect(markAt(1, [])).toBeUndefined();
 });

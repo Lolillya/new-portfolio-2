@@ -647,12 +647,9 @@
     --rail-track: var(--color-ink-2);
     --rail-strong: var(--color-ink);
     --focus-ring: var(--color-focus);
-    @apply fixed top-rail-top right-md z-10 hidden flex-col items-end rounded-control p-xs lg:flex;
+    @apply fixed top-rail-top right-md z-10 hidden flex-col items-end p-xs lg:flex;
     translate: 0 -50%;
-    transition: translate var(--duration-base) var(--ease-out), background-color var(--duration-fast), outline-color var(--duration-fast);
-    /* The panel's 1px rule is an inset outline, so it doesn't push the pills 1px left. */
-    outline: 1px solid transparent;
-    outline-offset: -1px;
+    transition: translate var(--duration-base) var(--ease-out), background-color var(--duration-fast);
   }
   /* Night tone only with JS: without it the rail is compact over content, in day tone. */
   html.js .rail[data-tone="night"] {
@@ -664,20 +661,20 @@
   html.js .rail[data-hero] {
     translate: calc(-1 * var(--distance-rail-fold)) -50%;
   }
-  /* Expanded: a paper panel on hover or focus, past the hero. */
-  .rail:is(:hover, :focus-within) {
-    @apply bg-paper;
-    outline-color: var(--color-rule);
+  /* Expanded on hover or focus, past the hero: an invisible panel (user decision, 2026-12-10). No rule, outline, radius or shadow; the fill is the
+     background of the section under the rail's centre (--rail-fill, set by the rail), so the labels never print over text. */
+  .rail:not([data-hero]):is(:hover, :focus-within) {
+    background-color: var(--rail-fill, var(--color-paper)); /* paper until measured, and always without JS */
   }
-  /* Compact (not labelled) in the hero, night tone: opens as the same paper panel, so its colours go day. */
-  html.js .rail[data-tone="night"]:not([data-hero]):is(:hover, :focus-within) {
+  /* The exception: a compact rail anywhere over the hero (night or dawn; #hello has no background) opens as a paper panel in day colours, so its labels never sit on the scene. */
+  html.js .rail[data-over-hero]:not([data-hero]):is(:hover, :focus-within) {
     --rail-track: var(--color-ink-2);
     --rail-strong: var(--color-ink);
     --focus-ring: var(--color-focus);
-  }
-  html.js .rail[data-hero] {
-    background-color: transparent;
-    outline-color: transparent;
+    @apply rounded-control bg-paper;
+    /* An inset outline, so the 1px rule doesn't push the pills left. */
+    outline: 1px solid var(--color-rule);
+    outline-offset: -1px;
   }
 
   .rail-item {
