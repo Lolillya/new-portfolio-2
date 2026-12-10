@@ -46,13 +46,14 @@ Decided under the user's standing approval of design recommendations (2026-12-09
   - **Items:** each is a 44 x 44 link, right-aligned, with the pill 8px in from its right edge. The pills are the compact rail; there are no separate ticks.
   - **Colours:** day tone. The pill is the only visible part of the control here, and both its colours pass 3:1 on `paper`, `paper-2` and `day-sky-top` (figures above).
 - **Expanded** (`Section Rail (expanded)`), on `:hover` of the rail or `:focus-within`:
-  - **Panel:** the rail gets a `paper` fill, a 1px `rule` border, `radius-control` and `space-xs` padding; its right edge stays at viewport − 16.
+  - **An invisible panel** (user decision, 2026-12-10): past the hero there is no border, outline, radius or shadow, but the panel is filled with the background of the section under the rail's centre line (`top: 42.4svh`; sections are re-measured on mount, resize, font load and when `main` resizes): `paper` for About, Experience and Projects, `paper-2` for Skills, `day-sky-top` for Contact and the footer. It looks background-free and still hides the text under the labels. Where the rail spans a boundary between two backgrounds a faint block is accepted. The rail keeps its `space-xs` padding, so its right edge stays at viewport − 16.
+  - **The exception, anywhere over the hero:** a compact rail over the hero (night or dawn; the hero has no background of its own, and `ink-2` labels on the dawn scene measure only 1.9 to 4.7:1) opens as a visible panel: `paper` fill, 1px `rule` inset outline, `radius-control`, day-tone colours. The rail marks this with `data-over-hero` while the hero has not gone. Without JS no fill is measured, so the open rail (it still opens on hover and focus) falls back to a `paper` fill with no outline: its day labels stay readable over the night hero.
   - **Labels:** they come back at full opacity, in the day states above. The drawing shows Projects current and Contact focused.
-  - **Pills:** they don't move. The panel grows to the left over the content.
+  - **Pills:** they don't move. The labels open to the left of the pills; at 1024 and 1440 they clear the content column.
   - **No shadow:** the logo plate keeps the page's only shadow.
 - **Motion:**
   - **Fold at `heroGone`:** the labels fade out (`duration.fast`), and the rail translates 44px (`distance.rail-fold`, `duration.base`, `easing.out`). The pill colours don't change: the rail is already in day tone from p 0.5.
-  - **Expand and collapse:** the panel fill and labels fade in and out over `duration.fast`.
+  - **Expand and collapse:** the labels and the panel fill fade in and out together over `duration.fast`.
   - **Fills:** scroll-linked, see "The rail fills" in Motion.
   - **Reduced motion:** every change is instant; the fills still follow the scroll.
 - **Hero contrast with the six labels** (items at y 250, measured on exports with the rail hidden, 4px box mean, worst pixel; Hello is in the current tone, the others in the default tone):
@@ -313,7 +314,7 @@ Six acts, six device families, no family twice in a row, one peak.
 | Projects plate | Fine pointer only, as in the full version. The plate appears instantly at one fixed spot, vertically centred with its right edge on the row's right padding edge, over the right end of the description, where it covers the least text (no following, no scale); no name nudge; the hover fill stays (colour, not motion). |
 | Footer owl | Already perched. |
 | Back to the night sky | Jumps to the top instead of scrolling. |
-| Section rail fills | Unchanged: the fills still follow the scroll, because they are state (where you are), not decoration, and they move only as the visitor scrolls. Hello follows the general 72px rule, since the hero has no scrub track. Clicking a label jumps instantly (no `scroll-behavior: smooth`). The fold at `heroGone` and the panel open instantly. |
+| Section rail fills | Unchanged: the fills still follow the scroll, because they are state (where you are), not decoration, and they move only as the visitor scrolls. Hello follows the general 72px rule, since the hero has no scrub track. Clicking a label jumps instantly (no `scroll-behavior: smooth`). The fold at `heroGone` and the panel fill (and the night-hero panel) change instantly. |
 
 **At 390, reduced motion:**
 
